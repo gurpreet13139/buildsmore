@@ -12,6 +12,7 @@ import { BlogPost, HeroSlide, Property, PropertyImage } from '../types/property'
 import type { PropertyRepository } from './propertyRepository';
 import type { BlogRepository } from './blogRepository';
 import type { HeroSlideRepository } from './heroSlideRepository';
+import { parseGoogleMapsEmbedInput } from '../utils/mapEmbed';
 
 function clip(val: string | undefined | null, maxLen: number): string {
   if (!val) return '';
@@ -256,7 +257,21 @@ export async function syncPropertyToPostgres(
         toSafeInt(prop.parkingSpaces, 0),
         prop.energyRating ? clip(prop.energyRating, 8) : null,
         JSON.stringify(Array.isArray(prop.amenities) ? prop.amenities : []),
-        JSON.stringify(prop.specifications && typeof prop.specifications === 'object' ? prop.specifications : {}),
+        JSON.stringify(
+          (() => {
+            const baseSpecs: Record<string, string> =
+              prop.specifications && typeof prop.specifications === 'object'
+                ? { ...prop.specifications }
+                : {};
+            const safeMap = parseGoogleMapsEmbedInput(prop.mapEmbedUrl);
+            if (safeMap) {
+              baseSpecs._mapEmbedUrl = safeMap;
+            } else {
+              delete baseSpecs._mapEmbedUrl;
+            }
+            return baseSpecs;
+          })()
+        ),
         prop.seo?.metaTitle ? clip(prop.seo.metaTitle, 255) : null,
         prop.seo?.metaDescription ? String(prop.seo.metaDescription) : null,
         JSON.stringify(Array.isArray(prop.seo?.keywords) ? prop.seo.keywords : []),
@@ -351,6 +366,11 @@ function hydratePropertyFromPgRow(row: any, imgRows: any[]): Property {
       lat: row.latitude !== null && row.latitude !== undefined ? Number(row.latitude) : 30.7333,
       lng: row.longitude !== null && row.longitude !== undefined ? Number(row.longitude) : 76.7794,
     },
+    mapEmbedUrl: parseGoogleMapsEmbedInput(
+      row.specifications && typeof row.specifications === 'object'
+        ? (row.specifications as Record<string, unknown>)._mapEmbedUrl as string | undefined
+        : undefined
+    ),
     bedrooms: Number(row.bedrooms) || 0,
     bathrooms: Number(row.bathrooms) || 0,
     interiorAreaSqFt: Number(row.interior_area_sqft) || 0,
@@ -360,7 +380,14 @@ function hydratePropertyFromPgRow(row: any, imgRows: any[]): Property {
     energyRating: row.energy_rating ? String(row.energy_rating) : undefined,
     images,
     amenities: Array.isArray(row.amenities) ? row.amenities : [],
-    specifications: row.specifications && typeof row.specifications === 'object' ? row.specifications : {},
+    specifications:
+      row.specifications && typeof row.specifications === 'object'
+        ? Object.fromEntries(
+            Object.entries(row.specifications as Record<string, string>).filter(
+              ([k]) => !k.startsWith('_')
+            )
+          )
+        : {},
     seo: {
       metaTitle: row.seo_meta_title ? String(row.seo_meta_title) : `${row.title} – BUILDsmore`,
       metaDescription: row.seo_meta_description ? String(row.seo_meta_description) : '',

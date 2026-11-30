@@ -100,90 +100,90 @@ export const TrophyHoldingsManager: React.FC<TrophyHoldingsManagerProps> = ({
   };
 
   return (
-    <div className="space-y-8 animate-in fade-in duration-200">
+    <div className="space-y-6 animate-in fade-in duration-200">
       
       {/* Header Banner */}
-      <div className="bg-[#141922] border border-[#242c38] p-6 rounded-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div className="bg-white border border-slate-200 p-6 rounded-2xl shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2">
-            <Trophy className="w-5 h-5 text-[#c5a059]" />
-            <h2 className="font-serif text-2xl font-normal text-white">
+          <div className="flex items-center gap-2.5">
+            <Trophy className="w-5 h-5 text-[#DC1F26]" />
+            <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0D2558]">
               Trophy Holdings of the Season
             </h2>
           </div>
-          <p className="text-xs text-[#8a909a] mt-1 max-w-xl">
-            Control the marquee properties showcased prominently on the homepage. Drag, rearrange, add, or remove assets. Changes update instantly across all guest viewports.
+          <p className="text-xs text-slate-500 mt-1 max-w-xl leading-relaxed">
+            Control the marquee properties showcased prominently on the homepage. Rearrange, add, or remove assets. Changes update instantly across all guest viewports.
           </p>
         </div>
 
         {statusMessage && (
-          <div className="flex items-center gap-2 px-3 py-1.5 bg-emerald-950/60 border border-emerald-700 rounded-sm text-xs text-emerald-300 font-mono">
-            <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+          <div className="flex items-center gap-2 px-3.5 py-2 bg-emerald-50 border border-emerald-200 rounded-xl text-xs font-semibold text-emerald-700">
+            <CheckCircle2 className="w-4 h-4 text-emerald-600" />
             <span>{statusMessage}</span>
           </div>
         )}
       </div>
 
       {errorMessage && (
-        <div className="p-3.5 bg-red-950/60 border border-red-700/80 text-red-100 text-xs font-mono rounded-sm flex items-center justify-between gap-3">
+        <div className="p-3.5 bg-red-50 border border-red-200 text-[#DC1F26] text-xs font-medium rounded-xl flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />
+            <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{errorMessage}</span>
           </div>
           <button
             type="button"
             onClick={() => setErrorMessage('')}
-            className="text-red-300 hover:text-white uppercase cursor-pointer"
+            className="text-[#DC1F26] hover:text-[#B91C1C] font-bold uppercase cursor-pointer"
           >
             Dismiss
           </button>
         </div>
       )}
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         
         {/* Left Col (7 cols): Active Trophy Holdings in Display Order */}
-        <div className="lg:col-span-7 space-y-4">
-          <div className="flex items-center justify-between border-b border-[#202732] pb-3">
-            <h3 className="font-mono text-xs uppercase text-[#c5a059] tracking-wider flex items-center gap-2">
-              <Sparkles className="w-3.5 h-3.5" />
+        <div className="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-4">
+          <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+            <h3 className="text-xs font-bold uppercase text-[#0D2558] tracking-wider flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-[#DC1F26]" />
               <span>Active Marquee Showcase ({trophyProperties.length})</span>
             </h3>
-            <span className="text-[11px] text-[#8a909a] font-mono">
+            <span className="text-[11px] text-slate-500">
               Displayed on Homepage in Top-to-Bottom Order
             </span>
           </div>
 
           {trophyProperties.length === 0 ? (
-            <div className="p-8 text-center bg-[#101419] border border-[#202732] rounded-sm text-xs text-[#8a909a]">
+            <div className="p-8 text-center bg-[#F7F9FC] border border-slate-200 rounded-xl text-xs text-slate-500">
               No properties selected for Trophy Holdings yet. Add properties from the list on the right.
             </div>
           ) : (
-            <div className="space-y-3">
+            <div className="space-y-2.5">
               {trophyProperties.map((prop, idx) => (
                 <div
                   key={prop.id}
-                  className="bg-[#101419] border border-[#202732] hover:border-[#c5a059]/50 p-3.5 rounded-sm flex items-center justify-between gap-4 transition-all group"
+                  className="bg-[#F7F9FC] border border-slate-200 hover:border-[#163B8C]/50 hover:bg-white p-3.5 rounded-xl flex items-center justify-between gap-4 transition-all group"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <span className="w-6 h-6 flex items-center justify-center bg-[#181f2a] border border-[#2a3442] rounded-sm text-xs font-mono font-bold text-[#c5a059] shrink-0">
+                    <span className="w-7 h-7 flex items-center justify-center bg-[#0D2558] text-white rounded-lg text-xs font-bold shrink-0 tabular-nums">
                       {idx + 1}
                     </span>
 
                     <img
                       src={getPrimaryPropertyImage(prop).url}
                       alt={prop.title}
-                      className="w-16 h-12 rounded-sm object-cover bg-[#181f2a] shrink-0"
+                      className="w-16 h-12 rounded-lg object-cover bg-slate-200 border border-slate-200 shrink-0"
                     />
 
                     <div className="min-w-0">
-                      <span className="text-[10px] font-mono uppercase text-[#c5a059] block">
+                      <span className="text-[10px] font-bold uppercase text-[#163B8C] block">
                         {prop.category} · {prop.city}
                       </span>
-                      <h4 className="font-serif text-sm font-medium text-white truncate group-hover:text-[#c5a059] transition-colors">
+                      <h4 className="text-sm font-bold text-[#0D2558] truncate group-hover:text-[#DC1F26] transition-colors">
                         {prop.title}
                       </h4>
-                      <span className="text-xs font-mono text-[#cbd5e1] font-bold">
+                      <span className="text-xs text-slate-600 font-semibold tabular-nums">
                         {formatPrice(prop.price, prop.currency)}
                       </span>
                     </div>
@@ -193,7 +193,7 @@ export const TrophyHoldingsManager: React.FC<TrophyHoldingsManagerProps> = ({
                     <button
                       onClick={() => handleMove(idx, 'up')}
                       disabled={idx === 0}
-                      className="p-1.5 bg-[#14181d] border border-[#262f3d] text-[#9ca3af] hover:text-white disabled:opacity-30 rounded-sm cursor-pointer disabled:cursor-not-allowed"
+                      className="p-1.5 bg-white border border-slate-200 text-slate-600 hover:text-[#0D2558] hover:border-[#0D2558] disabled:opacity-30 rounded-lg cursor-pointer disabled:cursor-not-allowed transition-colors"
                       title="Move Up"
                     >
                       <ArrowUp className="w-3.5 h-3.5" />
@@ -202,7 +202,7 @@ export const TrophyHoldingsManager: React.FC<TrophyHoldingsManagerProps> = ({
                     <button
                       onClick={() => handleMove(idx, 'down')}
                       disabled={idx === trophyProperties.length - 1}
-                      className="p-1.5 bg-[#14181d] border border-[#262f3d] text-[#9ca3af] hover:text-white disabled:opacity-30 rounded-sm cursor-pointer disabled:cursor-not-allowed"
+                      className="p-1.5 bg-white border border-slate-200 text-slate-600 hover:text-[#0D2558] hover:border-[#0D2558] disabled:opacity-30 rounded-lg cursor-pointer disabled:cursor-not-allowed transition-colors"
                       title="Move Down"
                     >
                       <ArrowDown className="w-3.5 h-3.5" />
@@ -210,7 +210,7 @@ export const TrophyHoldingsManager: React.FC<TrophyHoldingsManagerProps> = ({
 
                     <button
                       onClick={() => onViewProperty(prop)}
-                      className="p-1.5 bg-[#14181d] border border-[#262f3d] text-[#9ca3af] hover:text-[#c5a059] rounded-sm cursor-pointer ml-1"
+                      className="p-1.5 bg-white border border-slate-200 text-[#163B8C] hover:bg-[#0D2558] hover:text-white hover:border-[#0D2558] rounded-lg cursor-pointer ml-1 transition-colors"
                       title="View Detail Page"
                     >
                       <Eye className="w-3.5 h-3.5" />
@@ -218,7 +218,7 @@ export const TrophyHoldingsManager: React.FC<TrophyHoldingsManagerProps> = ({
 
                     <button
                       onClick={() => handleRemove(prop.id)}
-                      className="p-1.5 bg-[#14181d] border border-[#262f3d] text-[#9ca3af] hover:text-red-400 hover:border-red-900/50 rounded-sm cursor-pointer"
+                      className="p-1.5 bg-red-50 border border-red-200 text-[#DC1F26] hover:bg-[#DC1F26] hover:text-white rounded-lg cursor-pointer transition-colors"
                       title="Remove from Trophy Holdings"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
@@ -231,50 +231,50 @@ export const TrophyHoldingsManager: React.FC<TrophyHoldingsManagerProps> = ({
         </div>
 
         {/* Right Col (5 cols): Add Properties to Trophy Holdings */}
-        <div className="lg:col-span-5 space-y-4">
-          <div className="flex items-center justify-between border-b border-[#202732] pb-3">
-            <h3 className="font-mono text-xs uppercase text-[#8a909a] tracking-wider">
+        <div className="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-4">
+          <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+            <h3 className="text-xs font-bold uppercase text-[#0D2558] tracking-wider">
               Add Published Property
             </h3>
-            <span className="text-[11px] font-mono text-[#8a909a]">
+            <span className="text-xs font-semibold text-[#163B8C]">
               {availableProperties.length} Available
             </span>
           </div>
 
           {/* Search Filter */}
           <div className="relative">
-            <Search className="w-3.5 h-3.5 text-[#8a909a] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Filter by title, city, category..."
-              className="w-full bg-[#141922] border border-[#242c38] focus:border-[#c5a059] rounded-sm pl-8 pr-3 py-2 text-xs text-[#f7f5f2] placeholder-[#64748b] focus:outline-none"
+              className="w-full bg-[#F7F9FC] border border-slate-200 focus:border-[#163B8C] focus:bg-white rounded-xl pl-9 pr-3 py-2 text-xs text-[#0D2558] placeholder:text-slate-400 focus:outline-none"
             />
           </div>
 
           <div className="space-y-2 max-h-[500px] overflow-y-auto pr-1">
             {availableProperties.length === 0 ? (
-              <div className="p-6 text-center bg-[#101419] border border-[#202732] rounded-sm text-xs text-[#8a909a]">
+              <div className="p-6 text-center bg-[#F7F9FC] border border-slate-200 rounded-xl text-xs text-slate-500">
                 No additional published properties match criteria.
               </div>
             ) : (
               availableProperties.map(prop => (
                 <div
                   key={prop.id}
-                  className="bg-[#101419] border border-[#202732] hover:border-[#c5a059]/40 p-2.5 rounded-sm flex items-center justify-between gap-3"
+                  className="bg-[#F7F9FC] border border-slate-200 hover:border-[#163B8C]/40 hover:bg-white p-2.5 rounded-xl flex items-center justify-between gap-3 transition-colors"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
                     <img
                       src={getPrimaryPropertyImage(prop).url}
                       alt={prop.title}
-                      className="w-12 h-10 rounded-sm object-cover bg-[#181f2a] shrink-0"
+                      className="w-12 h-10 rounded-lg object-cover bg-slate-200 shrink-0"
                     />
                     <div className="min-w-0">
-                      <h5 className="font-serif text-xs font-medium text-white truncate">
+                      <h5 className="text-xs font-bold text-[#0D2558] truncate">
                         {prop.title}
                       </h5>
-                      <span className="text-[10px] text-[#8a909a] font-mono block">
+                      <span className="text-[11px] text-slate-500 block">
                         {prop.city} · {formatPrice(prop.price, prop.currency)}
                       </span>
                     </div>
@@ -282,7 +282,7 @@ export const TrophyHoldingsManager: React.FC<TrophyHoldingsManagerProps> = ({
 
                   <button
                     onClick={() => handleAdd(prop.id)}
-                    className="px-2.5 py-1 bg-[#18202b] hover:bg-[#c5a059] hover:text-[#0c0f12] text-xs font-mono font-semibold rounded-sm transition-colors text-[#c5a059] flex items-center gap-1 cursor-pointer shrink-0"
+                    className="px-3 py-1.5 bg-[#0D2558] hover:bg-[#DC1F26] text-white text-xs font-bold rounded-lg transition-colors flex items-center gap-1 cursor-pointer shrink-0"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>Add</span>

@@ -14,6 +14,7 @@ import { runSecurityProductionTests } from './security-production.test';
 import { runBlogTests } from './blog.test';
 import { runRoutingTests } from './routing.test';
 import { runHeroSliderTests } from './hero-slider.test';
+import { runMapEmbedTests } from './map-embed.test';
 import './location-management.test';
 
 async function main() {
@@ -98,6 +99,13 @@ async function main() {
     if (r.error) console.error(`    Error: ${r.error}`);
   });
 
+  console.log('\nRunning Google Maps Iframe Extraction, Security & Fallback Tests...');
+  const mapEmbedResults = await runMapEmbedTests();
+  mapEmbedResults.results.forEach((r) => {
+    console.log(`  ${r.success ? '✓' : '✗'} ${r.name}`);
+    if (r.error) console.error(`    Error: ${r.error}`);
+  });
+
   const totalPassed =
     platformResults.passed +
     scraperResults.passed +
@@ -109,7 +117,8 @@ async function main() {
     securityProdResults.passed +
     blogResults.passed +
     routingResults.passed +
-    heroSliderResults.passed;
+    heroSliderResults.passed +
+    mapEmbedResults.passed;
   const totalFailed =
     platformResults.failed +
     scraperResults.failed +
@@ -121,7 +130,8 @@ async function main() {
     securityProdResults.failed +
     blogResults.failed +
     routingResults.failed +
-    heroSliderResults.failed;
+    heroSliderResults.failed +
+    mapEmbedResults.failed;
 
   console.log('\n========================================================');
   console.log(`Results: ${totalPassed} passed, ${totalFailed} failed out of ${totalPassed + totalFailed} tests.`);

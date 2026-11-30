@@ -2,7 +2,7 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useR
 import { renderToString } from "react-dom/server";
 import { Link, MemoryRouter, Navigate, Route, Routes, StaticRouter, useInRouterContext, useLocation, useNavigate, useNavigationType, useParams, useSearchParams } from "react-router-dom";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
-import { AlertCircle, AlertTriangle, Anchor, ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Award, Bath, Bed, BookOpen, Bookmark, Building, Building2, Calculator, Calendar, Car, Check, CheckCircle, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, Clock, Compass, Download, Edit, Edit3, ExternalLink, Eye, EyeOff, FileCheck2, FileSpreadsheet, FileText, Film, Gem, Globe, GripVertical, Handshake, Heart, Home, Image, IndianRupee, Info, KeyRound, Layers, LayoutGrid, List, Lock, LogOut, Mail, MapPin, Maximize2, Menu, MessageCircle, MessageSquare, Phone, PhoneCall, Plane, Play, Plus, Printer, RefreshCw, RotateCcw, Save, Search, Send, Settings, Share2, Shield, ShieldCheck, Sparkles, Star, Tag, Trash2, TrendingUp, Trophy, Upload, User, Users, X, Zap } from "lucide-react";
+import { AlertCircle, AlertTriangle, Anchor, ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Award, Bath, Bed, BookOpen, Bookmark, Building, Building2, Calculator, Calendar, Car, Check, CheckCircle, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, Clock, Compass, Download, Edit, Edit3, ExternalLink, Eye, EyeOff, FileCheck2, FileSpreadsheet, FileText, Film, Gem, Globe, GripVertical, Handshake, Heart, Home, Image, IndianRupee, Info, KeyRound, Layers, LayoutGrid, List, Lock, LogOut, Mail, Map as Map$1, MapPin, Maximize2, Menu, MessageCircle, MessageSquare, Phone, PhoneCall, Plane, Play, Plus, Printer, RefreshCw, RotateCcw, Save, Search, Send, Settings, Share2, Shield, ShieldCheck, Sparkles, Star, Tag, Trash2, TrendingUp, Trophy, Upload, User, Users, X, Zap } from "lucide-react";
 // src/data/initialProperties.ts
 var INITIAL_PROPERTIES = [
 	{
@@ -3356,32 +3356,35 @@ var Navbar = ({ currentPath, onNavigate, onOpenAdmin, isAdminLoggedIn, onLogout,
 		onNavigate(path);
 	};
 	if (isAdminRoute) return /* @__PURE__ */ jsx("header", {
-		className: "sticky top-0 z-50 bg-[#0c0f12]/95 backdrop-blur-md border-b border-[#242b35]/80 transition-colors w-full overflow-x-clip",
+		className: "sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_2px_16px_rgba(13,37,88,0.04)] transition-colors w-full overflow-x-clip",
 		children: /* @__PURE__ */ jsxs("div", {
-			className: "w-full max-w-[1440px] mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-2 sm:gap-3 xl:gap-4",
+			className: "w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-2 sm:gap-3 xl:gap-4",
 			children: [
 				/* @__PURE__ */ jsxs(AppLink, {
 					href: "/",
 					onNavigate: handleNavClick,
-					className: "flex items-center gap-2.5 text-left group cursor-pointer focus:outline-none shrink-0",
-					children: [/* @__PURE__ */ jsx("img", {
-						src: "/assets/aistudio/logo-builds_more_aa2f07ab.jpeg",
-						alt: "BUILDsmore Logo",
-						className: "h-9 w-9 rounded-sm object-cover border border-[#c5a059]/40 shadow-sm shrink-0"
+					className: "flex items-center gap-3 text-left group cursor-pointer focus:outline-none shrink-0",
+					children: [/* @__PURE__ */ jsx("div", {
+						className: "h-10 w-10 rounded-xl bg-[#0c0f12] p-0.5 border border-[#0D2558]/15 shadow-sm group-hover:border-[#DC1F26]/50 transition-colors shrink-0 overflow-hidden",
+						children: /* @__PURE__ */ jsx("img", {
+							src: "/assets/aistudio/logo-builds_more_aa2f07ab.jpeg",
+							alt: "BUILDsmore Logo",
+							className: "w-full h-full rounded-[8px] object-cover"
+						})
 					}), /* @__PURE__ */ jsxs("div", {
 						className: "flex flex-col",
 						children: [/* @__PURE__ */ jsx("span", {
-							className: "font-serif text-sm sm:text-base tracking-[0.12em] font-medium text-[#f7f5f2] group-hover:text-[#c5a059] transition-colors uppercase leading-none whitespace-nowrap",
+							className: "text-lg sm:text-xl font-extrabold tracking-tight text-[#0D2558] group-hover:text-[#163B8C] transition-colors leading-none whitespace-nowrap",
 							children: "BUILDsmore"
 						}), /* @__PURE__ */ jsx("span", {
-							className: "text-[8px] font-mono tracking-[0.15em] text-[#c5a059] uppercase mt-1 hidden sm:block whitespace-nowrap",
+							className: "text-[10px] font-semibold tracking-[0.06em] text-[#163B8C]/80 mt-1 hidden sm:block whitespace-nowrap",
 							children: "Let's Grow Together"
 						})]
 					})]
 				}),
 				/* @__PURE__ */ jsx("nav", {
 					"aria-label": "Primary Navigation",
-					className: "hidden xl:flex flex-1 min-w-0 items-center justify-center gap-4 text-[11px] uppercase tracking-[0.06em] font-medium text-[#a0a5ad]",
+					className: "hidden xl:flex flex-1 min-w-0 items-center justify-center gap-1.5 text-[13px] font-semibold text-[#0D2558]",
 					children: [
 						{
 							label: "Portfolio",
@@ -3410,7 +3413,7 @@ var Navbar = ({ currentPath, onNavigate, onOpenAdmin, isAdminLoggedIn, onLogout,
 					].map((link) => /* @__PURE__ */ jsx(AppLink, {
 						href: link.path,
 						onNavigate: handleNavClick,
-						className: "transition-colors whitespace-nowrap cursor-pointer hover:text-[#f7f5f2] py-1 shrink-0",
+						className: "px-3.5 py-2 rounded-lg transition-colors whitespace-nowrap cursor-pointer text-[#0D2558] hover:text-[#DC1F26] hover:bg-slate-50 shrink-0",
 						children: link.label
 					}, link.path))
 				}),
@@ -3419,11 +3422,11 @@ var Navbar = ({ currentPath, onNavigate, onOpenAdmin, isAdminLoggedIn, onLogout,
 					children: isAdminLoggedIn ? /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsxs(AppLink, {
 						href: "/admin",
 						onNavigate: handleNavClick,
-						className: "flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] tracking-[0.05em] uppercase rounded-sm border bg-[#c5a059]/15 text-[#c5a059] border-[#c5a059]/40 hover:bg-[#c5a059]/25 whitespace-nowrap shrink-0",
-						children: [/* @__PURE__ */ jsx(Shield, { className: "w-3.5 h-3.5 text-[#c5a059]" }), /* @__PURE__ */ jsx("span", { children: "Admin Panel" })]
+						className: "inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold tracking-wide uppercase rounded-xl bg-[#0D2558] text-white border border-[#0D2558] hover:bg-[#163B8C] shadow-sm shadow-[#0D2558]/15 transition-colors whitespace-nowrap shrink-0",
+						children: [/* @__PURE__ */ jsx(Shield, { className: "w-3.5 h-3.5 text-white" }), /* @__PURE__ */ jsx("span", { children: "Admin Panel" })]
 					}), onLogout && /* @__PURE__ */ jsxs("button", {
 						onClick: onLogout,
-						className: "flex items-center gap-1 px-2.5 py-1.5 text-[11px] uppercase rounded-sm border bg-[#14181d] text-[#9ca3af] border-[#242b35] hover:border-red-500/50 hover:text-red-400 cursor-pointer whitespace-nowrap shrink-0",
+						className: "inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold uppercase rounded-xl border bg-white text-slate-600 border-slate-200 hover:border-[#DC1F26]/40 hover:bg-red-50 hover:text-[#DC1F26] cursor-pointer transition-colors whitespace-nowrap shrink-0",
 						title: "Sign Out of Admin Session",
 						children: [/* @__PURE__ */ jsx(LogOut, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ jsx("span", {
 							className: "hidden sm:inline",
@@ -3431,8 +3434,8 @@ var Navbar = ({ currentPath, onNavigate, onOpenAdmin, isAdminLoggedIn, onLogout,
 						})]
 					})] }) : /* @__PURE__ */ jsxs("button", {
 						onClick: onOpenAdmin,
-						className: "flex items-center gap-1.5 px-3 py-1.5 text-[11px] uppercase rounded-sm border bg-[#14181d] text-[#f7f5f2] border-[#242b35] hover:border-[#c5a059] hover:text-[#c5a059] cursor-pointer whitespace-nowrap shrink-0",
-						children: [/* @__PURE__ */ jsx(Lock, { className: "w-3.5 h-3.5 text-[#c5a059]" }), /* @__PURE__ */ jsx("span", { children: "Login" })]
+						className: "inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold uppercase rounded-xl border bg-[#0D2558] text-white border-[#0D2558] hover:bg-[#163B8C] shadow-sm cursor-pointer transition-colors whitespace-nowrap shrink-0",
+						children: [/* @__PURE__ */ jsx(Lock, { className: "w-3.5 h-3.5 text-white" }), /* @__PURE__ */ jsx("span", { children: "Login" })]
 					})
 				})
 			]
@@ -6995,6 +6998,134 @@ function applyDocumentSeo(seo) {
 		jsonLdEl.textContent = JSON.stringify(seo.structuredData.length === 1 ? seo.structuredData[0] : seo.structuredData);
 	} else if (jsonLdEl) jsonLdEl.remove();
 }
+// src/utils/mapEmbed.ts
+var GOOGLE_MAPS_HOST_PATTERN = /^(?:www\.|maps\.)?google\.(?:com|co\.in|co\.uk|ca|com\.au|de|fr|es|it|ae|sg|ch|nl)$/i;
+function decodeHtmlEntitiesMinimal(input) {
+	return input.replace(/&amp;/gi, "&").replace(/&#38;/gi, "&").replace(/&#x26;/gi, "&").replace(/&quot;/gi, "\"").replace(/&#39;/gi, "'");
+}
+/**
+* Validates whether coordinates are real, finite geographic values (and not 0,0).
+*/
+function hasVerifiedCoordinates(coords) {
+	if (!coords) return false;
+	const lat = Number(coords.lat);
+	const lng = Number(coords.lng);
+	if (!Number.isFinite(lat) || !Number.isFinite(lng)) return false;
+	if (lat < -90 || lat > 90 || lng < -180 || lng > 180) return false;
+	if (Math.abs(lat) < 1e-4 && Math.abs(lng) < 1e-4) return false;
+	return true;
+}
+/**
+* Builds a clean, API-key-free Google Maps embed URL from verified coordinates.
+*/
+function buildCoordinatesMapEmbedUrl(coords) {
+	if (!hasVerifiedCoordinates(coords)) return void 0;
+	const lat = Number(coords.lat).toFixed(6);
+	const lng = Number(coords.lng).toFixed(6);
+	return `https://maps.google.com/maps?q=${encodeURIComponent(`${lat},${lng}`)}&z=15&output=embed`;
+}
+/**
+* Attempts to extract verified coordinates from a Google Maps URL (embed pb or @lat,lng or q=lat,lng).
+*/
+function extractCoordinatesFromGoogleMapsUrl(rawUrl) {
+	if (!rawUrl || typeof rawUrl !== "string") return void 0;
+	const decoded = decodeHtmlEntitiesMinimal(rawUrl.trim());
+	const pbLngMatch = decoded.match(/!2d(-?\d+(?:\.\d+)?)/);
+	const pbLatMatch = decoded.match(/!3d(-?\d+(?:\.\d+)?)/);
+	if (pbLatMatch && pbLngMatch) {
+		const candidate = {
+			lat: Number(pbLatMatch[1]),
+			lng: Number(pbLngMatch[1])
+		};
+		if (hasVerifiedCoordinates(candidate)) return candidate;
+	}
+	const atMatch = decoded.match(/@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/);
+	if (atMatch) {
+		const candidate = {
+			lat: Number(atMatch[1]),
+			lng: Number(atMatch[2])
+		};
+		if (hasVerifiedCoordinates(candidate)) return candidate;
+	}
+	const qMatch = decoded.match(/[?&](?:q|ll)=(-?\d+(?:\.\d+)?)(?:%2C|,)(-?\d+(?:\.\d+)?)/i);
+	if (qMatch) {
+		const candidate = {
+			lat: Number(qMatch[1]),
+			lng: Number(qMatch[2])
+		};
+		if (hasVerifiedCoordinates(candidate)) return candidate;
+	}
+}
+/**
+* Normalizes and strictly validates a Google Maps embed URL.
+* Returns a clean HTTPS Google Maps embed URL, or undefined if rejected.
+*/
+function sanitizeGoogleMapsEmbedUrl(rawUrl) {
+	if (!rawUrl || typeof rawUrl !== "string") return void 0;
+	let candidate = decodeHtmlEntitiesMinimal(rawUrl.trim());
+	if (!candidate) return void 0;
+	if (candidate.startsWith("//")) candidate = `https:${candidate}`;
+	if (/^(?:javascript|data|vbscript|file):/i.test(candidate)) return;
+	let parsed;
+	try {
+		parsed = new URL(candidate);
+	} catch {
+		return;
+	}
+	if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return;
+	if (!GOOGLE_MAPS_HOST_PATTERN.test(parsed.hostname)) return;
+	parsed.protocol = "https:";
+	const path = parsed.pathname.toLowerCase();
+	if (path.startsWith("/maps/embed")) return parsed.toString();
+	if (/^\/maps\/d(?:\/u\/\d+)?\/embed\b/.test(path)) return parsed.toString();
+	if (path === "/maps" || path.startsWith("/maps/")) {
+		if ((parsed.searchParams.get("output") || "").toLowerCase() === "embed") return parsed.toString();
+		const coords = extractCoordinatesFromGoogleMapsUrl(parsed.toString());
+		if (coords) return buildCoordinatesMapEmbedUrl(coords);
+		const qParam = parsed.searchParams.get("q") || parsed.searchParams.get("query");
+		if (qParam && qParam.trim().length > 1) return `https://maps.google.com/maps?q=${encodeURIComponent(qParam.trim())}&z=15&output=embed`;
+		const placeMatch = parsed.pathname.match(/\/maps\/place\/([^/]+)/i);
+		if (placeMatch && placeMatch[1]) {
+			const placeName = decodeURIComponent(placeMatch[1].replace(/\+/g, " ")).trim();
+			if (placeName.length > 1) return `https://maps.google.com/maps?q=${encodeURIComponent(placeName)}&z=15&output=embed`;
+		}
+	}
+}
+/**
+* Parses either a full pasted `<iframe ... src="..."></iframe>` HTML snippet
+* OR a direct Google Maps embed/share URL, returning a strictly validated HTTPS embed URL.
+*/
+function parseGoogleMapsEmbedInput(input) {
+	if (!input || typeof input !== "string") return void 0;
+	const trimmed = input.trim();
+	if (!trimmed) return void 0;
+	if (/<iframe\b/i.test(trimmed)) {
+		const srcMatch = trimmed.match(/<iframe\b[^>]*\b(?:src|data-src|data-lazy-src)\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s>]+))/i);
+		return sanitizeGoogleMapsEmbedUrl(srcMatch?.[1] || srcMatch?.[2] || srcMatch?.[3]);
+	}
+	return sanitizeGoogleMapsEmbedUrl(trimmed);
+}
+/**
+* Resolves the final safe embed URL to render on the Property Detail page:
+* 1. Saved Google Maps iframe embed URL (`property.mapEmbedUrl`)
+* 2. Fallback to verified coordinates (`property.coordinates`)
+*/
+function resolvePropertyMapEmbed(property) {
+	const customEmbed = parseGoogleMapsEmbedInput(property.mapEmbedUrl);
+	if (customEmbed) return {
+		embedUrl: customEmbed,
+		source: "iframe"
+	};
+	const coordsEmbed = buildCoordinatesMapEmbedUrl(property.coordinates);
+	if (coordsEmbed) return {
+		embedUrl: coordsEmbed,
+		source: "coordinates"
+	};
+	return {
+		embedUrl: void 0,
+		source: "none"
+	};
+}
 // src/pages/PropertyDetailPage.tsx
 var PropertyDetailPage = ({ property, onBack, onNavigateCategory, onNavigate, isSaved, onToggleSave, onSelectProperty, allProperties }) => {
 	const { formatPrice } = useCurrency();
@@ -7380,7 +7511,7 @@ var PropertyDetailPage = ({ property, onBack, onNavigateCategory, onNavigate, is
 									children: "Building & Material Specifications"
 								}), /* @__PURE__ */ jsx("div", {
 									className: "text-xs sm:text-sm divide-y divide-slate-100",
-									children: Object.entries(property.specifications).map(([key, val]) => /* @__PURE__ */ jsxs("div", {
+									children: Object.entries(property.specifications).filter(([key]) => !key.startsWith("_")).map(([key, val]) => /* @__PURE__ */ jsxs("div", {
 										className: "flex justify-between gap-4 py-3",
 										children: [/* @__PURE__ */ jsx("span", {
 											className: "text-slate-500 font-semibold",
@@ -7392,67 +7523,94 @@ var PropertyDetailPage = ({ property, onBack, onNavigateCategory, onNavigate, is
 									}, key))
 								})]
 							}),
-							/* @__PURE__ */ jsxs("div", {
-								className: "bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-4",
-								children: [/* @__PURE__ */ jsxs("div", {
-									className: "flex items-center justify-between gap-3 flex-wrap",
-									children: [/* @__PURE__ */ jsx("h3", {
-										className: "text-xl font-extrabold text-[#0D2558]",
-										children: "Location & Luxury Infrastructure"
-									}), /* @__PURE__ */ jsxs("span", {
-										className: "text-xs font-semibold text-slate-500 tabular-nums",
-										children: [
-											property.coordinates.lat.toFixed(4),
-											"° N, ",
-											property.coordinates.lng.toFixed(4),
-											"° E"
-										]
-									})]
-								}), /* @__PURE__ */ jsxs("div", {
-									className: "relative aspect-[16/9] w-full rounded-xl overflow-hidden border border-slate-200 bg-gradient-to-br from-[#0D2558] via-[#133378] to-[#0B1F4B] flex flex-col items-center justify-center p-8 text-center",
+							(() => {
+								const resolvedMap = resolvePropertyMapEmbed(property);
+								const coordsVerified = hasVerifiedCoordinates(property.coordinates);
+								const mapsExternalUrl = coordsVerified ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${property.coordinates.lat},${property.coordinates.lng}`)}` : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${property.address}, ${property.city}, ${property.country}`)}`;
+								return /* @__PURE__ */ jsxs("div", {
+									className: "bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-4",
 									children: [
-										/* @__PURE__ */ jsx("div", { className: "absolute inset-0 opacity-20 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:18px_18px]" }),
 										/* @__PURE__ */ jsxs("div", {
-											className: "relative z-10 space-y-2.5",
-											children: [
-												/* @__PURE__ */ jsx("div", {
-													className: "w-12 h-12 rounded-full bg-[#DC1F26]/20 border border-[#DC1F26] flex items-center justify-center text-white mx-auto",
-													children: /* @__PURE__ */ jsx(Compass, { className: "w-6 h-6" })
-												}),
-												/* @__PURE__ */ jsxs("h4", {
-													className: "text-lg font-extrabold text-white",
+											className: "flex items-center justify-between gap-3 flex-wrap",
+											children: [/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("h3", {
+												className: "text-xl font-extrabold text-[#0D2558]",
+												children: "Location & Luxury Infrastructure"
+											}), /* @__PURE__ */ jsxs("p", {
+												className: "text-xs text-slate-500 mt-0.5 flex items-center gap-1.5",
+												children: [/* @__PURE__ */ jsx(MapPin, { className: "w-3.5 h-3.5 text-[#DC1F26] shrink-0" }), /* @__PURE__ */ jsxs("span", { children: [property.address, property.city && !property.address.toLowerCase().includes(property.city.toLowerCase()) ? `, ${property.city}` : ""] })]
+											})] }), /* @__PURE__ */ jsxs("div", {
+												className: "flex items-center gap-3",
+												children: [coordsVerified && /* @__PURE__ */ jsxs("span", {
+													className: "text-xs font-semibold text-slate-500 tabular-nums",
 													children: [
-														property.city,
-														", ",
-														property.country
+														property.coordinates.lat.toFixed(4),
+														"° N, ",
+														property.coordinates.lng.toFixed(4),
+														"° E"
 													]
-												}),
-												/* @__PURE__ */ jsx("p", {
-													className: "text-xs text-slate-200 max-w-sm",
-													children: property.address
-												})
-											]
+												}), /* @__PURE__ */ jsxs("a", {
+													href: mapsExternalUrl,
+													target: "_blank",
+													rel: "noopener noreferrer",
+													className: "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-[#163B8C] bg-[#EEF3FB] hover:bg-[#0D2558] hover:text-white transition-colors",
+													children: [/* @__PURE__ */ jsx("span", { children: "Open in Maps" }), /* @__PURE__ */ jsx(ExternalLink, { className: "w-3 h-3" })]
+												})]
+											})]
+										}),
+										resolvedMap.embedUrl ? /* @__PURE__ */ jsx("div", {
+											className: "relative aspect-[16/9] w-full rounded-xl overflow-hidden border border-slate-200 bg-[#F7F9FC]",
+											children: /* @__PURE__ */ jsx("iframe", {
+												src: resolvedMap.embedUrl,
+												title: `Google Map for ${property.title}`,
+												loading: "lazy",
+												allowFullScreen: true,
+												referrerPolicy: "no-referrer-when-downgrade",
+												className: "w-full h-full border-0"
+											})
+										}) : /* @__PURE__ */ jsxs("div", {
+											className: "relative aspect-[16/9] w-full rounded-xl overflow-hidden border border-slate-200 bg-gradient-to-br from-[#0D2558] via-[#133378] to-[#0B1F4B] flex flex-col items-center justify-center p-8 text-center",
+											children: [/* @__PURE__ */ jsx("div", { className: "absolute inset-0 opacity-20 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:18px_18px]" }), /* @__PURE__ */ jsxs("div", {
+												className: "relative z-10 space-y-2.5",
+												children: [
+													/* @__PURE__ */ jsx("div", {
+														className: "w-12 h-12 rounded-full bg-[#DC1F26]/20 border border-[#DC1F26] flex items-center justify-center text-white mx-auto",
+														children: /* @__PURE__ */ jsx(Compass, { className: "w-6 h-6" })
+													}),
+													/* @__PURE__ */ jsxs("h4", {
+														className: "text-lg font-extrabold text-white",
+														children: [
+															property.city,
+															", ",
+															property.country
+														]
+													}),
+													/* @__PURE__ */ jsx("p", {
+														className: "text-xs text-slate-200 max-w-sm",
+														children: property.address
+													})
+												]
+											})]
 										}),
 										/* @__PURE__ */ jsxs("div", {
-											className: "absolute bottom-3 left-3 right-3 grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px] text-white font-semibold",
+											className: "grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-semibold text-[#0D2558]",
 											children: [
 												/* @__PURE__ */ jsxs("div", {
-													className: "bg-[#0B1F4B]/80 backdrop-blur-sm p-2 rounded-lg border border-white/15 flex items-center justify-center gap-1.5",
-													children: [/* @__PURE__ */ jsx(Plane, { className: "w-3.5 h-3.5 text-sky-300" }), /* @__PURE__ */ jsx("span", { children: "Airport Access: ~18 min" })]
+													className: "bg-[#F7F9FC] p-3 rounded-xl border border-slate-200 flex items-center justify-center gap-2",
+													children: [/* @__PURE__ */ jsx(Plane, { className: "w-4 h-4 text-[#163B8C] shrink-0" }), /* @__PURE__ */ jsx("span", { children: "Airport Access: ~18 min" })]
 												}),
 												/* @__PURE__ */ jsxs("div", {
-													className: "bg-[#0B1F4B]/80 backdrop-blur-sm p-2 rounded-lg border border-white/15 flex items-center justify-center gap-1.5",
-													children: [/* @__PURE__ */ jsx(Anchor, { className: "w-3.5 h-3.5 text-sky-300" }), /* @__PURE__ */ jsx("span", { children: "Prime Corridor: ~8 min" })]
+													className: "bg-[#F7F9FC] p-3 rounded-xl border border-slate-200 flex items-center justify-center gap-2",
+													children: [/* @__PURE__ */ jsx(Anchor, { className: "w-4 h-4 text-[#163B8C] shrink-0" }), /* @__PURE__ */ jsx("span", { children: "Prime Corridor: ~8 min" })]
 												}),
 												/* @__PURE__ */ jsxs("div", {
-													className: "bg-[#0B1F4B]/80 backdrop-blur-sm p-2 rounded-lg border border-white/15 flex items-center justify-center gap-1.5",
-													children: [/* @__PURE__ */ jsx(Sparkles, { className: "w-3.5 h-3.5 text-sky-300" }), /* @__PURE__ */ jsx("span", { children: "Fine Dining & Retail: ~5 min" })]
+													className: "bg-[#F7F9FC] p-3 rounded-xl border border-slate-200 flex items-center justify-center gap-2",
+													children: [/* @__PURE__ */ jsx(Sparkles, { className: "w-4 h-4 text-[#DC1F26] shrink-0" }), /* @__PURE__ */ jsx("span", { children: "Fine Dining & Retail: ~5 min" })]
 												})
 											]
 										})
 									]
-								})]
-							}),
+								});
+							})(),
 							property.floorPlans && property.floorPlans.length > 0 && /* @__PURE__ */ jsxs("div", {
 								className: "bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-4",
 								children: [/* @__PURE__ */ jsxs("div", {
@@ -9380,6 +9538,8 @@ var BlogDetailPage = ({ blog, allBlogs, onNavigate, onSelectTag }) => {
 	});
 };
 // src/pages/admin/PropertyFormModal.tsx
+var INPUT_CLASS = "w-full bg-[#F7F9FC] border border-slate-200 focus:border-[#163B8C] focus:bg-white rounded-xl px-3.5 py-2.5 text-xs text-[#0D2558] placeholder:text-slate-400 focus:outline-none transition-colors";
+var LABEL_CLASS = "text-[11px] font-bold text-slate-600 uppercase tracking-wide block mb-1.5";
 var PropertyFormModal = ({ property, initialTab = "basics", isOpen, onClose, onSave }) => {
 	const isEditing = Boolean(property);
 	const [activeTab, setActiveTab] = useState(initialTab);
@@ -9388,7 +9548,7 @@ var PropertyFormModal = ({ property, initialTab = "basics", isOpen, onClose, onS
 	const [subtitle, setSubtitle] = useState(property?.subtitle || "");
 	const [description, setDescription] = useState(property?.description || "");
 	const [price, setPrice] = useState(property?.price || 12e7);
-	const [currency, setCurrency] = useState("INR");
+	const [currency] = useState("INR");
 	const [category, setCategory] = useState(property?.category || "Residential");
 	const [propertyType, setPropertyType] = useState(property?.propertyType || "Villa");
 	const [status, setStatus] = useState(property?.status || "Published");
@@ -9415,14 +9575,30 @@ var PropertyFormModal = ({ property, initialTab = "basics", isOpen, onClose, onS
 	const [country, setCountry] = useState(property?.country || "India");
 	const [lat, setLat] = useState(property?.coordinates?.lat || 30.7333);
 	const [lng, setLng] = useState(property?.coordinates?.lng || 76.7794);
+	const [mapEmbedInput, setMapEmbedInput] = useState(property?.mapEmbedUrl || "");
+	const parsedMapEmbedUrl = parseGoogleMapsEmbedInput(mapEmbedInput);
+	const hasMapEmbedInput = mapEmbedInput.trim().length > 0;
+	const mapEmbedInvalid = hasMapEmbedInput && !parsedMapEmbedUrl;
+	const extractedMapCoords = parsedMapEmbedUrl ? extractCoordinatesFromGoogleMapsUrl(parsedMapEmbedUrl) : void 0;
+	const handleMapEmbedChange = (value) => {
+		setMapEmbedInput(value);
+		const parsed = parseGoogleMapsEmbedInput(value);
+		if (parsed) {
+			const coords = extractCoordinatesFromGoogleMapsUrl(parsed);
+			if (coords && !isEditing && lat === 30.7333 && lng === 76.7794) {
+				setLat(Number(coords.lat.toFixed(6)));
+				setLng(Number(coords.lng.toFixed(6)));
+			}
+		}
+	};
 	const [bedrooms, setBedrooms] = useState(property?.bedrooms || 4);
 	const [bathrooms, setBathrooms] = useState(property?.bathrooms || 5);
 	const [interiorAreaSqFt, setInteriorAreaSqFt] = useState(property?.interiorAreaSqFt || 6500);
 	const [areaUnit, setAreaUnit] = useState(property?.areaUnit || "sq ft");
 	const [lotSizeAcres, setLotSizeAcres] = useState(property?.lotSizeAcres || .5);
-	const [yearBuilt, setYearBuilt] = useState(property?.yearBuilt || 2025);
-	const [parkingSpaces, setParkingSpaces] = useState(property?.parkingSpaces || 4);
-	const [energyRating, setEnergyRating] = useState(property?.energyRating || "A+");
+	const [yearBuilt] = useState(property?.yearBuilt || 2025);
+	const [parkingSpaces] = useState(property?.parkingSpaces || 4);
+	const [energyRating] = useState(property?.energyRating || "A+");
 	const [images, setImages] = useState(property?.images && property.images.length > 0 ? property.images : [{
 		id: `img-${Date.now()}`,
 		url: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=80",
@@ -9450,7 +9626,7 @@ var PropertyFormModal = ({ property, initialTab = "basics", isOpen, onClose, onS
 		"Smart Home Automation"
 	]);
 	const [newAmenity, setNewAmenity] = useState("");
-	const [specs, setSpecs] = useState(property?.specifications ? Object.entries(property.specifications).map(([key, val]) => ({
+	const [specs, setSpecs] = useState(property?.specifications ? Object.entries(property.specifications).filter(([key]) => !key.startsWith("_")).map(([key, val]) => ({
 		key,
 		val
 	})) : [
@@ -9614,10 +9790,15 @@ var PropertyFormModal = ({ property, initialTab = "basics", isOpen, onClose, onS
 	const handleSubmit = async (e) => {
 		e.preventDefault();
 		setSaveError(null);
+		if (mapEmbedInvalid) {
+			setActiveTab("location");
+			setSaveError("Please enter a valid Google Maps iframe code or embed URL, or leave the map field empty to use coordinates.");
+			return;
+		}
 		setSaving(true);
 		const specRecord = {};
 		specs.forEach((s) => {
-			if (s.key.trim()) specRecord[s.key.trim()] = s.val.trim();
+			if (s.key.trim() && !s.key.trim().startsWith("_")) specRecord[s.key.trim()] = s.val.trim();
 		});
 		const finalSlug = slug.trim() || title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)+/g, "") || `property-${Date.now()}`;
 		const saved = {
@@ -9627,7 +9808,7 @@ var PropertyFormModal = ({ property, initialTab = "basics", isOpen, onClose, onS
 			subtitle: subtitle.trim() || `${bedrooms} Bedroom ${category} in ${city}`,
 			description: description.trim(),
 			price: Number(price),
-			currency: "INR",
+			currency,
 			category,
 			propertyType,
 			status,
@@ -9647,6 +9828,7 @@ var PropertyFormModal = ({ property, initialTab = "basics", isOpen, onClose, onS
 				lat: Number(lat),
 				lng: Number(lng)
 			},
+			mapEmbedUrl: parsedMapEmbedUrl,
 			bedrooms: Number(bedrooms),
 			bathrooms: Number(bathrooms),
 			interiorAreaSqFt: Number(interiorAreaSqFt),
@@ -9689,26 +9871,29 @@ var PropertyFormModal = ({ property, initialTab = "basics", isOpen, onClose, onS
 		}
 	};
 	return /* @__PURE__ */ jsx("div", {
-		className: "fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md overflow-y-auto",
+		className: "fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0D2558]/55 backdrop-blur-sm overflow-y-auto",
 		children: /* @__PURE__ */ jsxs("div", {
-			className: "relative w-full max-w-4xl bg-[#101419] border border-[#2b3543] text-[#f7f5f2] rounded-sm shadow-2xl flex flex-col max-h-[90vh] my-6",
+			className: "relative w-full max-w-4xl bg-white border border-slate-200 text-[#0D2558] rounded-2xl shadow-2xl flex flex-col max-h-[90vh] my-6 overflow-hidden",
 			children: [
+				/* @__PURE__ */ jsx("div", { className: "h-1.5 w-full bg-gradient-to-r from-[#0D2558] via-[#163B8C] to-[#DC1F26] shrink-0" }),
 				/* @__PURE__ */ jsxs("div", {
-					className: "flex items-center justify-between px-6 py-4 bg-[#141a22] border-b border-[#242c38] shrink-0",
+					className: "flex items-center justify-between px-6 py-4 bg-white border-b border-slate-200 shrink-0",
 					children: [/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("span", {
-						className: "text-[10px] font-mono uppercase tracking-[0.2em] text-[#c5a059] block",
+						className: "text-[11px] font-bold uppercase tracking-[0.16em] text-[#DC1F26] block",
 						children: "Portfolio Management"
 					}), /* @__PURE__ */ jsx("h2", {
-						className: "font-serif text-xl font-medium text-white",
+						className: "text-xl font-extrabold tracking-tight text-[#0D2558]",
 						children: isEditing ? `Edit: ${property?.title}` : "Register New Luxury Property"
 					})] }), /* @__PURE__ */ jsx("button", {
+						type: "button",
 						onClick: onClose,
-						className: "p-1.5 text-[#8a909a] hover:text-[#f7f5f2] rounded-sm cursor-pointer",
+						className: "p-2 text-slate-400 hover:text-[#DC1F26] hover:bg-red-50 rounded-xl cursor-pointer transition-colors",
+						"aria-label": "Close property modal",
 						children: /* @__PURE__ */ jsx(X, { className: "w-5 h-5" })
 					})]
 				}),
 				/* @__PURE__ */ jsx("div", {
-					className: "flex items-center gap-2 px-6 pt-3 bg-[#12161d] border-b border-[#202732] shrink-0 text-xs font-mono uppercase",
+					className: "flex items-center gap-1.5 px-6 pt-3 bg-[#F7F9FC] border-b border-slate-200 shrink-0 text-xs font-semibold overflow-x-auto no-scrollbar",
 					children: [
 						{
 							id: "basics",
@@ -9716,7 +9901,7 @@ var PropertyFormModal = ({ property, initialTab = "basics", isOpen, onClose, onS
 						},
 						{
 							id: "location",
-							label: "2. Location"
+							label: "2. Location & Map"
 						},
 						{
 							id: "media",
@@ -9731,24 +9916,25 @@ var PropertyFormModal = ({ property, initialTab = "basics", isOpen, onClose, onS
 							label: "5. SEO & Meta"
 						}
 					].map((tab) => /* @__PURE__ */ jsx("button", {
+						type: "button",
 						onClick: () => setActiveTab(tab.id),
-						className: `py-2 px-3 border-b-2 transition-colors cursor-pointer ${activeTab === tab.id ? "border-[#c5a059] text-[#c5a059] font-bold" : "border-transparent text-[#8a909a] hover:text-[#f7f5f2]"}`,
+						className: `py-2.5 px-3.5 border-b-2 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${activeTab === tab.id ? "border-[#DC1F26] text-[#0D2558] font-bold bg-white rounded-t-xl" : "border-transparent text-slate-500 hover:text-[#0D2558]"}`,
 						children: tab.label
 					}, tab.id))
 				}),
 				/* @__PURE__ */ jsxs("form", {
 					onSubmit: handleSubmit,
-					className: "p-6 overflow-y-auto flex-1 space-y-6 text-xs",
+					className: "p-6 overflow-y-auto flex-1 space-y-6 text-xs bg-white",
 					children: [
 						activeTab === "basics" && /* @__PURE__ */ jsxs("div", {
 							className: "space-y-4",
 							children: [
 								/* @__PURE__ */ jsxs("div", {
-									className: "grid grid-cols-1 sm:grid-cols-12 gap-3",
+									className: "grid grid-cols-1 sm:grid-cols-12 gap-3.5",
 									children: [/* @__PURE__ */ jsxs("div", {
 										className: "sm:col-span-8",
 										children: [/* @__PURE__ */ jsx("label", {
-											className: "font-mono text-[#8a909a] uppercase block mb-1",
+											className: LABEL_CLASS,
 											children: "Property Title *"
 										}), /* @__PURE__ */ jsx("input", {
 											type: "text",
@@ -9756,20 +9942,20 @@ var PropertyFormModal = ({ property, initialTab = "basics", isOpen, onClose, onS
 											value: title,
 											onChange: (e) => setTitle(e.target.value),
 											placeholder: "e.g. The Imperial Residence",
-											className: "w-full bg-[#181f2a] border border-[#2a3442] focus:border-[#c5a059] rounded-sm px-3 py-2 text-sm text-[#f7f5f2] focus:outline-none"
+											className: `${INPUT_CLASS} text-sm font-semibold`
 										})]
 									}), /* @__PURE__ */ jsxs("div", {
 										className: "sm:col-span-4",
 										children: [/* @__PURE__ */ jsxs("div", {
-											className: "flex items-center justify-between mb-1",
+											className: "flex items-center justify-between mb-1.5",
 											children: [/* @__PURE__ */ jsx("label", {
-												className: "font-mono text-[#8a909a] uppercase block",
+												className: "text-[11px] font-bold text-slate-600 uppercase tracking-wide block",
 												children: "Unique Slug *"
 											}), /* @__PURE__ */ jsxs("button", {
 												type: "button",
 												onClick: handleGenerateSlug,
-												className: "text-[10px] text-[#c5a059] hover:underline flex items-center gap-1 cursor-pointer font-mono",
-												children: [/* @__PURE__ */ jsx(Sparkles, { className: "w-2.5 h-2.5" }), " Auto-Fill"]
+												className: "text-[11px] font-bold text-[#163B8C] hover:text-[#DC1F26] flex items-center gap-1 cursor-pointer",
+												children: [/* @__PURE__ */ jsx(Sparkles, { className: "w-3 h-3" }), " Auto-Fill"]
 											})]
 										}), /* @__PURE__ */ jsx("input", {
 											type: "text",
@@ -9777,30 +9963,30 @@ var PropertyFormModal = ({ property, initialTab = "basics", isOpen, onClose, onS
 											value: slug,
 											onChange: (e) => setSlug(e.target.value),
 											placeholder: "the-imperial-residence",
-											className: "w-full bg-[#181f2a] border border-[#2a3442] focus:border-[#c5a059] rounded-sm px-3 py-2 text-xs text-[#f7f5f2] font-mono focus:outline-none"
+											className: `${INPUT_CLASS} font-mono`
 										})]
 									})]
 								}),
 								/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
-									className: "font-mono text-[#8a909a] uppercase block mb-1",
+									className: LABEL_CLASS,
 									children: "Subtitle / Architectural Headline"
 								}), /* @__PURE__ */ jsx("input", {
 									type: "text",
 									value: subtitle,
 									onChange: (e) => setSubtitle(e.target.value),
 									placeholder: "e.g. Master-Crafted Triplex Penthouse Overlooking Sukhna Lake Enclave",
-									className: "w-full bg-[#181f2a] border border-[#2a3442] focus:border-[#c5a059] rounded-sm px-3 py-2 text-xs text-[#f7f5f2] focus:outline-none"
+									className: INPUT_CLASS
 								})] }),
 								/* @__PURE__ */ jsxs("div", {
 									className: "grid grid-cols-1 sm:grid-cols-3 gap-4",
 									children: [
 										/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
-											className: "font-mono text-[#8a909a] uppercase block mb-1",
+											className: LABEL_CLASS,
 											children: "Price in INR (₹) *"
 										}), /* @__PURE__ */ jsxs("div", {
 											className: "relative",
 											children: [/* @__PURE__ */ jsx("span", {
-												className: "absolute left-3 top-1/2 -translate-y-1/2 text-[#c5a059] font-mono font-bold",
+												className: "absolute left-3.5 top-1/2 -translate-y-1/2 text-[#163B8C] font-bold",
 												children: "₹"
 											}), /* @__PURE__ */ jsx("input", {
 												type: "number",
@@ -9808,26 +9994,26 @@ var PropertyFormModal = ({ property, initialTab = "basics", isOpen, onClose, onS
 												value: price,
 												onChange: (e) => setPrice(Number(e.target.value)),
 												placeholder: "120000000",
-												className: "w-full bg-[#181f2a] border border-[#2a3442] focus:border-[#c5a059] rounded-sm pl-7 pr-3 py-2 text-xs text-[#f7f5f2] font-mono focus:outline-none"
+												className: `${INPUT_CLASS} pl-8 font-semibold tabular-nums`
 											})]
 										})] }),
 										/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
-											className: "font-mono text-[#8a909a] uppercase block mb-1",
+											className: LABEL_CLASS,
 											children: "Display Order"
 										}), /* @__PURE__ */ jsx("input", {
 											type: "number",
 											value: displayOrder,
 											onChange: (e) => setDisplayOrder(Number(e.target.value)),
 											placeholder: "0",
-											className: "w-full bg-[#181f2a] border border-[#2a3442] focus:border-[#c5a059] rounded-sm px-3 py-2 text-xs text-[#f7f5f2] font-mono focus:outline-none"
+											className: `${INPUT_CLASS} tabular-nums`
 										})] }),
 										/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
-											className: "font-mono text-[#8a909a] uppercase block mb-1",
+											className: LABEL_CLASS,
 											children: "Registry Status"
 										}), /* @__PURE__ */ jsxs("select", {
 											value: status,
 											onChange: (e) => setStatus(e.target.value),
-											className: "w-full bg-[#181f2a] border border-[#2a3442] focus:border-[#c5a059] rounded-sm px-3 py-2 text-xs text-[#f7f5f2] focus:outline-none cursor-pointer",
+											className: `${INPUT_CLASS} cursor-pointer font-medium`,
 											children: [
 												/* @__PURE__ */ jsx("option", {
 													value: "Published",
@@ -9852,12 +10038,12 @@ var PropertyFormModal = ({ property, initialTab = "basics", isOpen, onClose, onS
 								/* @__PURE__ */ jsxs("div", {
 									className: "grid grid-cols-1 sm:grid-cols-2 gap-4",
 									children: [/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
-										className: "font-mono text-[#8a909a] uppercase block mb-1",
+										className: LABEL_CLASS,
 										children: "Asset Class Category *"
 									}), /* @__PURE__ */ jsxs("select", {
 										value: category,
 										onChange: (e) => setCategory(e.target.value),
-										className: "w-full bg-[#181f2a] border border-[#2a3442] focus:border-[#c5a059] rounded-sm px-3 py-2 text-xs text-[#f7f5f2] focus:outline-none cursor-pointer",
+										className: `${INPUT_CLASS} cursor-pointer font-medium`,
 										children: [
 											/* @__PURE__ */ jsx("option", {
 												value: "Residential",
@@ -9877,12 +10063,12 @@ var PropertyFormModal = ({ property, initialTab = "basics", isOpen, onClose, onS
 											})
 										]
 									})] }), /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
-										className: "font-mono text-[#8a909a] uppercase block mb-1",
+										className: LABEL_CLASS,
 										children: "Property Architectural Type"
 									}), /* @__PURE__ */ jsxs("select", {
 										value: propertyType,
 										onChange: (e) => setPropertyType(e.target.value),
-										className: "w-full bg-[#181f2a] border border-[#2a3442] focus:border-[#c5a059] rounded-sm px-3 py-2 text-xs text-[#f7f5f2] focus:outline-none cursor-pointer",
+										className: `${INPUT_CLASS} cursor-pointer font-medium`,
 										children: [
 											/* @__PURE__ */ jsx("option", {
 												value: "Villa",
@@ -9920,7 +10106,7 @@ var PropertyFormModal = ({ property, initialTab = "basics", isOpen, onClose, onS
 									})] })]
 								}),
 								/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
-									className: "font-mono text-[#8a909a] uppercase block mb-1",
+									className: LABEL_CLASS,
 									children: "Comprehensive Description *"
 								}), /* @__PURE__ */ jsx("textarea", {
 									rows: 4,
@@ -9928,10 +10114,10 @@ var PropertyFormModal = ({ property, initialTab = "basics", isOpen, onClose, onS
 									value: description,
 									onChange: (e) => setDescription(e.target.value),
 									placeholder: "Detail architectural concept, materials, master planning, views, and covenants...",
-									className: "w-full bg-[#181f2a] border border-[#2a3442] focus:border-[#c5a059] rounded-sm p-3 text-xs text-[#f7f5f2] focus:outline-none leading-relaxed"
+									className: `${INPUT_CLASS} leading-relaxed`
 								})] }),
 								/* @__PURE__ */ jsxs("div", {
-									className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 bg-[#141922] p-3 rounded-sm border border-[#202732]",
+									className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-[#F7F9FC] p-4 rounded-xl border border-slate-200",
 									children: [
 										/* @__PURE__ */ jsxs("label", {
 											className: "flex items-center gap-2 cursor-pointer",
@@ -9939,9 +10125,9 @@ var PropertyFormModal = ({ property, initialTab = "basics", isOpen, onClose, onS
 												type: "checkbox",
 												checked: featured,
 												onChange: (e) => setFeatured(e.target.checked),
-												className: "accent-[#c5a059] rounded"
+												className: "accent-[#0D2558] rounded w-4 h-4"
 											}), /* @__PURE__ */ jsx("span", {
-												className: "text-white",
+												className: "font-semibold text-[#0D2558]",
 												children: "Featured Asset"
 											})]
 										}),
@@ -9951,9 +10137,9 @@ var PropertyFormModal = ({ property, initialTab = "basics", isOpen, onClose, onS
 												type: "checkbox",
 												checked: isLatestAdded,
 												onChange: (e) => setIsLatestAdded(e.target.checked),
-												className: "accent-[#c5a059] rounded"
+												className: "accent-[#0D2558] rounded w-4 h-4"
 											}), /* @__PURE__ */ jsx("span", {
-												className: "text-white",
+												className: "font-semibold text-[#0D2558]",
 												children: "Latest Added"
 											})]
 										}),
@@ -9963,9 +10149,9 @@ var PropertyFormModal = ({ property, initialTab = "basics", isOpen, onClose, onS
 												type: "checkbox",
 												checked: isTrophyHolding,
 												onChange: (e) => setIsTrophyHolding(e.target.checked),
-												className: "accent-[#c5a059] rounded"
+												className: "accent-[#DC1F26] rounded w-4 h-4"
 											}), /* @__PURE__ */ jsx("span", {
-												className: "text-[#c5a059] font-medium",
+												className: "font-bold text-[#DC1F26]",
 												children: "Trophy Holdings"
 											})]
 										}),
@@ -9975,35 +10161,35 @@ var PropertyFormModal = ({ property, initialTab = "basics", isOpen, onClose, onS
 												type: "checkbox",
 												checked: isNewDevelopment,
 												onChange: (e) => setIsNewDevelopment(e.target.checked),
-												className: "accent-[#c5a059] rounded"
+												className: "accent-[#0D2558] rounded w-4 h-4"
 											}), /* @__PURE__ */ jsx("span", {
-												className: "text-white",
+												className: "font-semibold text-[#0D2558]",
 												children: "New Project"
 											})]
 										})
 									]
 								}),
 								isTrophyHolding && /* @__PURE__ */ jsxs("div", {
-									className: "p-3 bg-[#171f2b] border border-[#c5a059]/40 rounded-sm flex items-center justify-between gap-4",
+									className: "p-4 bg-[#EEF3FB] border border-[#163B8C]/25 rounded-xl flex items-center justify-between gap-4",
 									children: [/* @__PURE__ */ jsxs("div", {
-										className: "text-xs text-[#c5a059]",
+										className: "text-xs",
 										children: [/* @__PURE__ */ jsx("span", {
-											className: "font-semibold block",
+											className: "font-bold text-[#0D2558] block",
 											children: "Trophy Holdings of the Season"
 										}), /* @__PURE__ */ jsx("span", {
-											className: "text-[11px] text-[#8a909a]",
+											className: "text-[11px] text-slate-600",
 											children: "This asset will appear in the curated marquee homepage section."
 										})]
 									}), /* @__PURE__ */ jsxs("div", {
 										className: "flex items-center gap-2",
 										children: [/* @__PURE__ */ jsx("span", {
-											className: "text-[11px] font-mono text-[#8a909a]",
+											className: "text-[11px] font-bold text-[#163B8C]",
 											children: "Priority Order:"
 										}), /* @__PURE__ */ jsx("input", {
 											type: "number",
 											value: trophyOrder,
 											onChange: (e) => setTrophyOrder(Number(e.target.value)),
-											className: "w-16 bg-[#12161d] border border-[#2a3442] focus:border-[#c5a059] rounded-sm px-2 py-1 text-xs text-[#f7f5f2] font-mono"
+											className: "w-16 bg-white border border-slate-300 focus:border-[#163B8C] rounded-lg px-2.5 py-1.5 text-xs text-[#0D2558] font-bold tabular-nums focus:outline-none"
 										})]
 									})]
 								})
@@ -10013,15 +10199,15 @@ var PropertyFormModal = ({ property, initialTab = "basics", isOpen, onClose, onS
 							className: "space-y-4",
 							children: [
 								/* @__PURE__ */ jsxs("div", {
-									className: "p-3.5 bg-[#141922] border border-[#c5a059]/40 rounded-sm space-y-1",
+									className: "p-4 bg-[#EEF3FB] border border-[#163B8C]/25 rounded-xl space-y-1.5",
 									children: [
 										/* @__PURE__ */ jsxs("div", {
-											className: "flex items-center justify-between mb-1",
+											className: "flex items-center justify-between",
 											children: [/* @__PURE__ */ jsxs("label", {
-												className: "font-mono text-[#c5a059] uppercase block font-semibold text-xs flex items-center gap-1.5",
-												children: [/* @__PURE__ */ jsx(MapPin, { className: "w-3.5 h-3.5" }), "Admin-Managed Location *"]
+												className: "text-[#0D2558] uppercase font-bold text-xs flex items-center gap-1.5",
+												children: [/* @__PURE__ */ jsx(MapPin, { className: "w-3.5 h-3.5 text-[#DC1F26]" }), "Admin-Managed Location *"]
 											}), /* @__PURE__ */ jsx("span", {
-												className: "text-[10px] text-[#8a909a] font-mono",
+												className: "text-[10px] text-[#163B8C] font-semibold uppercase tracking-wide",
 												children: "Dynamic Master Dropdown"
 											})]
 										}),
@@ -10038,7 +10224,7 @@ var PropertyFormModal = ({ property, initialTab = "basics", isOpen, onClose, onS
 												}
 											},
 											required: true,
-											className: "w-full bg-[#181f2a] border border-[#2a3442] focus:border-[#c5a059] rounded-sm px-3 py-2 text-xs text-[#f7f5f2] focus:outline-none cursor-pointer",
+											className: "w-full bg-white border border-slate-300 focus:border-[#163B8C] rounded-xl px-3.5 py-2.5 text-xs text-[#0D2558] font-medium focus:outline-none cursor-pointer",
 											children: [/* @__PURE__ */ jsx("option", {
 												value: "",
 												children: "-- Select Admin Location --"
@@ -10054,17 +10240,17 @@ var PropertyFormModal = ({ property, initialTab = "basics", isOpen, onClose, onS
 											}, loc.id))]
 										}),
 										/* @__PURE__ */ jsx("p", {
-											className: "text-[11px] text-[#8a909a] pt-1",
+											className: "text-[11px] text-slate-600 pt-0.5",
 											children: "Properties linked to this location automatically show up under that location's public tab on Homepage & Category pages."
 										})
 									]
 								}),
 								/* @__PURE__ */ jsxs("div", {
-									className: "grid grid-cols-1 sm:grid-cols-12 gap-3",
+									className: "grid grid-cols-1 sm:grid-cols-12 gap-3.5",
 									children: [/* @__PURE__ */ jsxs("div", {
 										className: "sm:col-span-7",
 										children: [/* @__PURE__ */ jsx("label", {
-											className: "font-mono text-[#8a909a] uppercase block mb-1",
+											className: LABEL_CLASS,
 											children: "Street Address / Estate Name *"
 										}), /* @__PURE__ */ jsx("input", {
 											type: "text",
@@ -10072,12 +10258,12 @@ var PropertyFormModal = ({ property, initialTab = "basics", isOpen, onClose, onS
 											value: address,
 											onChange: (e) => setAddress(e.target.value),
 											placeholder: "e.g. 14 Himalayan Boulevard, Sector 8",
-											className: "w-full bg-[#181f2a] border border-[#2a3442] focus:border-[#c5a059] rounded-sm px-3 py-2 text-xs text-[#f7f5f2] focus:outline-none"
+											className: INPUT_CLASS
 										})]
 									}), /* @__PURE__ */ jsxs("div", {
 										className: "sm:col-span-5",
 										children: [/* @__PURE__ */ jsx("label", {
-											className: "font-mono text-[#8a909a] uppercase block mb-1",
+											className: LABEL_CLASS,
 											children: "Locality / Sector / Neighborhood *"
 										}), /* @__PURE__ */ jsx("input", {
 											type: "text",
@@ -10085,7 +10271,7 @@ var PropertyFormModal = ({ property, initialTab = "basics", isOpen, onClose, onS
 											value: locality,
 											onChange: (e) => setLocality(e.target.value),
 											placeholder: "e.g. Sector 8 / Sukhna Lake Enclave",
-											className: "w-full bg-[#181f2a] border border-[#2a3442] focus:border-[#c5a059] rounded-sm px-3 py-2 text-xs text-[#f7f5f2] focus:outline-none"
+											className: INPUT_CLASS
 										})]
 									})]
 								}),
@@ -10093,7 +10279,7 @@ var PropertyFormModal = ({ property, initialTab = "basics", isOpen, onClose, onS
 									className: "grid grid-cols-1 sm:grid-cols-3 gap-4",
 									children: [
 										/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
-											className: "font-mono text-[#8a909a] uppercase block mb-1",
+											className: LABEL_CLASS,
 											children: "City *"
 										}), /* @__PURE__ */ jsx("input", {
 											type: "text",
@@ -10101,20 +10287,20 @@ var PropertyFormModal = ({ property, initialTab = "basics", isOpen, onClose, onS
 											value: city,
 											onChange: (e) => setCity(e.target.value),
 											placeholder: "e.g. Chandigarh / Mohali / Mumbai",
-											className: "w-full bg-[#181f2a] border border-[#2a3442] focus:border-[#c5a059] rounded-sm px-3 py-2 text-xs text-[#f7f5f2] focus:outline-none"
+											className: INPUT_CLASS
 										})] }),
 										/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
-											className: "font-mono text-[#8a909a] uppercase block mb-1",
+											className: LABEL_CLASS,
 											children: "State / Region"
 										}), /* @__PURE__ */ jsx("input", {
 											type: "text",
 											value: stateRegion,
 											onChange: (e) => setStateRegion(e.target.value),
 											placeholder: "e.g. Punjab / Chandigarh Tricity",
-											className: "w-full bg-[#181f2a] border border-[#2a3442] focus:border-[#c5a059] rounded-sm px-3 py-2 text-xs text-[#f7f5f2] focus:outline-none"
+											className: INPUT_CLASS
 										})] }),
 										/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
-											className: "font-mono text-[#8a909a] uppercase block mb-1",
+											className: LABEL_CLASS,
 											children: "Country *"
 										}), /* @__PURE__ */ jsx("input", {
 											type: "text",
@@ -10122,31 +10308,112 @@ var PropertyFormModal = ({ property, initialTab = "basics", isOpen, onClose, onS
 											value: country,
 											onChange: (e) => setCountry(e.target.value),
 											placeholder: "e.g. India",
-											className: "w-full bg-[#181f2a] border border-[#2a3442] focus:border-[#c5a059] rounded-sm px-3 py-2 text-xs text-[#f7f5f2] focus:outline-none"
+											className: INPUT_CLASS
 										})] })
 									]
 								}),
 								/* @__PURE__ */ jsxs("div", {
-									className: "grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2",
+									className: "grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1",
 									children: [/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
-										className: "font-mono text-[#8a909a] uppercase block mb-1",
+										className: LABEL_CLASS,
 										children: "Latitude"
 									}), /* @__PURE__ */ jsx("input", {
 										type: "number",
-										step: "0.0001",
+										step: "0.000001",
 										value: lat,
 										onChange: (e) => setLat(Number(e.target.value)),
-										className: "w-full bg-[#181f2a] border border-[#2a3442] focus:border-[#c5a059] rounded-sm px-3 py-2 text-xs text-[#f7f5f2] font-mono focus:outline-none"
+										className: `${INPUT_CLASS} font-mono`
 									})] }), /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
-										className: "font-mono text-[#8a909a] uppercase block mb-1",
+										className: LABEL_CLASS,
 										children: "Longitude"
 									}), /* @__PURE__ */ jsx("input", {
 										type: "number",
-										step: "0.0001",
+										step: "0.000001",
 										value: lng,
 										onChange: (e) => setLng(Number(e.target.value)),
-										className: "w-full bg-[#181f2a] border border-[#2a3442] focus:border-[#c5a059] rounded-sm px-3 py-2 text-xs text-[#f7f5f2] font-mono focus:outline-none"
+										className: `${INPUT_CLASS} font-mono`
 									})] })]
+								}),
+								/* @__PURE__ */ jsxs("div", {
+									className: "p-4 bg-[#F7F9FC] border border-slate-200 rounded-xl space-y-3",
+									children: [
+										/* @__PURE__ */ jsxs("div", {
+											className: "flex flex-wrap items-center justify-between gap-2",
+											children: [/* @__PURE__ */ jsxs("label", {
+												className: "text-xs font-bold uppercase tracking-wide text-[#0D2558] flex items-center gap-1.5",
+												children: [/* @__PURE__ */ jsx(Map$1, { className: "w-4 h-4 text-[#163B8C]" }), "Google Maps Embed Code or URL (Optional)"]
+											}), /* @__PURE__ */ jsxs("div", {
+												className: "flex items-center gap-2",
+												children: [extractedMapCoords && /* @__PURE__ */ jsxs("button", {
+													type: "button",
+													onClick: () => {
+														setLat(Number(extractedMapCoords.lat.toFixed(6)));
+														setLng(Number(extractedMapCoords.lng.toFixed(6)));
+													},
+													className: "text-[11px] font-bold text-[#163B8C] hover:text-[#DC1F26] bg-white border border-slate-200 px-2.5 py-1 rounded-lg cursor-pointer transition-colors",
+													children: [
+														"Apply Coordinates (",
+														extractedMapCoords.lat.toFixed(4),
+														", ",
+														extractedMapCoords.lng.toFixed(4),
+														")"
+													]
+												}), hasMapEmbedInput && /* @__PURE__ */ jsx("button", {
+													type: "button",
+													onClick: () => setMapEmbedInput(""),
+													className: "text-[11px] font-semibold text-slate-500 hover:text-[#DC1F26] cursor-pointer",
+													children: "Clear"
+												})]
+											})]
+										}),
+										/* @__PURE__ */ jsx("textarea", {
+											rows: 3,
+											value: mapEmbedInput,
+											onChange: (e) => handleMapEmbedChange(e.target.value),
+											placeholder: "Paste full <iframe src=\"https://www.google.com/maps/embed?...\"></iframe> code or Google Maps embed URL",
+											className: "w-full bg-white border border-slate-200 focus:border-[#163B8C] rounded-xl p-3 text-xs text-[#0D2558] font-mono placeholder:text-slate-400 focus:outline-none leading-relaxed"
+										}),
+										/* @__PURE__ */ jsx("p", {
+											className: "text-[11px] text-slate-500 leading-relaxed",
+											children: "Only the verified Google Maps embed URL is stored and rendered on the property page. If left blank, the property detail page automatically falls back to the Latitude & Longitude coordinates above."
+										}),
+										mapEmbedInvalid && /* @__PURE__ */ jsxs("div", {
+											className: "p-2.5 bg-red-50 border border-red-200 rounded-xl text-xs text-[#DC1F26] flex items-start gap-2",
+											children: [/* @__PURE__ */ jsx(AlertCircle, { className: "w-4 h-4 shrink-0 mt-0.5" }), /* @__PURE__ */ jsxs("span", { children: [
+												"Unrecognized map embed. Please paste an official Google Maps ",
+												/* @__PURE__ */ jsx("code", {
+													className: "font-mono font-semibold",
+													children: "<iframe>"
+												}),
+												" snippet or a ",
+												/* @__PURE__ */ jsx("code", {
+													className: "font-mono font-semibold",
+													children: "https://www.google.com/maps/embed?..."
+												}),
+												" URL."
+											] })]
+										}),
+										parsedMapEmbedUrl && /* @__PURE__ */ jsxs("div", {
+											className: "space-y-2.5 pt-1",
+											children: [/* @__PURE__ */ jsxs("div", {
+												className: "flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-lg",
+												children: [/* @__PURE__ */ jsx(CheckCircle2, { className: "w-3.5 h-3.5 shrink-0" }), /* @__PURE__ */ jsx("span", {
+													className: "truncate",
+													children: "Verified Google Maps Embed URL detected"
+												})]
+											}), /* @__PURE__ */ jsx("div", {
+												className: "w-full h-48 rounded-xl overflow-hidden border border-slate-200 bg-white",
+												children: /* @__PURE__ */ jsx("iframe", {
+													src: parsedMapEmbedUrl,
+													title: `${title || "Property"} Map Preview`,
+													className: "w-full h-full border-0",
+													loading: "lazy",
+													referrerPolicy: "no-referrer-when-downgrade",
+													allowFullScreen: true
+												})
+											})]
+										})
+									]
 								})
 							]
 						}),
@@ -10162,38 +10429,38 @@ var PropertyFormModal = ({ property, initialTab = "basics", isOpen, onClose, onS
 								className: "space-y-6",
 								children: [
 									/* @__PURE__ */ jsx("div", {
-										className: "p-5 bg-[#121821] border border-[#c5a059]/40 rounded-sm space-y-4",
+										className: "p-5 bg-[#EEF3FB] border border-[#163B8C]/25 rounded-2xl space-y-4",
 										children: /* @__PURE__ */ jsxs("div", {
 											className: "flex flex-col sm:flex-row sm:items-center justify-between gap-4",
 											children: [/* @__PURE__ */ jsxs("div", {
 												className: "flex items-center gap-4 min-w-0",
 												children: [/* @__PURE__ */ jsx("div", {
-													className: `w-28 h-20 rounded-sm overflow-hidden border border-[#2a3442] shrink-0 flex items-center justify-center ${resolvedPrimary.isLogo ? "bg-[#0b0f14] p-2" : "bg-[#161c24]"}`,
+													className: `w-28 h-20 rounded-xl overflow-hidden border border-slate-200 shrink-0 flex items-center justify-center ${resolvedPrimary.isLogo ? "bg-white p-2" : "bg-slate-100"}`,
 													children: resolvedPrimary.url ? /* @__PURE__ */ jsx("img", {
 														src: resolvedPrimary.url,
 														alt: title || "Primary Cover",
 														className: `w-full h-full ${resolvedPrimary.isLogo ? "object-contain" : "object-cover"}`
-													}) : /* @__PURE__ */ jsx(Image, { className: "w-6 h-6 text-[#64748b]" })
+													}) : /* @__PURE__ */ jsx(Image, { className: "w-6 h-6 text-slate-400" })
 												}), /* @__PURE__ */ jsxs("div", {
 													className: "min-w-0 space-y-1",
 													children: [/* @__PURE__ */ jsxs("div", {
 														className: "flex items-center gap-2 flex-wrap",
 														children: [/* @__PURE__ */ jsx("h4", {
-															className: "font-mono text-[#c5a059] uppercase font-semibold text-xs",
+															className: "text-[#0D2558] uppercase font-bold text-xs",
 															children: "Main Cover Image"
 														}), /* @__PURE__ */ jsxs("span", {
-															className: `text-[10px] font-mono px-2 py-0.5 rounded-sm uppercase flex items-center gap-1 ${hasManualMainImage ? "bg-emerald-950/70 text-emerald-300 border border-emerald-800/60" : resolvedPrimary.isLogo ? "bg-amber-950/70 text-amber-300 border border-amber-800/60" : "bg-[#1a222d] text-[#cbd5e1] border border-[#2b3544]"}`,
+															className: `text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase flex items-center gap-1 border ${hasManualMainImage ? "bg-emerald-50 text-emerald-700 border-emerald-200" : resolvedPrimary.isLogo ? "bg-amber-50 text-amber-700 border-amber-200" : "bg-white text-[#163B8C] border-slate-200"}`,
 															children: [hasManualMainImage && /* @__PURE__ */ jsx(ShieldCheck, { className: "w-3 h-3" }), /* @__PURE__ */ jsx("span", { children: hasManualMainImage ? "Manual Override (Locked on Sync)" : resolvedPrimary.isLogo ? "Source Website Logo Fallback" : resolvedPrimary.origin === "wp_featured" ? "WordPress Featured Photo" : "Scraped Property Photo" })]
 														})]
 													}), /* @__PURE__ */ jsx("p", {
-														className: "text-[11px] text-[#8a909a]",
+														className: "text-[11px] text-slate-600",
 														children: "Upload or change the main cover photo here. Manual images always take top priority and are never overwritten by WordPress syncs."
 													})]
 												})]
 											}), /* @__PURE__ */ jsx("div", {
 												className: "shrink-0",
 												children: /* @__PURE__ */ jsxs("label", {
-													className: `inline-flex items-center gap-2 px-4 py-2 bg-[#c5a059] hover:bg-[#d4af5f] text-[#0c0f12] text-xs font-semibold uppercase tracking-wider rounded-sm cursor-pointer shadow-sm transition-colors ${uploadingMainImage ? "opacity-50 pointer-events-none" : ""}`,
+													className: `inline-flex items-center gap-2 px-4 py-2.5 bg-[#DC1F26] hover:bg-[#B91C1C] text-white text-xs font-bold uppercase tracking-wider rounded-xl cursor-pointer shadow-sm transition-colors ${uploadingMainImage ? "opacity-50 pointer-events-none" : ""}`,
 													children: [uploadingMainImage ? /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(RefreshCw, { className: "w-3.5 h-3.5 animate-spin" }), /* @__PURE__ */ jsx("span", { children: "Uploading..." })] }) : /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(Upload, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ jsx("span", { children: "Upload / Change Main Image" })] }), /* @__PURE__ */ jsx("input", {
 														type: "file",
 														accept: "image/*",
@@ -10206,17 +10473,17 @@ var PropertyFormModal = ({ property, initialTab = "basics", isOpen, onClose, onS
 										})
 									}),
 									/* @__PURE__ */ jsxs("div", {
-										className: "p-5 bg-[#141922] border border-[#262f3d] rounded-sm space-y-3",
+										className: "p-5 bg-[#F7F9FC] border border-slate-200 rounded-2xl space-y-3",
 										children: [/* @__PURE__ */ jsxs("div", {
 											className: "flex flex-col sm:flex-row sm:items-center justify-between gap-2",
 											children: [/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsxs("h4", {
-												className: "font-mono text-[#c5a059] uppercase font-semibold text-xs flex items-center gap-1.5",
-												children: [/* @__PURE__ */ jsx(Upload, { className: "w-3.5 h-3.5" }), "Add Additional Gallery Photos"]
+												className: "text-[#0D2558] uppercase font-bold text-xs flex items-center gap-1.5",
+												children: [/* @__PURE__ */ jsx(Upload, { className: "w-3.5 h-3.5 text-[#163B8C]" }), "Add Additional Gallery Photos"]
 											}), /* @__PURE__ */ jsx("p", {
-												className: "text-[11px] text-[#8a909a]",
+												className: "text-[11px] text-slate-500 mt-0.5",
 												children: "Select multiple photos from your local system (JPG, PNG, WebP) to add to the property gallery."
 											})] }), /* @__PURE__ */ jsx("div", { children: /* @__PURE__ */ jsxs("label", {
-												className: `inline-flex items-center gap-2 px-4 py-2 bg-[#1e2633] hover:bg-[#c5a059] hover:text-[#0c0f12] text-[#f7f5f2] text-xs font-semibold uppercase tracking-wider rounded-sm cursor-pointer shadow-sm transition-colors ${uploadingPhotos ? "opacity-50 pointer-events-none" : ""}`,
+												className: `inline-flex items-center gap-2 px-4 py-2 bg-[#0D2558] hover:bg-[#163B8C] text-white text-xs font-bold uppercase tracking-wider rounded-xl cursor-pointer shadow-xs transition-colors ${uploadingPhotos ? "opacity-50 pointer-events-none" : ""}`,
 												children: [uploadingPhotos ? /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(RefreshCw, { className: "w-3.5 h-3.5 animate-spin" }), /* @__PURE__ */ jsx("span", { children: "Uploading..." })] }) : /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(Upload, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ jsx("span", { children: "Browse Files" })] }), /* @__PURE__ */ jsx("input", {
 													type: "file",
 													multiple: true,
@@ -10227,14 +10494,14 @@ var PropertyFormModal = ({ property, initialTab = "basics", isOpen, onClose, onS
 												})]
 											}) })]
 										}), uploadError && /* @__PURE__ */ jsx("p", {
-											className: "text-xs text-red-400 bg-red-950/40 p-2 rounded border border-red-800/50",
+											className: "text-xs text-[#DC1F26] bg-red-50 p-2.5 rounded-xl border border-red-200",
 											children: uploadError
 										})]
 									}),
 									/* @__PURE__ */ jsxs("div", {
-										className: "p-4 bg-[#141922] border border-[#262f3d] rounded-sm space-y-3",
+										className: "p-4 bg-[#F7F9FC] border border-slate-200 rounded-2xl space-y-3",
 										children: [/* @__PURE__ */ jsx("h4", {
-											className: "font-mono text-[#8a909a] uppercase text-[11px]",
+											className: "font-bold text-slate-600 uppercase text-[11px]",
 											children: "Or Add Image by URL / CDN Link"
 										}), /* @__PURE__ */ jsxs("div", {
 											className: "grid grid-cols-1 sm:grid-cols-12 gap-3",
@@ -10246,7 +10513,7 @@ var PropertyFormModal = ({ property, initialTab = "basics", isOpen, onClose, onS
 														value: newImageUrl,
 														onChange: (e) => setNewImageUrl(e.target.value),
 														placeholder: "https://images.unsplash.com/... or asset URL",
-														className: "w-full bg-[#181f2a] border border-[#2a3442] focus:border-[#c5a059] rounded-sm px-3 py-2 text-xs text-[#f7f5f2] focus:outline-none"
+														className: "w-full bg-white border border-slate-200 focus:border-[#163B8C] rounded-xl px-3.5 py-2 text-xs text-[#0D2558] focus:outline-none"
 													})
 												}),
 												/* @__PURE__ */ jsx("div", {
@@ -10256,7 +10523,7 @@ var PropertyFormModal = ({ property, initialTab = "basics", isOpen, onClose, onS
 														value: newImageCaption,
 														onChange: (e) => setNewImageCaption(e.target.value),
 														placeholder: "Caption (e.g. Master Living Suite)",
-														className: "w-full bg-[#181f2a] border border-[#2a3442] focus:border-[#c5a059] rounded-sm px-3 py-2 text-xs text-[#f7f5f2] focus:outline-none"
+														className: "w-full bg-white border border-slate-200 focus:border-[#163B8C] rounded-xl px-3.5 py-2 text-xs text-[#0D2558] focus:outline-none"
 													})
 												}),
 												/* @__PURE__ */ jsx("div", {
@@ -10264,7 +10531,7 @@ var PropertyFormModal = ({ property, initialTab = "basics", isOpen, onClose, onS
 													children: /* @__PURE__ */ jsxs("button", {
 														type: "button",
 														onClick: handleAddImage,
-														className: "w-full py-2 bg-[#1e2633] hover:bg-[#c5a059] hover:text-[#0c0f12] font-semibold uppercase tracking-wider rounded-sm cursor-pointer flex items-center justify-center gap-1 transition-colors",
+														className: "w-full py-2 bg-[#0D2558] hover:bg-[#163B8C] text-white font-bold uppercase tracking-wider rounded-xl cursor-pointer flex items-center justify-center gap-1 transition-colors",
 														children: [/* @__PURE__ */ jsx(Plus, { className: "w-3.5 h-3.5" }), "Add URL"]
 													})
 												})
@@ -10276,20 +10543,20 @@ var PropertyFormModal = ({ property, initialTab = "basics", isOpen, onClose, onS
 										children: [/* @__PURE__ */ jsxs("div", {
 											className: "flex items-center justify-between",
 											children: [/* @__PURE__ */ jsxs("span", {
-												className: "font-mono text-[#8a909a] uppercase block",
+												className: "font-bold text-[#0D2558] uppercase block",
 												children: [
 													"Configured Gallery Photos (",
 													images.length,
 													")"
 												]
 											}), /* @__PURE__ */ jsx("span", {
-												className: "text-[11px] text-[#8a909a]",
+												className: "text-[11px] text-slate-500",
 												children: "Click star to set Cover Image"
 											})]
 										}), /* @__PURE__ */ jsx("div", {
 											className: "grid grid-cols-2 sm:grid-cols-3 gap-4",
 											children: images.map((img) => /* @__PURE__ */ jsxs("div", {
-												className: `relative aspect-[4/3] rounded-sm overflow-hidden border-2 bg-[#161c24] group ${img.isPrimary ? "border-[#c5a059]" : "border-[#263140]"}`,
+												className: `relative aspect-[4/3] rounded-xl overflow-hidden border-2 bg-slate-100 group ${img.isPrimary ? "border-[#DC1F26] shadow-sm" : "border-slate-200"}`,
 												children: [
 													/* @__PURE__ */ jsx("img", {
 														src: img.url,
@@ -10297,23 +10564,23 @@ var PropertyFormModal = ({ property, initialTab = "basics", isOpen, onClose, onS
 														className: "w-full h-full object-cover"
 													}),
 													/* @__PURE__ */ jsxs("div", {
-														className: "absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2",
+														className: "absolute inset-0 bg-[#0D2558]/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2",
 														children: [/* @__PURE__ */ jsx("button", {
 															type: "button",
 															onClick: () => handleSetPrimaryImage(img.id),
-															className: `p-1.5 rounded-sm text-xs cursor-pointer ${img.isPrimary ? "bg-[#c5a059] text-[#0c0f12]" : "bg-white/20 text-white hover:bg-[#c5a059]"}`,
+															className: `p-2 rounded-lg text-xs cursor-pointer ${img.isPrimary ? "bg-[#DC1F26] text-white" : "bg-white text-[#0D2558] hover:bg-[#DC1F26] hover:text-white"}`,
 															title: "Set as Primary Cover",
 															children: /* @__PURE__ */ jsx(Star, { className: "w-4 h-4" })
 														}), /* @__PURE__ */ jsx("button", {
 															type: "button",
 															onClick: () => handleRemoveImage(img.id),
-															className: "p-1.5 bg-red-600/80 text-white rounded-sm hover:bg-red-600 cursor-pointer",
+															className: "p-2 bg-[#DC1F26] text-white rounded-lg hover:bg-[#B91C1C] cursor-pointer",
 															title: "Delete photo",
 															children: /* @__PURE__ */ jsx(Trash2, { className: "w-4 h-4" })
 														})]
 													}),
 													img.isPrimary && /* @__PURE__ */ jsx("span", {
-														className: "absolute top-2 left-2 bg-[#c5a059] text-[#0c0f12] text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-sm",
+														className: "absolute top-2 left-2 bg-[#DC1F26] text-white text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full shadow-sm",
 														children: "Primary Cover"
 													})
 												]
@@ -10330,39 +10597,39 @@ var PropertyFormModal = ({ property, initialTab = "basics", isOpen, onClose, onS
 									className: "grid grid-cols-2 sm:grid-cols-5 gap-3",
 									children: [
 										/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
-											className: "font-mono text-[#8a909a] uppercase block mb-1",
+											className: LABEL_CLASS,
 											children: "Bedrooms"
 										}), /* @__PURE__ */ jsx("input", {
 											type: "number",
 											value: bedrooms,
 											onChange: (e) => setBedrooms(Number(e.target.value)),
-											className: "w-full bg-[#181f2a] border border-[#2a3442] rounded-sm px-3 py-2 text-xs text-[#f7f5f2] font-mono"
+											className: `${INPUT_CLASS} tabular-nums`
 										})] }),
 										/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
-											className: "font-mono text-[#8a909a] uppercase block mb-1",
+											className: LABEL_CLASS,
 											children: "Bathrooms"
 										}), /* @__PURE__ */ jsx("input", {
 											type: "number",
 											value: bathrooms,
 											onChange: (e) => setBathrooms(Number(e.target.value)),
-											className: "w-full bg-[#181f2a] border border-[#2a3442] rounded-sm px-3 py-2 text-xs text-[#f7f5f2] font-mono"
+											className: `${INPUT_CLASS} tabular-nums`
 										})] }),
 										/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
-											className: "font-mono text-[#8a909a] uppercase block mb-1",
+											className: LABEL_CLASS,
 											children: "Interior Area"
 										}), /* @__PURE__ */ jsx("input", {
 											type: "number",
 											value: interiorAreaSqFt,
 											onChange: (e) => setInteriorAreaSqFt(Number(e.target.value)),
-											className: "w-full bg-[#181f2a] border border-[#2a3442] rounded-sm px-3 py-2 text-xs text-[#f7f5f2] font-mono"
+											className: `${INPUT_CLASS} tabular-nums`
 										})] }),
 										/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
-											className: "font-mono text-[#8a909a] uppercase block mb-1",
+											className: LABEL_CLASS,
 											children: "Area Unit"
 										}), /* @__PURE__ */ jsxs("select", {
 											value: areaUnit,
 											onChange: (e) => setAreaUnit(e.target.value),
-											className: "w-full bg-[#181f2a] border border-[#2a3442] rounded-sm px-3 py-2 text-xs text-[#f7f5f2] cursor-pointer",
+											className: `${INPUT_CLASS} cursor-pointer`,
 											children: [
 												/* @__PURE__ */ jsx("option", {
 													value: "sq ft",
@@ -10383,45 +10650,45 @@ var PropertyFormModal = ({ property, initialTab = "basics", isOpen, onClose, onS
 											]
 										})] }),
 										/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
-											className: "font-mono text-[#8a909a] uppercase block mb-1",
+											className: LABEL_CLASS,
 											children: "Lot Size (Acres)"
 										}), /* @__PURE__ */ jsx("input", {
 											type: "number",
 											step: "0.1",
 											value: lotSizeAcres,
 											onChange: (e) => setLotSizeAcres(Number(e.target.value)),
-											className: "w-full bg-[#181f2a] border border-[#2a3442] rounded-sm px-3 py-2 text-xs text-[#f7f5f2] font-mono"
+											className: `${INPUT_CLASS} tabular-nums`
 										})] })
 									]
 								}),
 								/* @__PURE__ */ jsxs("div", {
-									className: "space-y-3 pt-3 border-t border-[#202732]",
+									className: "space-y-3 pt-4 border-t border-slate-200",
 									children: [
 										/* @__PURE__ */ jsxs("div", {
 											className: "flex items-center justify-between",
 											children: [/* @__PURE__ */ jsxs("span", {
-												className: "font-mono text-[#c5a059] uppercase block text-xs",
+												className: "font-bold text-[#0D2558] uppercase block text-xs",
 												children: [
 													"Key Architectural Highlights (",
 													highlights.length,
 													")"
 												]
 											}), /* @__PURE__ */ jsx("span", {
-												className: "text-[11px] text-[#8a909a]",
+												className: "text-[11px] text-slate-500",
 												children: "Shown prominently on detail page"
 											})]
 										}),
 										/* @__PURE__ */ jsx("div", {
 											className: "space-y-1.5",
 											children: highlights.map((h) => /* @__PURE__ */ jsxs("div", {
-												className: "flex items-center justify-between bg-[#141922] px-3 py-1.5 rounded-sm border border-[#222b37]",
+												className: "flex items-center justify-between bg-[#F7F9FC] px-3.5 py-2 rounded-xl border border-slate-200",
 												children: [/* @__PURE__ */ jsxs("span", {
-													className: "text-[#f7f5f2] text-xs",
+													className: "text-[#0D2558] font-medium text-xs",
 													children: ["• ", h]
 												}), /* @__PURE__ */ jsx("button", {
 													type: "button",
 													onClick: () => handleRemoveHighlight(h),
-													className: "text-[#8a909a] hover:text-red-400 p-0.5 cursor-pointer",
+													className: "text-slate-400 hover:text-[#DC1F26] p-1 cursor-pointer",
 													children: /* @__PURE__ */ jsx(Trash2, { className: "w-3.5 h-3.5" })
 												})]
 											}, h))
@@ -10433,21 +10700,21 @@ var PropertyFormModal = ({ property, initialTab = "basics", isOpen, onClose, onS
 												value: newHighlight,
 												onChange: (e) => setNewHighlight(e.target.value),
 												placeholder: "e.g. Unobstructed Himalayan Foothill Views / Rooftop Helipad...",
-												className: "flex-1 bg-[#181f2a] border border-[#2a3442] rounded-sm px-3 py-1.5 text-xs text-[#f7f5f2] focus:outline-none"
+												className: INPUT_CLASS
 											}), /* @__PURE__ */ jsx("button", {
 												type: "button",
 												onClick: handleAddHighlight,
-												className: "px-4 py-1.5 bg-[#1e2633] hover:bg-[#c5a059] hover:text-[#0c0f12] text-xs font-semibold rounded-sm cursor-pointer transition-colors",
+												className: "px-4 py-2.5 bg-[#0D2558] hover:bg-[#163B8C] text-white text-xs font-bold rounded-xl cursor-pointer transition-colors shrink-0",
 												children: "Add Highlight"
 											})]
 										})
 									]
 								}),
 								/* @__PURE__ */ jsxs("div", {
-									className: "space-y-3 pt-3 border-t border-[#202732]",
+									className: "space-y-3 pt-4 border-t border-slate-200",
 									children: [
 										/* @__PURE__ */ jsxs("span", {
-											className: "font-mono text-[#8a909a] uppercase block",
+											className: "font-bold text-[#0D2558] uppercase block",
 											children: [
 												"Estate Amenities Multi-Select (",
 												amenities.length,
@@ -10457,11 +10724,11 @@ var PropertyFormModal = ({ property, initialTab = "basics", isOpen, onClose, onS
 										/* @__PURE__ */ jsx("div", {
 											className: "flex flex-wrap gap-2",
 											children: amenities.map((a) => /* @__PURE__ */ jsxs("span", {
-												className: "inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#181f2a] border border-[#263140] rounded-sm text-xs text-[#cbd5e1]",
+												className: "inline-flex items-center gap-1.5 px-3 py-1 bg-[#EEF3FB] border border-[#163B8C]/20 rounded-full text-xs font-medium text-[#0D2558]",
 												children: [/* @__PURE__ */ jsx("span", { children: a }), /* @__PURE__ */ jsx("button", {
 													type: "button",
 													onClick: () => handleRemoveAmenity(a),
-													className: "text-[#8a909a] hover:text-red-400 cursor-pointer",
+													className: "text-slate-500 hover:text-[#DC1F26] cursor-pointer font-bold",
 													children: "×"
 												})]
 											}, a))
@@ -10473,40 +10740,40 @@ var PropertyFormModal = ({ property, initialTab = "basics", isOpen, onClose, onS
 												value: newAmenity,
 												onChange: (e) => setNewAmenity(e.target.value),
 												placeholder: "Add amenity (e.g. Private Helipad, Wine Cellar...)",
-												className: "flex-1 bg-[#181f2a] border border-[#2a3442] rounded-sm px-3 py-1.5 text-xs text-[#f7f5f2] focus:outline-none"
+												className: INPUT_CLASS
 											}), /* @__PURE__ */ jsx("button", {
 												type: "button",
 												onClick: handleAddAmenity,
-												className: "px-4 py-1.5 bg-[#1e2633] hover:bg-[#c5a059] hover:text-[#0c0f12] text-xs font-semibold rounded-sm cursor-pointer",
+												className: "px-4 py-2.5 bg-[#0D2558] hover:bg-[#163B8C] text-white text-xs font-bold rounded-xl cursor-pointer transition-colors shrink-0",
 												children: "Add"
 											})]
 										})
 									]
 								}),
 								/* @__PURE__ */ jsxs("div", {
-									className: "space-y-3 pt-3 border-t border-[#202732]",
+									className: "space-y-3 pt-4 border-t border-slate-200",
 									children: [
 										/* @__PURE__ */ jsx("span", {
-											className: "font-mono text-[#8a909a] uppercase block",
+											className: "font-bold text-[#0D2558] uppercase block",
 											children: "Technical Specifications"
 										}),
 										/* @__PURE__ */ jsx("div", {
 											className: "space-y-2",
 											children: specs.map((s, idx) => /* @__PURE__ */ jsxs("div", {
-												className: "flex items-center gap-2 bg-[#141922] p-2 rounded-sm border border-[#222b37]",
+												className: "flex items-center gap-2 bg-[#F7F9FC] p-2.5 rounded-xl border border-slate-200",
 												children: [
 													/* @__PURE__ */ jsx("span", {
-														className: "font-mono text-[#c5a059] w-1/3 truncate",
+														className: "font-bold text-[#163B8C] w-1/3 truncate",
 														children: s.key
 													}),
 													/* @__PURE__ */ jsx("span", {
-														className: "text-[#f7f5f2] flex-1 truncate",
+														className: "text-[#0D2558] flex-1 truncate",
 														children: s.val
 													}),
 													/* @__PURE__ */ jsx("button", {
 														type: "button",
 														onClick: () => handleRemoveSpec(idx),
-														className: "text-[#8a909a] hover:text-red-400 p-1 cursor-pointer",
+														className: "text-slate-400 hover:text-[#DC1F26] p-1 cursor-pointer",
 														children: /* @__PURE__ */ jsx(Trash2, { className: "w-3.5 h-3.5" })
 													})
 												]
@@ -10520,19 +10787,19 @@ var PropertyFormModal = ({ property, initialTab = "basics", isOpen, onClose, onS
 													value: newSpecKey,
 													onChange: (e) => setNewSpecKey(e.target.value),
 													placeholder: "Specification Key (e.g. Ceiling Height)",
-													className: "sm:col-span-5 bg-[#181f2a] border border-[#2a3442] rounded-sm px-3 py-1.5 text-xs text-[#f7f5f2] focus:outline-none"
+													className: `sm:col-span-5 ${INPUT_CLASS}`
 												}),
 												/* @__PURE__ */ jsx("input", {
 													type: "text",
 													value: newSpecVal,
 													onChange: (e) => setNewSpecVal(e.target.value),
 													placeholder: "Value (e.g. 4.2m Double Height)",
-													className: "sm:col-span-5 bg-[#181f2a] border border-[#2a3442] rounded-sm px-3 py-1.5 text-xs text-[#f7f5f2] focus:outline-none"
+													className: `sm:col-span-5 ${INPUT_CLASS}`
 												}),
 												/* @__PURE__ */ jsx("button", {
 													type: "button",
 													onClick: handleAddSpec,
-													className: "sm:col-span-2 py-1.5 bg-[#1e2633] hover:bg-[#c5a059] hover:text-[#0c0f12] text-xs font-semibold rounded-sm cursor-pointer",
+													className: "sm:col-span-2 py-2.5 bg-[#0D2558] hover:bg-[#163B8C] text-white text-xs font-bold rounded-xl cursor-pointer transition-colors",
 													children: "Add"
 												})
 											]
@@ -10544,41 +10811,41 @@ var PropertyFormModal = ({ property, initialTab = "basics", isOpen, onClose, onS
 						activeTab === "seo" && /* @__PURE__ */ jsxs("div", {
 							className: "space-y-4",
 							children: [/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
-								className: "font-mono text-[#8a909a] uppercase block mb-1",
+								className: LABEL_CLASS,
 								children: "Meta Title Tag"
 							}), /* @__PURE__ */ jsx("input", {
 								type: "text",
 								value: metaTitle,
 								onChange: (e) => setMetaTitle(e.target.value),
 								placeholder: "e.g. Villa Sol de Mar – Port d'Andratx Luxury Real Estate",
-								className: "w-full bg-[#181f2a] border border-[#2a3442] rounded-sm px-3 py-2 text-xs text-[#f7f5f2]"
+								className: INPUT_CLASS
 							})] }), /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
-								className: "font-mono text-[#8a909a] uppercase block mb-1",
+								className: LABEL_CLASS,
 								children: "Meta Description"
 							}), /* @__PURE__ */ jsx("textarea", {
 								rows: 3,
 								value: metaDescription,
 								onChange: (e) => setMetaDescription(e.target.value),
 								placeholder: "Summarize key architectural features and price for Google search snippets (120-160 chars)...",
-								className: "w-full bg-[#181f2a] border border-[#2a3442] rounded-sm p-3 text-xs text-[#f7f5f2]"
+								className: INPUT_CLASS
 							})] })]
 						}),
 						saveError && /* @__PURE__ */ jsxs("div", {
-							className: "p-3 bg-red-950/50 border border-red-700/80 rounded-sm text-xs text-red-200 flex items-start gap-2 font-mono",
-							children: [/* @__PURE__ */ jsx(AlertCircle, { className: "w-4 h-4 text-red-400 shrink-0 mt-0.5" }), /* @__PURE__ */ jsx("span", { children: saveError })]
+							className: "p-3.5 bg-red-50 border border-red-200 rounded-xl text-xs text-[#DC1F26] flex items-start gap-2 font-medium",
+							children: [/* @__PURE__ */ jsx(AlertCircle, { className: "w-4 h-4 shrink-0 mt-0.5" }), /* @__PURE__ */ jsx("span", { children: saveError })]
 						}),
 						/* @__PURE__ */ jsxs("div", {
-							className: "flex items-center justify-end gap-3 pt-6 border-t border-[#202732]",
+							className: "flex items-center justify-end gap-3 pt-5 border-t border-slate-200",
 							children: [/* @__PURE__ */ jsx("button", {
 								type: "button",
 								onClick: onClose,
 								disabled: saving,
-								className: "px-5 py-2.5 bg-[#161c24] hover:bg-[#202732] disabled:opacity-50 text-[#cbd5e1] text-xs uppercase font-medium rounded-sm cursor-pointer",
+								className: "px-5 py-2.5 bg-slate-100 hover:bg-slate-200 disabled:opacity-50 text-slate-700 text-xs uppercase font-bold rounded-xl cursor-pointer transition-colors",
 								children: "Cancel"
 							}), /* @__PURE__ */ jsxs("button", {
 								type: "submit",
 								disabled: saving,
-								className: "px-6 py-2.5 bg-[#c5a059] hover:bg-[#d4af5f] disabled:opacity-60 text-[#0c0f12] text-xs uppercase tracking-widest font-semibold rounded-sm transition-all flex items-center gap-1.5 cursor-pointer shadow-md",
+								className: "px-6 py-2.5 bg-[#DC1F26] hover:bg-[#B91C1C] disabled:opacity-60 text-white text-xs uppercase tracking-wider font-bold rounded-xl transition-all flex items-center gap-1.5 cursor-pointer shadow-md shadow-[#DC1F26]/20",
 								children: [/* @__PURE__ */ jsx(Save, { className: "w-4 h-4" }), /* @__PURE__ */ jsx("span", { children: saving ? "Saving..." : isEditing ? "Save Revisions" : "Publish to Registry" })]
 							})]
 						})
@@ -11409,30 +11676,33 @@ var WordPressSyncHub = ({ onRefreshProperties }) => {
 	const reviewCount = tasks.filter((t) => t.status === "Needs Review").length;
 	const failedCount = tasks.filter((t) => t.status === "Failed").length;
 	return /* @__PURE__ */ jsxs("div", {
-		className: "space-y-8",
+		className: "space-y-6",
 		children: [
 			/* @__PURE__ */ jsx("div", {
-				className: "bg-[#12161d] border border-[#222b37] p-6 rounded-sm",
+				className: "bg-white border border-slate-200 p-6 rounded-2xl shadow-xs",
 				children: /* @__PURE__ */ jsxs("div", {
 					className: "flex flex-col md:flex-row items-start md:items-center justify-between gap-4",
 					children: [/* @__PURE__ */ jsxs("div", {
-						className: "space-y-1",
+						className: "space-y-1.5",
 						children: [/* @__PURE__ */ jsxs("div", {
-							className: "flex items-center gap-2",
-							children: [/* @__PURE__ */ jsx(Globe, { className: "w-5 h-5 text-[#c5a059]" }), /* @__PURE__ */ jsx("h2", {
-								className: "font-serif text-xl font-medium text-white",
+							className: "flex items-center gap-2.5",
+							children: [/* @__PURE__ */ jsx("div", {
+								className: "w-9 h-9 rounded-xl bg-[#EEF3FB] text-[#163B8C] flex items-center justify-center shrink-0",
+								children: /* @__PURE__ */ jsx(Globe, { className: "w-5 h-5" })
+							}), /* @__PURE__ */ jsx("h2", {
+								className: "text-xl font-extrabold text-[#0D2558] tracking-tight",
 								children: "Universal One-Page Property Website Importer & Multi-Site Hub"
 							})]
 						}), /* @__PURE__ */ jsx("p", {
-							className: "text-xs text-[#8a909a] max-w-2xl leading-relaxed",
-							children: "Consolidate ~60 project & single-page property websites. Features SSRF-protected server crawler, Elementor & HTML section heuristics, currency normalization (INR), RERA verification, gallery extraction, and duplicate-safe central persistence."
+							className: "text-xs text-slate-600 max-w-2xl leading-relaxed",
+							children: "Consolidate ~60 project & single-page property websites. Features SSRF-protected server crawler, Elementor & HTML section heuristics, currency normalization (INR), RERA verification, Google Maps iframe extraction, gallery extraction, and duplicate-safe central persistence."
 						})]
 					}), /* @__PURE__ */ jsxs("div", {
-						className: "flex items-center gap-1 bg-[#0c0f12] p-1 rounded-sm border border-[#222b37]",
+						className: "flex flex-wrap items-center gap-1 bg-[#F7F9FC] p-1 rounded-xl border border-slate-200 shrink-0",
 						children: [
 							/* @__PURE__ */ jsxs("button", {
 								onClick: () => setActiveTab("universal"),
-								className: `px-3 py-1.5 text-xs font-mono uppercase tracking-wider rounded-sm transition-all cursor-pointer ${activeTab === "universal" ? "bg-[#c5a059] text-[#0c0f12] font-semibold shadow" : "text-[#8a909a] hover:text-white"}`,
+								className: `px-3.5 py-2 text-xs font-bold uppercase tracking-wider rounded-lg transition-all cursor-pointer ${activeTab === "universal" ? "bg-[#0D2558] text-white shadow-xs" : "text-slate-600 hover:text-[#0D2558]"}`,
 								children: [
 									"Universal Importer (",
 									tasks.length,
@@ -11441,7 +11711,7 @@ var WordPressSyncHub = ({ onRefreshProperties }) => {
 							}),
 							/* @__PURE__ */ jsxs("button", {
 								onClick: () => setActiveTab("rest-connectors"),
-								className: `px-3 py-1.5 text-xs font-mono uppercase tracking-wider rounded-sm transition-all cursor-pointer ${activeTab === "rest-connectors" ? "bg-[#c5a059] text-[#0c0f12] font-semibold shadow" : "text-[#8a909a] hover:text-white"}`,
+								className: `px-3.5 py-2 text-xs font-bold uppercase tracking-wider rounded-lg transition-all cursor-pointer ${activeTab === "rest-connectors" ? "bg-[#0D2558] text-white shadow-xs" : "text-slate-600 hover:text-[#0D2558]"}`,
 								children: [
 									"REST Connectors (",
 									sources.length,
@@ -11450,7 +11720,7 @@ var WordPressSyncHub = ({ onRefreshProperties }) => {
 							}),
 							/* @__PURE__ */ jsx("button", {
 								onClick: () => setActiveTab("audit-logs"),
-								className: `px-3 py-1.5 text-xs font-mono uppercase tracking-wider rounded-sm transition-all cursor-pointer ${activeTab === "audit-logs" ? "bg-[#c5a059] text-[#0c0f12] font-semibold shadow" : "text-[#8a909a] hover:text-white"}`,
+								className: `px-3.5 py-2 text-xs font-bold uppercase tracking-wider rounded-lg transition-all cursor-pointer ${activeTab === "audit-logs" ? "bg-[#0D2558] text-white shadow-xs" : "text-slate-600 hover:text-[#0D2558]"}`,
 								children: "Sync Audit Logs"
 							})
 						]
@@ -11461,94 +11731,94 @@ var WordPressSyncHub = ({ onRefreshProperties }) => {
 				className: "space-y-6",
 				children: [
 					/* @__PURE__ */ jsxs("div", {
-						className: "grid grid-cols-2 sm:grid-cols-6 gap-3 font-mono text-xs",
+						className: "grid grid-cols-2 sm:grid-cols-6 gap-3 text-xs",
 						children: [
 							/* @__PURE__ */ jsxs("div", {
-								className: "p-3 bg-[#101419] border border-[#202732] rounded-sm",
+								className: "p-3.5 bg-white border border-slate-200 rounded-xl shadow-xs",
 								children: [/* @__PURE__ */ jsx("span", {
-									className: "text-[#8a909a] text-[10px] uppercase block",
+									className: "text-slate-500 text-[10px] font-bold uppercase block",
 									children: "Total Queue"
 								}), /* @__PURE__ */ jsxs("span", {
-									className: "text-lg font-semibold text-white",
+									className: "text-lg font-extrabold text-[#0D2558] tabular-nums",
 									children: [tasks.length, " Sites"]
 								})]
 							}),
 							/* @__PURE__ */ jsxs("div", {
-								className: "p-3 bg-[#101419] border border-emerald-900/50 rounded-sm",
+								className: "p-3.5 bg-white border border-emerald-200 rounded-xl shadow-xs",
 								children: [/* @__PURE__ */ jsx("span", {
-									className: "text-emerald-400 text-[10px] uppercase block",
+									className: "text-emerald-700 text-[10px] font-bold uppercase block",
 									children: "Imported"
 								}), /* @__PURE__ */ jsx("span", {
-									className: "text-lg font-semibold text-emerald-400",
+									className: "text-lg font-extrabold text-emerald-700 tabular-nums",
 									children: importedCount
 								})]
 							}),
 							/* @__PURE__ */ jsxs("div", {
-								className: "p-3 bg-[#101419] border border-purple-900/50 rounded-sm",
+								className: "p-3.5 bg-white border border-purple-200 rounded-xl shadow-xs",
 								children: [/* @__PURE__ */ jsx("span", {
-									className: "text-purple-400 text-[10px] uppercase block",
+									className: "text-purple-700 text-[10px] font-bold uppercase block",
 									children: "Partial"
 								}), /* @__PURE__ */ jsx("span", {
-									className: "text-lg font-semibold text-purple-400",
+									className: "text-lg font-extrabold text-purple-700 tabular-nums",
 									children: partialCount
 								})]
 							}),
 							/* @__PURE__ */ jsxs("div", {
-								className: "p-3 bg-[#101419] border border-amber-900/50 rounded-sm",
+								className: "p-3.5 bg-white border border-amber-200 rounded-xl shadow-xs",
 								children: [/* @__PURE__ */ jsx("span", {
-									className: "text-amber-400 text-[10px] uppercase block",
+									className: "text-amber-700 text-[10px] font-bold uppercase block",
 									children: "Needs Review"
 								}), /* @__PURE__ */ jsx("span", {
-									className: "text-lg font-semibold text-amber-400",
+									className: "text-lg font-extrabold text-amber-700 tabular-nums",
 									children: reviewCount
 								})]
 							}),
 							/* @__PURE__ */ jsxs("div", {
-								className: "p-3 bg-[#101419] border border-red-900/50 rounded-sm",
+								className: "p-3.5 bg-white border border-red-200 rounded-xl shadow-xs",
 								children: [/* @__PURE__ */ jsx("span", {
-									className: "text-red-400 text-[10px] uppercase block",
+									className: "text-[#DC1F26] text-[10px] font-bold uppercase block",
 									children: "Failed / Stale"
 								}), /* @__PURE__ */ jsx("span", {
-									className: "text-lg font-semibold text-red-400",
+									className: "text-lg font-extrabold text-[#DC1F26] tabular-nums",
 									children: failedCount
 								})]
 							}),
 							/* @__PURE__ */ jsxs("div", {
-								className: "p-3 bg-[#101419] border border-[#c5a059]/40 rounded-sm",
+								className: "p-3.5 bg-[#EEF3FB] border border-[#163B8C]/20 rounded-xl shadow-xs",
 								children: [/* @__PURE__ */ jsx("span", {
-									className: "text-[#c5a059] text-[10px] uppercase block",
+									className: "text-[#163B8C] text-[10px] font-bold uppercase block",
 									children: "Capacity Target"
 								}), /* @__PURE__ */ jsx("span", {
-									className: "text-lg font-semibold text-[#c5a059]",
+									className: "text-lg font-extrabold text-[#0D2558] tabular-nums",
 									children: "60 Websites"
 								})]
 							})
 						]
 					}),
 					/* @__PURE__ */ jsxs("div", {
-						className: "bg-[#101419] border border-[#202732] p-5 rounded-sm space-y-4",
+						className: "bg-white border border-slate-200 p-6 rounded-2xl space-y-4 shadow-xs",
 						children: [
 							/* @__PURE__ */ jsxs("div", {
 								className: "flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3",
 								children: [/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsxs("h3", {
-									className: "font-serif text-base font-medium text-white flex items-center gap-2",
-									children: [/* @__PURE__ */ jsx(Plus, { className: "w-4 h-4 text-[#c5a059]" }), /* @__PURE__ */ jsx("span", { children: "Bulk Website Input (Paste URLs or Upload CSV)" })]
+									className: "text-base font-extrabold text-[#0D2558] flex items-center gap-2",
+									children: [/* @__PURE__ */ jsx(Plus, { className: "w-4 h-4 text-[#DC1F26]" }), /* @__PURE__ */ jsx("span", { children: "Bulk Website Input (Paste URLs or Upload CSV)" })]
 								}), /* @__PURE__ */ jsx("p", {
-									className: "text-xs text-[#8a909a] mt-0.5",
+									className: "text-xs text-slate-500 mt-0.5",
 									children: "Paste one or more website URLs (separated by newlines or commas), or upload a CSV containing project website URLs."
 								})] }), /* @__PURE__ */ jsxs("div", {
-									className: "flex items-center gap-2 shrink-0",
+									className: "flex flex-wrap items-center gap-2 shrink-0",
 									children: [/* @__PURE__ */ jsxs("button", {
 										onClick: () => {
 											handleAddUrls(["https://hlppalmgreen.com/"]);
 										},
-										className: "px-3 py-1.5 bg-[#18202b] hover:bg-[#222c3b] border border-[#2e3b4d] text-[#c5a059] text-xs font-mono rounded-sm cursor-pointer flex items-center gap-1.5",
+										className: "px-3.5 py-2 bg-[#EEF3FB] hover:bg-[#0D2558] border border-[#163B8C]/20 text-[#0D2558] hover:text-white text-xs font-bold rounded-xl cursor-pointer flex items-center gap-1.5 transition-colors",
 										title: "Load primary verified test website",
 										children: [/* @__PURE__ */ jsx(Sparkles, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ jsx("span", { children: "Add HLP Palm Greens" })]
 									}), /* @__PURE__ */ jsxs("label", {
-										className: "px-3 py-1.5 bg-[#18202b] hover:bg-[#222c3b] border border-[#2e3b4d] text-[#cbd5e1] text-xs font-mono rounded-sm cursor-pointer flex items-center gap-1.5",
+										className: "px-3.5 py-2 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-bold rounded-xl cursor-pointer flex items-center gap-1.5 transition-colors",
 										children: [
-											/* @__PURE__ */ jsx(FileSpreadsheet, { className: "w-3.5 h-3.5 text-[#c5a059]" }),
+											/* @__PURE__ */ jsx(FileSpreadsheet, { className: "w-3.5 h-3.5 text-[#163B8C]" }),
 											/* @__PURE__ */ jsx("span", { children: "Upload CSV" }),
 											/* @__PURE__ */ jsx("input", {
 												ref: fileInputRef,
@@ -11568,7 +11838,7 @@ var WordPressSyncHub = ({ onRefreshProperties }) => {
 									onChange: (e) => setUrlInput(e.target.value),
 									placeholder: "Paste website URLs here, one per line (e.g. https://hlppalmgreen.com/)",
 									rows: 3,
-									className: "w-full bg-[#0c0f12] border border-[#222b37] focus:border-[#c5a059] rounded-sm p-3 text-xs text-white font-mono placeholder:text-[#525a66] outline-none"
+									className: "w-full bg-[#F7F9FC] border border-slate-200 focus:border-[#163B8C] focus:bg-white rounded-xl p-3.5 text-xs text-[#0D2558] font-mono placeholder:text-slate-400 outline-none transition-colors"
 								}), /* @__PURE__ */ jsxs("div", {
 									className: "flex flex-wrap items-center justify-between gap-3",
 									children: [/* @__PURE__ */ jsx("button", {
@@ -11578,14 +11848,14 @@ var WordPressSyncHub = ({ onRefreshProperties }) => {
 											handleAddUrls(lines);
 										},
 										disabled: !urlInput.trim(),
-										className: "px-4 py-2 bg-[#202732] hover:bg-[#2c3746] disabled:opacity-40 text-white text-xs font-mono uppercase tracking-wider rounded-sm cursor-pointer",
+										className: "px-4 py-2.5 bg-[#0D2558] hover:bg-[#163B8C] disabled:opacity-40 text-white text-xs font-bold uppercase tracking-wider rounded-xl cursor-pointer transition-colors",
 										children: "Add URLs to Scanner Queue"
 									}), /* @__PURE__ */ jsxs("div", {
-										className: "flex items-center gap-3",
+										className: "flex flex-wrap items-center gap-3",
 										children: [/* @__PURE__ */ jsx("button", {
 											onClick: () => handleRunScan(tasks),
 											disabled: isScanning || tasks.length === 0,
-											className: "px-5 py-2 bg-[#c5a059] hover:bg-[#d4af5f] disabled:opacity-40 text-[#0c0f12] text-xs font-semibold uppercase tracking-wider rounded-sm flex items-center gap-2 cursor-pointer shadow-sm",
+											className: "px-5 py-2.5 bg-[#DC1F26] hover:bg-[#B91C1C] disabled:opacity-40 text-white text-xs font-bold uppercase tracking-wider rounded-xl flex items-center gap-2 cursor-pointer shadow-sm transition-colors",
 											children: isScanning ? /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(RefreshCw, { className: "w-4 h-4 animate-spin" }), /* @__PURE__ */ jsxs("span", { children: [
 												"Inspecting Queue (",
 												scanProgress,
@@ -11598,7 +11868,7 @@ var WordPressSyncHub = ({ onRefreshProperties }) => {
 										}), /* @__PURE__ */ jsxs("button", {
 											onClick: () => setShowPreviewModal(true),
 											disabled: scannedCount === 0 || isScanning,
-											className: "px-4 py-2 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 text-white text-xs font-semibold uppercase tracking-wider rounded-sm flex items-center gap-1.5 cursor-pointer shadow-sm",
+											className: "px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 text-white text-xs font-bold uppercase tracking-wider rounded-xl flex items-center gap-1.5 cursor-pointer shadow-sm transition-colors",
 											children: [/* @__PURE__ */ jsx(CheckCircle2, { className: "w-4 h-4" }), /* @__PURE__ */ jsxs("span", { children: [
 												"Preview & Commit (",
 												scannedCount,
@@ -11609,17 +11879,17 @@ var WordPressSyncHub = ({ onRefreshProperties }) => {
 								})]
 							}),
 							isScanning && /* @__PURE__ */ jsxs("div", {
-								className: "space-y-2 pt-2 border-t border-[#1e2530]",
+								className: "space-y-2 pt-3 border-t border-slate-200",
 								children: [/* @__PURE__ */ jsxs("div", {
-									className: "flex justify-between text-xs font-mono text-[#cbd5e1]",
+									className: "flex justify-between text-xs font-medium text-slate-600",
 									children: [/* @__PURE__ */ jsx("span", { children: scanStatusMessage }), /* @__PURE__ */ jsxs("span", {
-										className: "text-[#c5a059]",
+										className: "text-[#163B8C] font-bold",
 										children: [scanProgress, "%"]
 									})]
 								}), /* @__PURE__ */ jsx("div", {
-									className: "w-full h-1.5 bg-[#0c0f12] rounded-full overflow-hidden",
+									className: "w-full h-2 bg-slate-100 rounded-full overflow-hidden",
 									children: /* @__PURE__ */ jsx("div", {
-										className: "h-full bg-gradient-to-r from-[#c5a059] to-[#d4af5f] transition-all duration-300",
+										className: "h-full bg-gradient-to-r from-[#0D2558] via-[#163B8C] to-[#DC1F26] transition-all duration-300",
 										style: { width: `${scanProgress}%` }
 									})
 								})]
@@ -11627,46 +11897,46 @@ var WordPressSyncHub = ({ onRefreshProperties }) => {
 						]
 					}),
 					/* @__PURE__ */ jsxs("div", {
-						className: "bg-[#101419] border border-[#202732] rounded-sm overflow-hidden shadow-lg",
+						className: "bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs",
 						children: [/* @__PURE__ */ jsxs("div", {
-							className: "p-4 border-b border-[#1f2631] flex items-center justify-between text-xs font-mono text-[#8a909a]",
+							className: "px-5 py-3.5 bg-[#F7F9FC] border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-600",
 							children: [/* @__PURE__ */ jsxs("span", { children: [
 								"Website Inspection Queue (",
 								tasks.length,
 								")"
 							] }), /* @__PURE__ */ jsxs("div", {
-								className: "flex items-center gap-3",
+								className: "flex flex-wrap items-center gap-3 text-[11px] font-semibold",
 								children: [
 									/* @__PURE__ */ jsxs("span", {
 										className: "flex items-center gap-1.5",
-										children: [/* @__PURE__ */ jsx("span", { className: "w-2 h-2 rounded-full bg-emerald-400" }), " Imported"]
+										children: [/* @__PURE__ */ jsx("span", { className: "w-2 h-2 rounded-full bg-emerald-500" }), " Imported"]
 									}),
 									/* @__PURE__ */ jsxs("span", {
 										className: "flex items-center gap-1.5",
-										children: [/* @__PURE__ */ jsx("span", { className: "w-2 h-2 rounded-full bg-purple-400" }), " Partial"]
+										children: [/* @__PURE__ */ jsx("span", { className: "w-2 h-2 rounded-full bg-purple-500" }), " Partial"]
 									}),
 									/* @__PURE__ */ jsxs("span", {
 										className: "flex items-center gap-1.5",
-										children: [/* @__PURE__ */ jsx("span", { className: "w-2 h-2 rounded-full bg-amber-400" }), " Needs Review"]
+										children: [/* @__PURE__ */ jsx("span", { className: "w-2 h-2 rounded-full bg-amber-500" }), " Needs Review"]
 									}),
 									/* @__PURE__ */ jsxs("span", {
 										className: "flex items-center gap-1.5",
-										children: [/* @__PURE__ */ jsx("span", { className: "w-2 h-2 rounded-full bg-red-400" }), " Failed"]
+										children: [/* @__PURE__ */ jsx("span", { className: "w-2 h-2 rounded-full bg-[#DC1F26]" }), " Failed"]
 									})
 								]
 							})]
 						}), /* @__PURE__ */ jsx("div", {
-							className: "divide-y divide-[#1b212b]",
+							className: "divide-y divide-slate-100",
 							children: tasks.length === 0 ? /* @__PURE__ */ jsxs("div", {
 								className: "p-12 text-center space-y-3",
-								children: [/* @__PURE__ */ jsx(Globe, { className: "w-8 h-8 text-[#525a66] mx-auto" }), /* @__PURE__ */ jsx("p", {
-									className: "text-sm text-[#8a909a]",
+								children: [/* @__PURE__ */ jsx(Globe, { className: "w-8 h-8 text-slate-300 mx-auto" }), /* @__PURE__ */ jsx("p", {
+									className: "text-sm text-slate-500",
 									children: "No websites in import queue. Paste URLs above or upload a CSV file."
 								})]
 							}) : tasks.map((task) => {
 								const data = task.data;
 								return /* @__PURE__ */ jsxs("div", {
-									className: "p-4 hover:bg-[#131922] transition-colors flex flex-col lg:flex-row lg:items-center justify-between gap-4",
+									className: "p-4 sm:p-5 hover:bg-[#F7F9FC] transition-colors flex flex-col lg:flex-row lg:items-center justify-between gap-4",
 									children: [/* @__PURE__ */ jsxs("div", {
 										className: "space-y-1.5 min-w-0 max-w-2xl",
 										children: [
@@ -11674,18 +11944,22 @@ var WordPressSyncHub = ({ onRefreshProperties }) => {
 												className: "flex items-center gap-2 flex-wrap",
 												children: [
 													/* @__PURE__ */ jsx("span", {
-														className: `text-[10px] font-mono px-2 py-0.5 rounded-sm uppercase tracking-wider font-semibold border ${task.status === "Imported" ? "bg-emerald-950/80 text-emerald-300 border-emerald-800" : task.status === "Partial" ? "bg-purple-950/80 text-purple-300 border-purple-800" : task.status === "Needs Review" ? "bg-amber-950/80 text-amber-300 border-amber-800" : task.status === "Scanning" ? "bg-blue-950/80 text-blue-300 border-blue-800 animate-pulse" : task.status === "Failed" ? "bg-red-950/80 text-red-300 border-red-800" : "bg-[#1b222d] text-[#8a909a] border-[#293444]"}`,
+														className: `text-[10px] px-2.5 py-0.5 rounded-full uppercase tracking-wider font-bold border ${task.status === "Imported" ? "bg-emerald-50 text-emerald-700 border-emerald-200" : task.status === "Partial" ? "bg-purple-50 text-purple-700 border-purple-200" : task.status === "Needs Review" ? "bg-amber-50 text-amber-700 border-amber-200" : task.status === "Scanning" ? "bg-blue-50 text-[#163B8C] border-blue-200 animate-pulse" : task.status === "Failed" ? "bg-red-50 text-[#DC1F26] border-red-200" : "bg-slate-100 text-slate-600 border-slate-200"}`,
 														children: task.status
 													}),
 													data && /* @__PURE__ */ jsx("span", {
-														className: "text-[10px] font-mono px-2 py-0.5 rounded-sm bg-[#161c24] text-[#c5a059] border border-[#2a3442]",
+														className: "text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#EEF3FB] text-[#163B8C] border border-[#163B8C]/20",
 														children: data.sourceType === "wordpress_elementor_html" ? "WordPress Elementor" : "One-Page HTML Scraper"
+													}),
+													data?.mapEmbedUrl && /* @__PURE__ */ jsxs("span", {
+														className: "text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1",
+														children: [/* @__PURE__ */ jsx(Compass, { className: "w-3 h-3" }), /* @__PURE__ */ jsx("span", { children: "Google Map Extracted" })]
 													}),
 													/* @__PURE__ */ jsxs("a", {
 														href: task.url,
 														target: "_blank",
 														rel: "noopener noreferrer",
-														className: "text-xs text-[#8a909a] hover:text-[#c5a059] font-mono truncate flex items-center gap-1",
+														className: "text-xs text-slate-500 hover:text-[#163B8C] font-mono truncate flex items-center gap-1",
 														children: [/* @__PURE__ */ jsx("span", { children: task.url }), /* @__PURE__ */ jsx(ExternalLink, { className: "w-3 h-3 shrink-0" })]
 													})
 												]
@@ -11693,59 +11967,59 @@ var WordPressSyncHub = ({ onRefreshProperties }) => {
 											/* @__PURE__ */ jsxs("div", {
 												className: "flex items-baseline gap-2",
 												children: [/* @__PURE__ */ jsx("h4", {
-													className: "font-serif text-base font-medium text-white truncate",
+													className: "text-base font-bold text-[#0D2558] truncate",
 													children: data ? data.title : "Pending Initial Scan"
 												}), data?.developer && /* @__PURE__ */ jsxs("span", {
-													className: "text-xs font-mono text-[#c5a059] shrink-0",
+													className: "text-xs font-semibold text-[#163B8C] shrink-0",
 													children: ["by ", data.developer]
 												})]
 											}),
 											data ? /* @__PURE__ */ jsxs("div", {
-												className: "flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#cbd5e1] font-mono",
+												className: "flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600",
 												children: [
 													/* @__PURE__ */ jsxs("span", {
-														className: "text-[#8a909a] flex items-center gap-1",
+														className: "flex items-center gap-1",
 														children: [
-															/* @__PURE__ */ jsx(MapPin, { className: "w-3 h-3 text-[#c5a059]" }),
+															/* @__PURE__ */ jsx(MapPin, { className: "w-3.5 h-3.5 text-[#DC1F26]" }),
 															data.city,
 															", ",
 															data.stateRegion
 														]
 													}),
 													/* @__PURE__ */ jsxs("span", {
-														className: "text-[#8a909a] flex items-center gap-1",
-														children: [/* @__PURE__ */ jsx(Tag, { className: "w-3 h-3 text-[#c5a059]" }), data.originalPriceText || `₹ ${(data.priceInInr || 0).toLocaleString()}`]
+														className: "flex items-center gap-1 font-semibold text-[#0D2558]",
+														children: [/* @__PURE__ */ jsx(Tag, { className: "w-3.5 h-3.5 text-[#163B8C]" }), data.originalPriceText || `₹ ${(data.priceInInr || 0).toLocaleString()}`]
 													}),
 													/* @__PURE__ */ jsxs("span", {
-														className: "text-[#8a909a] flex items-center gap-1",
+														className: "flex items-center gap-1",
 														children: [
-															/* @__PURE__ */ jsx(Image, { className: "w-3 h-3 text-[#c5a059]" }),
+															/* @__PURE__ */ jsx(Image, { className: "w-3.5 h-3.5 text-[#163B8C]" }),
 															data.images.length,
 															" Images"
 														]
 													}),
 													/* @__PURE__ */ jsxs("span", {
-														className: "text-[#8a909a] flex items-center gap-1",
-														children: [/* @__PURE__ */ jsx(FileCheck2, { className: "w-3 h-3 text-[#c5a059]" }), data.extractionConfidence.rera ? "RERA Verified" : "RERA: Review"]
+														className: "flex items-center gap-1",
+														children: [/* @__PURE__ */ jsx(FileCheck2, { className: "w-3.5 h-3.5 text-[#163B8C]" }), data.extractionConfidence.rera ? "RERA Verified" : "RERA: Review"]
 													}),
 													(() => {
 														const match = storage.findMatchingLocation(data.city, data.address);
 														return match ? /* @__PURE__ */ jsxs("span", {
-															className: "px-1.5 py-0.5 rounded text-[10px] bg-emerald-950/80 text-emerald-300 border border-emerald-800/60 font-mono",
+															className: "px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200",
 															children: ["Location: ", match.name]
 														}) : /* @__PURE__ */ jsx("span", {
-															className: "px-1.5 py-0.5 rounded text-[10px] bg-amber-950/80 text-amber-300 border border-amber-800/60 font-mono",
+															className: "px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200",
 															children: "Location: Review"
 														});
 													})()
 												]
 											}) : /* @__PURE__ */ jsx("p", {
-												className: "text-xs text-[#737a85] font-mono",
+												className: "text-xs text-slate-500",
 												children: task.statusMessage || "Click Inspect to run server-side scraper"
 											}),
 											task.error && /* @__PURE__ */ jsxs("p", {
-												className: "text-xs text-red-400 font-mono flex items-center gap-1 mt-1",
-												children: [/* @__PURE__ */ jsx(AlertTriangle, { className: "w-3 h-3 shrink-0" }), /* @__PURE__ */ jsx("span", { children: task.error })]
+												className: "text-xs text-[#DC1F26] font-medium flex items-center gap-1 mt-1",
+												children: [/* @__PURE__ */ jsx(AlertTriangle, { className: "w-3.5 h-3.5 shrink-0" }), /* @__PURE__ */ jsx("span", { children: task.error })]
 											})
 										]
 									}), /* @__PURE__ */ jsxs("div", {
@@ -11753,8 +12027,8 @@ var WordPressSyncHub = ({ onRefreshProperties }) => {
 										children: [
 											data && /* @__PURE__ */ jsxs("button", {
 												onClick: () => setSelectedTaskForDetail(task),
-												className: "px-3 py-1.5 bg-[#18202b] hover:bg-[#232d3d] border border-[#2e3b4d] text-[#cbd5e1] hover:text-white text-xs font-mono rounded-sm cursor-pointer flex items-center gap-1.5",
-												children: [/* @__PURE__ */ jsx(Eye, { className: "w-3.5 h-3.5 text-[#c5a059]" }), /* @__PURE__ */ jsx("span", { children: "Field Summary" })]
+												className: "px-3 py-1.5 bg-[#EEF3FB] hover:bg-[#0D2558] border border-[#163B8C]/20 text-[#0D2558] hover:text-white text-xs font-bold rounded-lg cursor-pointer flex items-center gap-1.5 transition-colors",
+												children: [/* @__PURE__ */ jsx(Eye, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ jsx("span", { children: "Field Summary" })]
 											}),
 											/* @__PURE__ */ jsxs("button", {
 												onClick: async () => {
@@ -11762,7 +12036,7 @@ var WordPressSyncHub = ({ onRefreshProperties }) => {
 													setTasks((prev) => prev.map((t) => t.id === task.id ? updated : t));
 												},
 												disabled: task.status === "Scanning",
-												className: "px-3 py-1.5 bg-[#18202b] hover:bg-[#232d3d] border border-[#2e3b4d] text-[#cbd5e1] hover:text-white text-xs font-mono rounded-sm cursor-pointer flex items-center gap-1.5",
+												className: "px-3 py-1.5 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-bold rounded-lg cursor-pointer flex items-center gap-1.5 transition-colors",
 												title: "Retry or re-scan this specific URL",
 												children: [/* @__PURE__ */ jsx(RefreshCw, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ jsx("span", { children: "Re-Scan" })]
 											}),
@@ -11770,9 +12044,9 @@ var WordPressSyncHub = ({ onRefreshProperties }) => {
 												onClick: () => {
 													setTasks((prev) => prev.filter((t) => t.id !== task.id));
 												},
-												className: "p-1.5 text-[#737a85] hover:text-red-400 cursor-pointer",
+												className: "p-2 bg-red-50 border border-red-200 text-[#DC1F26] hover:bg-[#DC1F26] hover:text-white rounded-lg cursor-pointer transition-colors",
 												title: "Remove from queue",
-												children: /* @__PURE__ */ jsx(Trash2, { className: "w-4 h-4" })
+												children: /* @__PURE__ */ jsx(Trash2, { className: "w-3.5 h-3.5" })
 											})
 										]
 									})]
@@ -11783,11 +12057,11 @@ var WordPressSyncHub = ({ onRefreshProperties }) => {
 				]
 			}),
 			activeTab === "rest-connectors" && /* @__PURE__ */ jsxs("div", {
-				className: "grid grid-cols-1 lg:grid-cols-12 gap-8 items-start",
+				className: "grid grid-cols-1 lg:grid-cols-12 gap-6 items-start",
 				children: [/* @__PURE__ */ jsxs("div", {
 					className: "lg:col-span-5 space-y-4",
 					children: [/* @__PURE__ */ jsxs("div", {
-						className: "flex items-center justify-between text-xs font-mono text-[#8a909a] uppercase",
+						className: "flex items-center justify-between text-xs font-bold text-slate-500 uppercase tracking-wider",
 						children: [/* @__PURE__ */ jsxs("span", { children: [
 							"Configured REST Connectors (",
 							sources.length,
@@ -11823,21 +12097,21 @@ var WordPressSyncHub = ({ onRefreshProperties }) => {
 								setEditingSource(newSrc);
 								setIsAddingNew(true);
 							},
-							className: "px-2.5 py-1 bg-[#c5a059] text-[#0c0f12] text-[10px] font-semibold uppercase tracking-wider rounded-sm flex items-center gap-1 cursor-pointer",
-							children: [/* @__PURE__ */ jsx(Plus, { className: "w-3 h-3" }), /* @__PURE__ */ jsx("span", { children: "Add Connector" })]
+							className: "px-3 py-1.5 bg-[#DC1F26] hover:bg-[#B91C1C] text-white text-[11px] font-bold uppercase tracking-wider rounded-lg flex items-center gap-1 cursor-pointer shadow-xs transition-colors",
+							children: [/* @__PURE__ */ jsx(Plus, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ jsx("span", { children: "Add Connector" })]
 						})]
 					}), /* @__PURE__ */ jsx("div", {
-						className: "space-y-2.5",
+						className: "space-y-3",
 						children: sources.map((src) => {
 							const isSelected = selectedSource?.id === src.id;
 							return /* @__PURE__ */ jsxs("div", {
 								onClick: () => setSelectedSource(src),
-								className: `p-4 rounded-sm border transition-all cursor-pointer ${isSelected ? "bg-[#18202b] border-[#c5a059] shadow-md" : "bg-[#101419] border-[#202732] hover:border-[#333f52]"}`,
+								className: `p-4 rounded-2xl border transition-all cursor-pointer ${isSelected ? "bg-[#EEF3FB] border-[#163B8C] shadow-sm" : "bg-white border-slate-200 hover:border-[#163B8C]/40 shadow-xs"}`,
 								children: [/* @__PURE__ */ jsxs("div", {
 									className: "flex items-start justify-between gap-3",
 									children: [/* @__PURE__ */ jsxs("div", { children: [
 										/* @__PURE__ */ jsxs("span", {
-											className: "text-[10px] font-mono uppercase tracking-wider text-[#c5a059] block",
+											className: "text-[10px] font-bold uppercase tracking-wider text-[#163B8C] block",
 											children: [
 												src.postType,
 												" · ",
@@ -11845,19 +12119,19 @@ var WordPressSyncHub = ({ onRefreshProperties }) => {
 											]
 										}),
 										/* @__PURE__ */ jsx("h4", {
-											className: "font-serif text-base font-medium text-white mt-0.5",
+											className: "text-base font-bold text-[#0D2558] mt-0.5",
 											children: src.name
 										}),
 										/* @__PURE__ */ jsx("p", {
-											className: "text-[11px] text-[#8a909a] font-mono truncate max-w-xs mt-0.5",
+											className: "text-[11px] text-slate-500 font-mono truncate max-w-xs mt-0.5",
 											children: src.siteUrl
 										})
 									] }), /* @__PURE__ */ jsx("span", {
-										className: `text-[10px] px-2 py-0.5 rounded-sm font-mono uppercase ${src.status === "Active" ? "bg-emerald-950 text-emerald-300 border border-emerald-800" : "bg-[#1f2732] text-[#9ca3af]"}`,
+										className: `text-[10px] px-2.5 py-0.5 rounded-full font-bold uppercase border ${src.status === "Active" ? "bg-emerald-50 text-emerald-700 border-emerald-200" : "bg-slate-100 text-slate-600 border-slate-200"}`,
 										children: src.status
 									})]
 								}), /* @__PURE__ */ jsxs("div", {
-									className: "mt-3 pt-2.5 border-t border-[#1e2530] flex items-center justify-between text-[11px] text-[#737a85] font-mono",
+									className: "mt-3 pt-2.5 border-t border-slate-200/80 flex items-center justify-between text-[11px] text-slate-500 font-medium",
 									children: [/* @__PURE__ */ jsxs("span", { children: [
 										"Synchronized: ",
 										src.propertyCount || 0,
@@ -11873,21 +12147,21 @@ var WordPressSyncHub = ({ onRefreshProperties }) => {
 				}), selectedSource && /* @__PURE__ */ jsx("div", {
 					className: "lg:col-span-7 space-y-6",
 					children: /* @__PURE__ */ jsxs("div", {
-						className: "bg-[#101419] border border-[#202732] p-6 rounded-sm space-y-6 shadow-xl",
+						className: "bg-white border border-slate-200 p-6 rounded-2xl space-y-6 shadow-xs",
 						children: [
 							/* @__PURE__ */ jsxs("div", {
-								className: "flex items-start justify-between gap-4 pb-4 border-b border-[#1f2631]",
+								className: "flex items-start justify-between gap-4 pb-4 border-b border-slate-200",
 								children: [/* @__PURE__ */ jsxs("div", { children: [
 									/* @__PURE__ */ jsx("span", {
-										className: "text-[10px] font-mono uppercase tracking-[0.2em] text-[#c5a059] block mb-1",
+										className: "text-[11px] font-bold uppercase tracking-[0.16em] text-[#DC1F26] block mb-1",
 										children: "REST Endpoint Configuration"
 									}),
 									/* @__PURE__ */ jsx("h3", {
-										className: "font-serif text-2xl font-normal text-white",
+										className: "text-2xl font-extrabold text-[#0D2558] tracking-tight",
 										children: selectedSource.name
 									}),
 									/* @__PURE__ */ jsxs("p", {
-										className: "text-xs text-[#8a909a] font-mono mt-0.5",
+										className: "text-xs text-slate-500 font-mono mt-1",
 										children: [
 											"Endpoint: ",
 											selectedSource.restApiEndpoint,
@@ -11900,507 +12174,537 @@ var WordPressSyncHub = ({ onRefreshProperties }) => {
 									className: "flex items-center gap-2",
 									children: [/* @__PURE__ */ jsx("button", {
 										onClick: () => setEditingSource(selectedSource),
-										className: "p-2 bg-[#161c24] border border-[#2a3442] hover:border-[#c5a059] text-[#cbd5e1] rounded-sm cursor-pointer",
+										className: "p-2 bg-[#EEF3FB] border border-[#163B8C]/20 hover:bg-[#0D2558] text-[#0D2558] hover:text-white rounded-lg cursor-pointer transition-colors",
 										title: "Edit Mappings",
 										children: /* @__PURE__ */ jsx(Settings, { className: "w-4 h-4" })
 									}), /* @__PURE__ */ jsx("button", {
 										onClick: () => handleDeleteSource(selectedSource.id),
-										className: "p-2 bg-[#161c24] border border-[#2a3442] hover:border-red-600 text-[#cbd5e1] hover:text-red-400 rounded-sm cursor-pointer",
+										className: "p-2 bg-red-50 border border-red-200 hover:bg-[#DC1F26] text-[#DC1F26] hover:text-white rounded-lg cursor-pointer transition-colors",
 										title: "Remove Source",
 										children: /* @__PURE__ */ jsx(Trash2, { className: "w-4 h-4" })
 									})]
 								})]
 							}),
 							/* @__PURE__ */ jsxs("div", {
-								className: "flex items-center gap-3 pt-2",
+								className: "flex flex-wrap items-center gap-3 pt-1",
 								children: [/* @__PURE__ */ jsxs("button", {
 									onClick: () => handleRunRestSync(selectedSource, true),
 									disabled: isRestRunning,
-									className: "px-4 py-2 bg-[#1c232d] hover:bg-[#252f3d] disabled:opacity-50 text-[#cbd5e1] text-xs font-mono uppercase tracking-wider rounded-sm cursor-pointer flex items-center gap-2",
-									children: [/* @__PURE__ */ jsx(Play, { className: "w-3.5 h-3.5 text-[#c5a059]" }), /* @__PURE__ */ jsx("span", { children: "Run Dry-Run Audit" })]
+									className: "px-4 py-2.5 bg-[#EEF3FB] hover:bg-[#0D2558] border border-[#163B8C]/20 disabled:opacity-50 text-[#0D2558] hover:text-white text-xs font-bold uppercase tracking-wider rounded-xl cursor-pointer flex items-center gap-2 transition-colors",
+									children: [/* @__PURE__ */ jsx(Play, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ jsx("span", { children: "Run Dry-Run Audit" })]
 								}), /* @__PURE__ */ jsxs("button", {
 									onClick: () => handleRunRestSync(selectedSource, false),
 									disabled: isRestRunning,
-									className: "px-5 py-2 bg-[#c5a059] hover:bg-[#d4af5f] disabled:opacity-50 text-[#0c0f12] text-xs font-semibold uppercase tracking-wider rounded-sm cursor-pointer flex items-center gap-2",
+									className: "px-5 py-2.5 bg-[#DC1F26] hover:bg-[#B91C1C] disabled:opacity-50 text-white text-xs font-bold uppercase tracking-wider rounded-xl cursor-pointer flex items-center gap-2 shadow-sm transition-colors",
 									children: [/* @__PURE__ */ jsx(RefreshCw, { className: `w-3.5 h-3.5 ${isRestRunning ? "animate-spin" : ""}` }), /* @__PURE__ */ jsx("span", { children: "Synchronize Live" })]
 								})]
 							}),
 							isRestRunning && /* @__PURE__ */ jsxs("div", {
-								className: "space-y-1 pt-2",
+								className: "space-y-1.5 pt-2",
 								children: [/* @__PURE__ */ jsxs("div", {
-									className: "flex justify-between text-xs font-mono text-[#8a909a]",
-									children: [/* @__PURE__ */ jsx("span", { children: restProgressMsg }), /* @__PURE__ */ jsxs("span", { children: [restProgress, "%"] })]
+									className: "flex justify-between text-xs font-medium text-slate-600",
+									children: [/* @__PURE__ */ jsx("span", { children: restProgressMsg }), /* @__PURE__ */ jsxs("span", {
+										className: "font-bold text-[#163B8C]",
+										children: [restProgress, "%"]
+									})]
 								}), /* @__PURE__ */ jsx("div", {
-									className: "w-full h-1 bg-[#18202a] rounded-full overflow-hidden",
+									className: "w-full h-2 bg-slate-100 rounded-full overflow-hidden",
 									children: /* @__PURE__ */ jsx("div", {
-										className: "h-full bg-[#c5a059] transition-all",
+										className: "h-full bg-[#163B8C] transition-all",
 										style: { width: `${restProgress}%` }
 									})
 								})]
 							}),
 							restError && /* @__PURE__ */ jsxs("div", {
-								className: "p-3 bg-red-950/60 border border-red-700/80 rounded-sm text-xs font-mono text-red-200 flex items-center gap-2",
-								children: [/* @__PURE__ */ jsx(AlertTriangle, { className: "w-4 h-4 text-red-400 shrink-0" }), /* @__PURE__ */ jsx("span", { children: restError })]
+								className: "p-3.5 bg-red-50 border border-red-200 rounded-xl text-xs font-medium text-[#B91C1C] flex items-center gap-2",
+								children: [/* @__PURE__ */ jsx(AlertTriangle, { className: "w-4 h-4 text-[#DC1F26] shrink-0" }), /* @__PURE__ */ jsx("span", { children: restError })]
 							})
 						]
 					})
 				})]
 			}),
 			activeTab === "audit-logs" && /* @__PURE__ */ jsxs("div", {
-				className: "bg-[#101419] border border-[#202732] rounded-sm p-6 space-y-4",
-				children: [
-					/* @__PURE__ */ jsxs("h3", {
-						className: "font-serif text-lg font-medium text-white flex items-center gap-2",
-						children: [/* @__PURE__ */ jsx(Clock, { className: "w-4 h-4 text-[#c5a059]" }), /* @__PURE__ */ jsx("span", { children: "Synchronization Audit & Execution History" })]
-					}),
-					/* @__PURE__ */ jsx("p", {
-						className: "text-xs text-[#8a909a]",
+				className: "bg-white border border-slate-200 rounded-2xl p-6 space-y-4 shadow-xs",
+				children: [/* @__PURE__ */ jsxs("div", {
+					className: "flex items-center gap-2.5",
+					children: [/* @__PURE__ */ jsx("div", {
+						className: "w-9 h-9 rounded-xl bg-[#EEF3FB] text-[#163B8C] flex items-center justify-center shrink-0",
+						children: /* @__PURE__ */ jsx(Clock, { className: "w-4 h-4" })
+					}), /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("h3", {
+						className: "text-lg font-extrabold text-[#0D2558] tracking-tight",
+						children: "Synchronization Audit & Execution History"
+					}), /* @__PURE__ */ jsx("p", {
+						className: "text-xs text-slate-500",
 						children: "Central audit log tracking all live scans, change detection diffs, and catalog synchronization events."
-					}),
-					/* @__PURE__ */ jsx("div", {
-						className: "space-y-3 pt-2",
-						children: storage.getImportJobs().map((job) => /* @__PURE__ */ jsxs("div", {
-							className: "p-4 bg-[#141922] border border-[#202732] rounded-sm space-y-2",
-							children: [
-								/* @__PURE__ */ jsxs("div", {
-									className: "flex items-center justify-between text-xs font-mono",
-									children: [/* @__PURE__ */ jsx("span", {
-										className: "text-[#c5a059] font-medium",
-										children: job.sourceName
-									}), /* @__PURE__ */ jsx("span", {
-										className: "text-[#737a85]",
-										children: new Date(job.startedAt).toLocaleString()
-									})]
-								}),
-								/* @__PURE__ */ jsx("p", {
-									className: "text-xs text-[#cbd5e1] font-mono leading-relaxed",
-									children: job.reportSummary || "Job completed successfully"
-								}),
-								/* @__PURE__ */ jsxs("div", {
-									className: "flex items-center gap-3 text-[11px] font-mono text-[#8a909a] pt-1",
-									children: [
-										/* @__PURE__ */ jsxs("span", { children: ["Processed: ", job.processedRecords] }),
-										/* @__PURE__ */ jsxs("span", {
-											className: "text-emerald-400",
-											children: ["New: ", job.newRecords]
-										}),
-										/* @__PURE__ */ jsxs("span", {
-											className: "text-purple-400",
-											children: ["Updated: ", job.updatedRecords]
-										}),
-										/* @__PURE__ */ jsxs("span", {
-											className: "text-[#cbd5e1]",
-											children: ["Duplicates: ", job.duplicateRecords]
-										})
-									]
-								})
-							]
-						}, job.id))
-					})
-				]
+					})] })]
+				}), /* @__PURE__ */ jsx("div", {
+					className: "space-y-3 pt-2",
+					children: storage.getImportJobs().map((job) => /* @__PURE__ */ jsxs("div", {
+						className: "p-4 bg-[#F7F9FC] border border-slate-200 rounded-xl space-y-2",
+						children: [
+							/* @__PURE__ */ jsxs("div", {
+								className: "flex flex-wrap items-center justify-between gap-2 text-xs",
+								children: [/* @__PURE__ */ jsx("span", {
+									className: "text-[#0D2558] font-bold",
+									children: job.sourceName
+								}), /* @__PURE__ */ jsx("span", {
+									className: "text-slate-500 font-mono",
+									children: new Date(job.startedAt).toLocaleString()
+								})]
+							}),
+							/* @__PURE__ */ jsx("p", {
+								className: "text-xs text-slate-600 leading-relaxed",
+								children: job.reportSummary || "Job completed successfully"
+							}),
+							/* @__PURE__ */ jsxs("div", {
+								className: "flex flex-wrap items-center gap-3 text-[11px] font-bold pt-1",
+								children: [
+									/* @__PURE__ */ jsxs("span", {
+										className: "text-slate-600",
+										children: ["Processed: ", job.processedRecords]
+									}),
+									/* @__PURE__ */ jsxs("span", {
+										className: "text-emerald-700",
+										children: ["New: ", job.newRecords]
+									}),
+									/* @__PURE__ */ jsxs("span", {
+										className: "text-purple-700",
+										children: ["Updated: ", job.updatedRecords]
+									}),
+									/* @__PURE__ */ jsxs("span", {
+										className: "text-slate-500",
+										children: ["Duplicates: ", job.duplicateRecords]
+									})
+								]
+							})
+						]
+					}, job.id))
+				})]
 			}),
 			selectedTaskForDetail && selectedTaskForDetail.data && /* @__PURE__ */ jsx("div", {
-				className: "fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4",
+				className: "fixed inset-0 z-50 bg-[#0D2558]/55 backdrop-blur-sm flex items-center justify-center p-4",
 				children: /* @__PURE__ */ jsxs("div", {
-					className: "bg-[#101419] border border-[#2a3442] w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-sm p-6 space-y-6 shadow-2xl",
-					children: [
-						/* @__PURE__ */ jsxs("div", {
-							className: "flex items-start justify-between gap-4 pb-4 border-b border-[#202732]",
-							children: [/* @__PURE__ */ jsxs("div", { children: [
-								/* @__PURE__ */ jsx("span", {
-									className: "text-[10px] font-mono uppercase tracking-[0.2em] text-[#c5a059] block mb-1",
-									children: "Field-by-Field Extraction Summary"
-								}),
-								/* @__PURE__ */ jsx("h3", {
-									className: "font-serif text-2xl font-normal text-white",
-									children: selectedTaskForDetail.data.title
-								}),
-								/* @__PURE__ */ jsxs("p", {
-									className: "text-xs text-[#8a909a] font-mono mt-0.5",
-									children: ["Source: ", selectedTaskForDetail.data.sourceUrl]
-								})
-							] }), /* @__PURE__ */ jsx("button", {
-								onClick: () => setSelectedTaskForDetail(null),
-								className: "p-1.5 text-[#8a909a] hover:text-white rounded-sm cursor-pointer",
-								children: /* @__PURE__ */ jsx(X, { className: "w-5 h-5" })
-							})]
-						}),
-						/* @__PURE__ */ jsxs("div", {
-							className: "space-y-2",
-							children: [/* @__PURE__ */ jsx("span", {
-								className: "text-xs font-mono uppercase text-[#8a909a] block",
-								children: "Extraction Confidence Checklist"
-							}), /* @__PURE__ */ jsx("div", {
-								className: "grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-mono",
-								children: Object.entries(selectedTaskForDetail.data.extractionConfidence).map(([key, ok]) => /* @__PURE__ */ jsxs("div", {
-									className: `p-2 rounded-sm border flex items-center justify-between ${ok ? "bg-emerald-950/40 border-emerald-800 text-emerald-300" : "bg-amber-950/40 border-amber-800 text-amber-300"}`,
-									children: [/* @__PURE__ */ jsx("span", {
-										className: "capitalize",
-										children: key
-									}), ok ? /* @__PURE__ */ jsx(Check, { className: "w-3.5 h-3.5 text-emerald-400" }) : /* @__PURE__ */ jsx(AlertTriangle, { className: "w-3.5 h-3.5 text-amber-400" })]
-								}, key))
-							})]
-						}),
-						/* @__PURE__ */ jsxs("div", {
-							className: "space-y-2",
-							children: [/* @__PURE__ */ jsx("span", {
-								className: "text-xs font-mono uppercase text-[#8a909a] block",
-								children: "Extracted Values & Normalization"
-							}), /* @__PURE__ */ jsxs("div", {
-								className: "bg-[#141922] border border-[#202732] rounded-sm divide-y divide-[#1e2530] text-xs font-mono",
-								children: [
-									/* @__PURE__ */ jsxs("div", {
-										className: "p-3 flex justify-between",
-										children: [/* @__PURE__ */ jsx("span", {
-											className: "text-[#8a909a]",
-											children: "Project Title:"
-										}), /* @__PURE__ */ jsx("span", {
-											className: "text-white font-medium text-right",
-											children: selectedTaskForDetail.data.title
-										})]
+					className: "bg-white border border-slate-200 w-full max-w-3xl max-h-[90vh] overflow-hidden rounded-2xl shadow-2xl flex flex-col",
+					children: [/* @__PURE__ */ jsx("div", { className: "h-1.5 w-full bg-gradient-to-r from-[#0D2558] via-[#163B8C] to-[#DC1F26] shrink-0" }), /* @__PURE__ */ jsxs("div", {
+						className: "p-6 space-y-6 overflow-y-auto",
+						children: [
+							/* @__PURE__ */ jsxs("div", {
+								className: "flex items-start justify-between gap-4 pb-4 border-b border-slate-200",
+								children: [/* @__PURE__ */ jsxs("div", { children: [
+									/* @__PURE__ */ jsx("span", {
+										className: "text-[11px] font-bold uppercase tracking-[0.16em] text-[#DC1F26] block mb-1",
+										children: "Field-by-Field Extraction Summary"
 									}),
-									/* @__PURE__ */ jsxs("div", {
-										className: "p-3 flex justify-between",
-										children: [/* @__PURE__ */ jsx("span", {
-											className: "text-[#8a909a]",
-											children: "Developer / Builder:"
-										}), /* @__PURE__ */ jsx("span", {
-											className: "text-[#c5a059] font-medium text-right",
-											children: selectedTaskForDetail.data.developer || "HLP Group"
-										})]
+									/* @__PURE__ */ jsx("h3", {
+										className: "text-2xl font-extrabold text-[#0D2558] tracking-tight",
+										children: selectedTaskForDetail.data.title
 									}),
-									/* @__PURE__ */ jsxs("div", {
-										className: "p-3 flex justify-between",
+									/* @__PURE__ */ jsxs("p", {
+										className: "text-xs text-slate-500 font-mono mt-0.5 break-all",
+										children: ["Source: ", selectedTaskForDetail.data.sourceUrl]
+									})
+								] }), /* @__PURE__ */ jsx("button", {
+									onClick: () => setSelectedTaskForDetail(null),
+									className: "p-1.5 text-slate-400 hover:text-[#0D2558] hover:bg-slate-100 rounded-lg cursor-pointer transition-colors",
+									children: /* @__PURE__ */ jsx(X, { className: "w-5 h-5" })
+								})]
+							}),
+							/* @__PURE__ */ jsxs("div", {
+								className: "space-y-2",
+								children: [/* @__PURE__ */ jsx("span", {
+									className: "text-xs font-bold uppercase tracking-wider text-slate-500 block",
+									children: "Extraction Confidence Checklist"
+								}), /* @__PURE__ */ jsx("div", {
+									className: "grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-bold",
+									children: Object.entries(selectedTaskForDetail.data.extractionConfidence).map(([key, ok]) => /* @__PURE__ */ jsxs("div", {
+										className: `p-2.5 rounded-xl border flex items-center justify-between ${ok ? "bg-emerald-50 border-emerald-200 text-emerald-700" : "bg-amber-50 border-amber-200 text-amber-700"}`,
 										children: [/* @__PURE__ */ jsx("span", {
-											className: "text-[#8a909a]",
-											children: "Location Corridor:"
-										}), /* @__PURE__ */ jsxs("span", {
-											className: "text-white text-right",
-											children: [
-												selectedTaskForDetail.data.address,
-												", ",
-												selectedTaskForDetail.data.city
-											]
-										})]
-									}),
-									(() => {
-										const match = storage.findMatchingLocation(selectedTaskForDetail.data.city, selectedTaskForDetail.data.address);
-										return /* @__PURE__ */ jsxs("div", {
-											className: "p-3 flex justify-between items-center",
+											className: "capitalize",
+											children: key
+										}), ok ? /* @__PURE__ */ jsx(Check, { className: "w-3.5 h-3.5 text-emerald-600" }) : /* @__PURE__ */ jsx(AlertTriangle, { className: "w-3.5 h-3.5 text-amber-600" })]
+									}, key))
+								})]
+							}),
+							/* @__PURE__ */ jsxs("div", {
+								className: "space-y-2",
+								children: [/* @__PURE__ */ jsx("span", {
+									className: "text-xs font-bold uppercase tracking-wider text-slate-500 block",
+									children: "Extracted Values & Normalization"
+								}), /* @__PURE__ */ jsxs("div", {
+									className: "bg-[#F7F9FC] border border-slate-200 rounded-xl divide-y divide-slate-200/80 text-xs",
+									children: [
+										/* @__PURE__ */ jsxs("div", {
+											className: "p-3 flex justify-between gap-4",
 											children: [/* @__PURE__ */ jsx("span", {
-												className: "text-[#8a909a]",
-												children: "Admin Location Match:"
-											}), match ? /* @__PURE__ */ jsxs("span", {
-												className: "px-2 py-0.5 rounded text-[11px] bg-emerald-950 text-emerald-400 border border-emerald-800 flex items-center gap-1 font-mono",
-												children: [/* @__PURE__ */ jsx(Check, { className: "w-3 h-3" }), match.name]
-											}) : /* @__PURE__ */ jsxs("span", {
-												className: "px-2 py-0.5 rounded text-[11px] bg-amber-950 text-amber-400 border border-amber-800 flex items-center gap-1 font-mono",
-												children: [/* @__PURE__ */ jsx(AlertTriangle, { className: "w-3 h-3" }), "Needs Admin Review"]
+												className: "text-slate-500 font-medium",
+												children: "Project Title:"
+											}), /* @__PURE__ */ jsx("span", {
+												className: "text-[#0D2558] font-bold text-right",
+												children: selectedTaskForDetail.data.title
 											})]
-										});
-									})(),
-									/* @__PURE__ */ jsxs("div", {
-										className: "p-3 flex justify-between",
-										children: [/* @__PURE__ */ jsx("span", {
-											className: "text-[#8a909a]",
-											children: "Original Price Text:"
-										}), /* @__PURE__ */ jsx("span", {
-											className: "text-[#c5a059] text-right",
-											children: selectedTaskForDetail.data.originalPriceText || "Price on Request"
-										})]
-									}),
-									/* @__PURE__ */ jsxs("div", {
-										className: "p-3 flex justify-between",
-										children: [/* @__PURE__ */ jsx("span", {
-											className: "text-[#8a909a]",
-											children: "Catalog Price (INR):"
-										}), /* @__PURE__ */ jsxs("span", {
-											className: "text-emerald-400 text-right",
-											children: ["₹ ", (selectedTaskForDetail.data.priceInInr || 0).toLocaleString()]
-										})]
-									}),
-									/* @__PURE__ */ jsxs("div", {
-										className: "p-3 flex justify-between",
-										children: [/* @__PURE__ */ jsx("span", {
-											className: "text-[#8a909a]",
-											children: "RERA Registration:"
-										}), /* @__PURE__ */ jsx("span", {
-											className: "text-white text-right",
-											children: selectedTaskForDetail.data.reraNumber
-										})]
-									}),
-									/* @__PURE__ */ jsxs("div", {
-										className: "p-3 flex justify-between",
-										children: [/* @__PURE__ */ jsx("span", {
-											className: "text-[#8a909a]",
-											children: "Direct Contact Phone:"
-										}), /* @__PURE__ */ jsx("span", {
-											className: "text-white text-right",
-											children: selectedTaskForDetail.data.phone || "977-987-8303"
-										})]
-									}),
-									/* @__PURE__ */ jsxs("div", {
-										className: "p-3 flex justify-between",
-										children: [/* @__PURE__ */ jsx("span", {
-											className: "text-[#8a909a]",
-											children: "Direct Contact Email:"
-										}), /* @__PURE__ */ jsx("span", {
-											className: "text-white text-right",
-											children: selectedTaskForDetail.data.email || "info@buildsmoremohali.com"
-										})]
-									})
-								]
-							})]
-						}),
-						/* @__PURE__ */ jsxs("div", {
-							className: "space-y-2",
-							children: [/* @__PURE__ */ jsxs("span", {
-								className: "text-xs font-mono uppercase text-[#8a909a] block",
-								children: [
-									"Amenities Discovered (",
-									selectedTaskForDetail.data.amenities.length,
-									")"
-								]
-							}), /* @__PURE__ */ jsx("div", {
-								className: "flex flex-wrap gap-2",
-								children: selectedTaskForDetail.data.amenities.map((am, i) => /* @__PURE__ */ jsx("span", {
-									className: "px-2.5 py-1 bg-[#141922] border border-[#202732] text-xs text-[#cbd5e1] rounded-sm",
-									children: am
-								}, i))
-							})]
-						}),
-						/* @__PURE__ */ jsxs("div", {
-							className: "space-y-2",
-							children: [/* @__PURE__ */ jsxs("span", {
-								className: "text-xs font-mono uppercase text-[#8a909a] block",
-								children: [
-									"Extracted Gallery Images (",
-									selectedTaskForDetail.data.images.length,
-									")"
-								]
-							}), /* @__PURE__ */ jsx("div", {
-								className: "grid grid-cols-4 sm:grid-cols-6 gap-2",
-								children: selectedTaskForDetail.data.images.slice(0, 12).map((img, i) => /* @__PURE__ */ jsx("div", {
-									className: "aspect-[4/3] rounded-sm overflow-hidden border border-[#202732] bg-[#0c0f12]",
-									children: /* @__PURE__ */ jsx("img", {
-										src: img.url,
-										alt: `Preview ${i}`,
-										className: "w-full h-full object-cover"
-									})
-								}, i))
-							})]
-						}),
-						selectedTaskForDetail.data.warnings.length > 0 && /* @__PURE__ */ jsxs("div", {
-							className: "p-3 bg-amber-950/40 border border-amber-800 rounded-sm space-y-1",
-							children: [/* @__PURE__ */ jsx("span", {
-								className: "text-xs font-mono uppercase text-amber-400 block font-semibold",
-								children: "Administrative Review Notes:"
-							}), selectedTaskForDetail.data.warnings.map((w, i) => /* @__PURE__ */ jsxs("p", {
-								className: "text-xs text-amber-200 font-mono",
-								children: ["• ", w]
-							}, i))]
-						}),
-						/* @__PURE__ */ jsx("div", {
-							className: "flex justify-end pt-4 border-t border-[#202732]",
-							children: /* @__PURE__ */ jsx("button", {
-								onClick: () => setSelectedTaskForDetail(null),
-								className: "px-5 py-2 bg-[#c5a059] text-[#0c0f12] text-xs font-semibold uppercase tracking-wider rounded-sm cursor-pointer",
-								children: "Close Summary"
+										}),
+										/* @__PURE__ */ jsxs("div", {
+											className: "p-3 flex justify-between gap-4",
+											children: [/* @__PURE__ */ jsx("span", {
+												className: "text-slate-500 font-medium",
+												children: "Developer / Builder:"
+											}), /* @__PURE__ */ jsx("span", {
+												className: "text-[#163B8C] font-bold text-right",
+												children: selectedTaskForDetail.data.developer || "HLP Group"
+											})]
+										}),
+										/* @__PURE__ */ jsxs("div", {
+											className: "p-3 flex justify-between gap-4",
+											children: [/* @__PURE__ */ jsx("span", {
+												className: "text-slate-500 font-medium",
+												children: "Location Corridor:"
+											}), /* @__PURE__ */ jsxs("span", {
+												className: "text-[#0D2558] font-medium text-right",
+												children: [
+													selectedTaskForDetail.data.address,
+													", ",
+													selectedTaskForDetail.data.city
+												]
+											})]
+										}),
+										(() => {
+											const match = storage.findMatchingLocation(selectedTaskForDetail.data.city, selectedTaskForDetail.data.address);
+											return /* @__PURE__ */ jsxs("div", {
+												className: "p-3 flex justify-between items-center gap-4",
+												children: [/* @__PURE__ */ jsx("span", {
+													className: "text-slate-500 font-medium",
+													children: "Admin Location Match:"
+												}), match ? /* @__PURE__ */ jsxs("span", {
+													className: "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1",
+													children: [/* @__PURE__ */ jsx(Check, { className: "w-3 h-3" }), match.name]
+												}) : /* @__PURE__ */ jsxs("span", {
+													className: "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200 flex items-center gap-1",
+													children: [/* @__PURE__ */ jsx(AlertTriangle, { className: "w-3 h-3" }), "Needs Admin Review"]
+												})]
+											});
+										})(),
+										/* @__PURE__ */ jsxs("div", {
+											className: "p-3 flex justify-between items-center gap-4",
+											children: [/* @__PURE__ */ jsx("span", {
+												className: "text-slate-500 font-medium",
+												children: "Google Maps Embed:"
+											}), selectedTaskForDetail.data.mapEmbedUrl ? /* @__PURE__ */ jsxs("span", {
+												className: "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1",
+												children: [/* @__PURE__ */ jsx(Check, { className: "w-3 h-3" }), "Auto-Extracted from Source HTML"]
+											}) : /* @__PURE__ */ jsx("span", {
+												className: "text-slate-500 text-right",
+												children: "None in source (coordinates fallback)"
+											})]
+										}),
+										/* @__PURE__ */ jsxs("div", {
+											className: "p-3 flex justify-between gap-4",
+											children: [/* @__PURE__ */ jsx("span", {
+												className: "text-slate-500 font-medium",
+												children: "Original Price Text:"
+											}), /* @__PURE__ */ jsx("span", {
+												className: "text-[#DC1F26] font-bold text-right",
+												children: selectedTaskForDetail.data.originalPriceText || "Price on Request"
+											})]
+										}),
+										/* @__PURE__ */ jsxs("div", {
+											className: "p-3 flex justify-between gap-4",
+											children: [/* @__PURE__ */ jsx("span", {
+												className: "text-slate-500 font-medium",
+												children: "Catalog Price (INR):"
+											}), /* @__PURE__ */ jsxs("span", {
+												className: "text-emerald-700 font-bold text-right tabular-nums",
+												children: ["₹ ", (selectedTaskForDetail.data.priceInInr || 0).toLocaleString()]
+											})]
+										}),
+										/* @__PURE__ */ jsxs("div", {
+											className: "p-3 flex justify-between gap-4",
+											children: [/* @__PURE__ */ jsx("span", {
+												className: "text-slate-500 font-medium",
+												children: "RERA Registration:"
+											}), /* @__PURE__ */ jsx("span", {
+												className: "text-[#0D2558] font-mono text-right",
+												children: selectedTaskForDetail.data.reraNumber
+											})]
+										}),
+										/* @__PURE__ */ jsxs("div", {
+											className: "p-3 flex justify-between gap-4",
+											children: [/* @__PURE__ */ jsx("span", {
+												className: "text-slate-500 font-medium",
+												children: "Direct Contact Phone:"
+											}), /* @__PURE__ */ jsx("span", {
+												className: "text-[#0D2558] font-medium text-right",
+												children: selectedTaskForDetail.data.phone || "977-987-8303"
+											})]
+										}),
+										/* @__PURE__ */ jsxs("div", {
+											className: "p-3 flex justify-between gap-4",
+											children: [/* @__PURE__ */ jsx("span", {
+												className: "text-slate-500 font-medium",
+												children: "Direct Contact Email:"
+											}), /* @__PURE__ */ jsx("span", {
+												className: "text-[#0D2558] font-medium text-right",
+												children: selectedTaskForDetail.data.email || "info@buildsmoremohali.com"
+											})]
+										})
+									]
+								})]
+							}),
+							/* @__PURE__ */ jsxs("div", {
+								className: "space-y-2",
+								children: [/* @__PURE__ */ jsxs("span", {
+									className: "text-xs font-bold uppercase tracking-wider text-slate-500 block",
+									children: [
+										"Amenities Discovered (",
+										selectedTaskForDetail.data.amenities.length,
+										")"
+									]
+								}), /* @__PURE__ */ jsx("div", {
+									className: "flex flex-wrap gap-2",
+									children: selectedTaskForDetail.data.amenities.map((am, i) => /* @__PURE__ */ jsx("span", {
+										className: "px-2.5 py-1 bg-[#EEF3FB] border border-[#163B8C]/15 text-xs font-medium text-[#0D2558] rounded-lg",
+										children: am
+									}, i))
+								})]
+							}),
+							/* @__PURE__ */ jsxs("div", {
+								className: "space-y-2",
+								children: [/* @__PURE__ */ jsxs("span", {
+									className: "text-xs font-bold uppercase tracking-wider text-slate-500 block",
+									children: [
+										"Extracted Gallery Images (",
+										selectedTaskForDetail.data.images.length,
+										")"
+									]
+								}), /* @__PURE__ */ jsx("div", {
+									className: "grid grid-cols-4 sm:grid-cols-6 gap-2",
+									children: selectedTaskForDetail.data.images.slice(0, 12).map((img, i) => /* @__PURE__ */ jsx("div", {
+										className: "aspect-[4/3] rounded-lg overflow-hidden border border-slate-200 bg-slate-100",
+										children: /* @__PURE__ */ jsx("img", {
+											src: img.url,
+											alt: `Preview ${i}`,
+											className: "w-full h-full object-cover"
+										})
+									}, i))
+								})]
+							}),
+							selectedTaskForDetail.data.warnings.length > 0 && /* @__PURE__ */ jsxs("div", {
+								className: "p-3.5 bg-amber-50 border border-amber-200 rounded-xl space-y-1",
+								children: [/* @__PURE__ */ jsx("span", {
+									className: "text-xs uppercase text-amber-800 block font-bold",
+									children: "Administrative Review Notes:"
+								}), selectedTaskForDetail.data.warnings.map((w, i) => /* @__PURE__ */ jsxs("p", {
+									className: "text-xs text-amber-700",
+									children: ["• ", w]
+								}, i))]
+							}),
+							/* @__PURE__ */ jsx("div", {
+								className: "flex justify-end pt-4 border-t border-slate-200",
+								children: /* @__PURE__ */ jsx("button", {
+									onClick: () => setSelectedTaskForDetail(null),
+									className: "px-5 py-2.5 bg-[#0D2558] hover:bg-[#163B8C] text-white text-xs font-bold uppercase tracking-wider rounded-xl cursor-pointer transition-colors",
+									children: "Close Summary"
+								})
 							})
-						})
-					]
+						]
+					})]
 				})
 			}),
 			showPreviewModal && /* @__PURE__ */ jsx("div", {
-				className: "fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4",
+				className: "fixed inset-0 z-50 bg-[#0D2558]/55 backdrop-blur-sm flex items-center justify-center p-4",
 				children: /* @__PURE__ */ jsxs("div", {
-					className: "bg-[#101419] border border-[#2a3442] w-full max-w-2xl rounded-sm p-6 space-y-6 shadow-2xl",
-					children: [
-						/* @__PURE__ */ jsxs("div", {
-							className: "flex items-start justify-between gap-4 pb-4 border-b border-[#202732]",
-							children: [/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("span", {
-								className: "text-[10px] font-mono uppercase tracking-[0.2em] text-[#c5a059] block mb-1",
-								children: "Preview & Confirmation Before Bulk Import"
-							}), /* @__PURE__ */ jsxs("h3", {
-								className: "font-serif text-xl font-normal text-white",
-								children: [
-									"Commit ",
-									scannedCount,
-									" Properties to Buildsmore Catalog"
-								]
-							})] }), /* @__PURE__ */ jsx("button", {
-								onClick: () => setShowPreviewModal(false),
-								className: "p-1.5 text-[#8a909a] hover:text-white rounded-sm cursor-pointer",
-								children: /* @__PURE__ */ jsx(X, { className: "w-5 h-5" })
-							})]
-						}),
-						/* @__PURE__ */ jsxs("div", {
-							className: "space-y-4",
-							children: [/* @__PURE__ */ jsxs("div", {
-								className: "p-4 bg-[#141922] border border-[#202732] rounded-sm space-y-2 text-xs font-mono",
-								children: [/* @__PURE__ */ jsx("span", {
-									className: "text-[#c5a059] font-medium block",
-									children: "Sync Preservation Policy:"
-								}), /* @__PURE__ */ jsxs("div", {
-									className: "grid grid-cols-2 gap-3 pt-1",
-									children: [/* @__PURE__ */ jsxs("label", {
-										className: "flex items-center gap-2 text-white cursor-pointer",
-										children: [/* @__PURE__ */ jsx("input", {
-											type: "radio",
-											name: "syncPolicy",
-											checked: bulkSyncPolicy === "preserve_central",
-											onChange: () => setBulkSyncPolicy("preserve_central"),
-											className: "text-[#c5a059]"
-										}), /* @__PURE__ */ jsx("span", { children: "Preserve Central (Safe: Never overwrite local edits)" })]
-									}), /* @__PURE__ */ jsxs("label", {
-										className: "flex items-center gap-2 text-white cursor-pointer",
-										children: [/* @__PURE__ */ jsx("input", {
-											type: "radio",
-											name: "syncPolicy",
-											checked: bulkSyncPolicy === "update_existing",
-											onChange: () => setBulkSyncPolicy("update_existing"),
-											className: "text-[#c5a059]"
-										}), /* @__PURE__ */ jsx("span", { children: "Update Existing on Change" })]
-									})]
+					className: "bg-white border border-slate-200 w-full max-w-2xl rounded-2xl overflow-hidden shadow-2xl",
+					children: [/* @__PURE__ */ jsx("div", { className: "h-1.5 w-full bg-gradient-to-r from-[#0D2558] via-[#163B8C] to-[#DC1F26]" }), /* @__PURE__ */ jsxs("div", {
+						className: "p-6 space-y-6",
+						children: [
+							/* @__PURE__ */ jsxs("div", {
+								className: "flex items-start justify-between gap-4 pb-4 border-b border-slate-200",
+								children: [/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("span", {
+									className: "text-[11px] font-bold uppercase tracking-[0.16em] text-[#DC1F26] block mb-1",
+									children: "Preview & Confirmation Before Bulk Import"
+								}), /* @__PURE__ */ jsxs("h3", {
+									className: "text-xl font-extrabold text-[#0D2558] tracking-tight",
+									children: [
+										"Commit ",
+										scannedCount,
+										" Properties to Buildsmore Catalog"
+									]
+								})] }), /* @__PURE__ */ jsx("button", {
+									onClick: () => setShowPreviewModal(false),
+									className: "p-1.5 text-slate-400 hover:text-[#0D2558] hover:bg-slate-100 rounded-lg cursor-pointer transition-colors",
+									children: /* @__PURE__ */ jsx(X, { className: "w-5 h-5" })
 								})]
-							}), /* @__PURE__ */ jsx("div", {
-								className: "max-h-60 overflow-y-auto space-y-2",
-								children: tasks.filter((t) => t.data).map((t) => /* @__PURE__ */ jsxs("div", {
-									className: "p-3 bg-[#131822] border border-[#1e2530] rounded-sm flex items-center justify-between text-xs font-mono",
-									children: [/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("span", {
-										className: "text-white font-medium block",
-										children: t.data.title
-									}), /* @__PURE__ */ jsxs("span", {
-										className: "text-[#8a909a]",
-										children: [
-											t.data.city,
-											" · ",
-											t.data.developer || "HLP Group"
-										]
-									})] }), /* @__PURE__ */ jsxs("div", {
-										className: "text-right",
-										children: [/* @__PURE__ */ jsxs("span", {
-											className: "text-[#c5a059] block",
-											children: ["₹ ", (t.data.priceInInr || 0).toLocaleString()]
-										}), /* @__PURE__ */ jsxs("span", {
-											className: "text-[10px] text-[#737a85]",
-											children: [t.data.images.length, " images"]
+							}),
+							/* @__PURE__ */ jsxs("div", {
+								className: "space-y-4",
+								children: [/* @__PURE__ */ jsxs("div", {
+									className: "p-4 bg-[#EEF3FB] border border-[#163B8C]/20 rounded-xl space-y-2 text-xs",
+									children: [/* @__PURE__ */ jsx("span", {
+										className: "text-[#0D2558] font-bold block",
+										children: "Sync Preservation Policy:"
+									}), /* @__PURE__ */ jsxs("div", {
+										className: "grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1",
+										children: [/* @__PURE__ */ jsxs("label", {
+											className: "flex items-center gap-2 text-slate-700 font-medium cursor-pointer",
+											children: [/* @__PURE__ */ jsx("input", {
+												type: "radio",
+												name: "syncPolicy",
+												checked: bulkSyncPolicy === "preserve_central",
+												onChange: () => setBulkSyncPolicy("preserve_central"),
+												className: "accent-[#163B8C]"
+											}), /* @__PURE__ */ jsx("span", { children: "Preserve Central (Safe: Never overwrite local edits)" })]
+										}), /* @__PURE__ */ jsxs("label", {
+											className: "flex items-center gap-2 text-slate-700 font-medium cursor-pointer",
+											children: [/* @__PURE__ */ jsx("input", {
+												type: "radio",
+												name: "syncPolicy",
+												checked: bulkSyncPolicy === "update_existing",
+												onChange: () => setBulkSyncPolicy("update_existing"),
+												className: "accent-[#163B8C]"
+											}), /* @__PURE__ */ jsx("span", { children: "Update Existing on Change" })]
 										})]
 									})]
-								}, t.id))
-							})]
-						}),
-						isCommitting && /* @__PURE__ */ jsxs("div", {
-							className: "p-3 bg-[#161c24] border border-[#2a3442] rounded-sm text-xs font-mono text-[#c5a059] flex items-center gap-2",
-							children: [/* @__PURE__ */ jsx(RefreshCw, { className: "w-4 h-4 animate-spin shrink-0" }), /* @__PURE__ */ jsx("span", { children: commitMessage })]
-						}),
-						commitError && /* @__PURE__ */ jsxs("div", {
-							className: "p-3 bg-red-950/60 border border-red-700/80 rounded-sm text-xs font-mono text-red-200 flex items-center gap-2",
-							children: [/* @__PURE__ */ jsx(AlertTriangle, { className: "w-4 h-4 text-red-400 shrink-0" }), /* @__PURE__ */ jsx("span", { children: commitError })]
-						}),
-						/* @__PURE__ */ jsxs("div", {
-							className: "flex items-center justify-end gap-3 pt-4 border-t border-[#202732]",
-							children: [/* @__PURE__ */ jsx("button", {
-								onClick: () => setShowPreviewModal(false),
-								disabled: isCommitting,
-								className: "px-4 py-2 bg-[#161c24] text-[#cbd5e1] rounded-sm text-xs cursor-pointer font-mono",
-								children: "Cancel"
-							}), /* @__PURE__ */ jsx("button", {
-								onClick: handleCommitBulkImport,
-								disabled: isCommitting,
-								className: "px-5 py-2 bg-[#c5a059] hover:bg-[#d4af5f] disabled:opacity-40 text-[#0c0f12] font-semibold uppercase tracking-wider rounded-sm text-xs cursor-pointer flex items-center gap-2 shadow",
-								children: isCommitting ? /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(RefreshCw, { className: "w-4 h-4 animate-spin" }), /* @__PURE__ */ jsx("span", { children: "Committing..." })] }) : /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(CheckCircle2, { className: "w-4 h-4" }), /* @__PURE__ */ jsx("span", { children: "Confirm & Import to Portfolio" })] })
-							})]
-						})
-					]
+								}), /* @__PURE__ */ jsx("div", {
+									className: "max-h-60 overflow-y-auto space-y-2",
+									children: tasks.filter((t) => t.data).map((t) => /* @__PURE__ */ jsxs("div", {
+										className: "p-3.5 bg-[#F7F9FC] border border-slate-200 rounded-xl flex items-center justify-between text-xs",
+										children: [/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("span", {
+											className: "text-[#0D2558] font-bold block",
+											children: t.data.title
+										}), /* @__PURE__ */ jsxs("span", {
+											className: "text-slate-500",
+											children: [
+												t.data.city,
+												" · ",
+												t.data.developer || "HLP Group"
+											]
+										})] }), /* @__PURE__ */ jsxs("div", {
+											className: "text-right",
+											children: [/* @__PURE__ */ jsxs("span", {
+												className: "text-[#DC1F26] font-bold block tabular-nums",
+												children: ["₹ ", (t.data.priceInInr || 0).toLocaleString()]
+											}), /* @__PURE__ */ jsxs("span", {
+												className: "text-[11px] text-slate-500",
+												children: [t.data.images.length, " images"]
+											})]
+										})]
+									}, t.id))
+								})]
+							}),
+							isCommitting && /* @__PURE__ */ jsxs("div", {
+								className: "p-3.5 bg-[#EEF3FB] border border-[#163B8C]/20 rounded-xl text-xs font-semibold text-[#0D2558] flex items-center gap-2",
+								children: [/* @__PURE__ */ jsx(RefreshCw, { className: "w-4 h-4 animate-spin shrink-0 text-[#163B8C]" }), /* @__PURE__ */ jsx("span", { children: commitMessage })]
+							}),
+							commitError && /* @__PURE__ */ jsxs("div", {
+								className: "p-3.5 bg-red-50 border border-red-200 rounded-xl text-xs font-medium text-[#B91C1C] flex items-center gap-2",
+								children: [/* @__PURE__ */ jsx(AlertTriangle, { className: "w-4 h-4 text-[#DC1F26] shrink-0" }), /* @__PURE__ */ jsx("span", { children: commitError })]
+							}),
+							/* @__PURE__ */ jsxs("div", {
+								className: "flex items-center justify-end gap-3 pt-4 border-t border-slate-200",
+								children: [/* @__PURE__ */ jsx("button", {
+									onClick: () => setShowPreviewModal(false),
+									disabled: isCommitting,
+									className: "px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold cursor-pointer transition-colors",
+									children: "Cancel"
+								}), /* @__PURE__ */ jsx("button", {
+									onClick: handleCommitBulkImport,
+									disabled: isCommitting,
+									className: "px-5 py-2.5 bg-[#DC1F26] hover:bg-[#B91C1C] disabled:opacity-40 text-white font-bold uppercase tracking-wider rounded-xl text-xs cursor-pointer flex items-center gap-2 shadow-sm transition-colors",
+									children: isCommitting ? /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(RefreshCw, { className: "w-4 h-4 animate-spin" }), /* @__PURE__ */ jsx("span", { children: "Committing..." })] }) : /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(CheckCircle2, { className: "w-4 h-4" }), /* @__PURE__ */ jsx("span", { children: "Confirm & Import to Portfolio" })] })
+								})]
+							})
+						]
+					})]
 				})
 			}),
 			editingSource && /* @__PURE__ */ jsx("div", {
-				className: "fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4",
+				className: "fixed inset-0 z-50 bg-[#0D2558]/55 backdrop-blur-sm flex items-center justify-center p-4",
 				children: /* @__PURE__ */ jsxs("div", {
-					className: "bg-[#101419] border border-[#2a3442] w-full max-w-2xl rounded-sm p-6 space-y-6 shadow-2xl",
-					children: [
-						/* @__PURE__ */ jsxs("div", {
-							className: "flex items-start justify-between gap-4 pb-4 border-b border-[#202732]",
-							children: [/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("span", {
-								className: "text-[10px] font-mono uppercase tracking-[0.2em] text-[#c5a059] block mb-1",
-								children: "Connector Setup"
-							}), /* @__PURE__ */ jsx("h3", {
-								className: "font-serif text-xl font-normal text-white",
-								children: isAddingNew ? "Connect Remote Partner Site" : `Edit ${editingSource.name}`
-							})] }), /* @__PURE__ */ jsx("button", {
-								onClick: () => setEditingSource(null),
-								className: "p-1.5 text-[#8a909a] hover:text-white rounded-sm cursor-pointer",
-								children: /* @__PURE__ */ jsx(X, { className: "w-5 h-5" })
-							})]
-						}),
-						/* @__PURE__ */ jsxs("div", {
-							className: "space-y-4 text-xs",
-							children: [/* @__PURE__ */ jsxs("div", {
-								className: "grid grid-cols-2 gap-4",
-								children: [/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
-									className: "font-mono text-[#8a909a] uppercase block mb-1",
-									children: "Source Name"
-								}), /* @__PURE__ */ jsx("input", {
-									type: "text",
-									value: editingSource.name,
-									onChange: (e) => setEditingSource({
-										...editingSource,
-										name: e.target.value
-									}),
-									className: "w-full bg-[#161b22] border border-[#2a3442] rounded-sm px-3 py-2 text-white font-mono"
-								})] }), /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
-									className: "font-mono text-[#8a909a] uppercase block mb-1",
-									children: "Website URL"
-								}), /* @__PURE__ */ jsx("input", {
-									type: "text",
-									value: editingSource.siteUrl,
-									onChange: (e) => setEditingSource({
-										...editingSource,
-										siteUrl: e.target.value
-									}),
-									className: "w-full bg-[#161b22] border border-[#2a3442] rounded-sm px-3 py-2 text-white font-mono"
-								})] })]
-							}), /* @__PURE__ */ jsxs("div", {
-								className: "grid grid-cols-2 gap-4",
-								children: [/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
-									className: "font-mono text-[#8a909a] uppercase block mb-1",
-									children: "REST Endpoint"
-								}), /* @__PURE__ */ jsx("input", {
-									type: "text",
-									value: editingSource.restApiEndpoint,
-									onChange: (e) => setEditingSource({
-										...editingSource,
-										restApiEndpoint: e.target.value
-									}),
-									className: "w-full bg-[#161b22] border border-[#2a3442] rounded-sm px-3 py-2 text-white font-mono"
-								})] }), /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
-									className: "font-mono text-[#8a909a] uppercase block mb-1",
-									children: "Post Type"
-								}), /* @__PURE__ */ jsx("input", {
-									type: "text",
-									value: editingSource.postType,
-									onChange: (e) => setEditingSource({
-										...editingSource,
-										postType: e.target.value
-									}),
-									className: "w-full bg-[#161b22] border border-[#2a3442] rounded-sm px-3 py-2 text-white font-mono"
-								})] })]
-							})]
-						}),
-						/* @__PURE__ */ jsxs("div", {
-							className: "flex justify-end gap-3 pt-4 border-t border-[#202732]",
-							children: [/* @__PURE__ */ jsx("button", {
-								onClick: () => setEditingSource(null),
-								className: "px-4 py-2 bg-[#161c24] text-[#cbd5e1] rounded-sm text-xs cursor-pointer",
-								children: "Cancel"
-							}), /* @__PURE__ */ jsx("button", {
-								onClick: () => handleSaveSource(editingSource),
-								className: "px-5 py-2 bg-[#c5a059] text-[#0c0f12] font-semibold uppercase tracking-wider rounded-sm text-xs cursor-pointer",
-								children: "Save Connector"
-							})]
-						})
-					]
+					className: "bg-white border border-slate-200 w-full max-w-2xl rounded-2xl overflow-hidden shadow-2xl",
+					children: [/* @__PURE__ */ jsx("div", { className: "h-1.5 w-full bg-gradient-to-r from-[#0D2558] via-[#163B8C] to-[#DC1F26]" }), /* @__PURE__ */ jsxs("div", {
+						className: "p-6 space-y-6",
+						children: [
+							/* @__PURE__ */ jsxs("div", {
+								className: "flex items-start justify-between gap-4 pb-4 border-b border-slate-200",
+								children: [/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("span", {
+									className: "text-[11px] font-bold uppercase tracking-[0.16em] text-[#DC1F26] block mb-1",
+									children: "Connector Setup"
+								}), /* @__PURE__ */ jsx("h3", {
+									className: "text-xl font-extrabold text-[#0D2558] tracking-tight",
+									children: isAddingNew ? "Connect Remote Partner Site" : `Edit ${editingSource.name}`
+								})] }), /* @__PURE__ */ jsx("button", {
+									onClick: () => setEditingSource(null),
+									className: "p-1.5 text-slate-400 hover:text-[#0D2558] hover:bg-slate-100 rounded-lg cursor-pointer transition-colors",
+									children: /* @__PURE__ */ jsx(X, { className: "w-5 h-5" })
+								})]
+							}),
+							/* @__PURE__ */ jsxs("div", {
+								className: "space-y-4 text-xs",
+								children: [/* @__PURE__ */ jsxs("div", {
+									className: "grid grid-cols-1 sm:grid-cols-2 gap-4",
+									children: [/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
+										className: "font-bold text-slate-600 uppercase tracking-wider block mb-1.5",
+										children: "Source Name"
+									}), /* @__PURE__ */ jsx("input", {
+										type: "text",
+										value: editingSource.name,
+										onChange: (e) => setEditingSource({
+											...editingSource,
+											name: e.target.value
+										}),
+										className: "w-full bg-[#F7F9FC] border border-slate-200 focus:border-[#163B8C] focus:bg-white rounded-xl px-3.5 py-2.5 text-[#0D2558] font-medium focus:outline-none transition-colors"
+									})] }), /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
+										className: "font-bold text-slate-600 uppercase tracking-wider block mb-1.5",
+										children: "Website URL"
+									}), /* @__PURE__ */ jsx("input", {
+										type: "text",
+										value: editingSource.siteUrl,
+										onChange: (e) => setEditingSource({
+											...editingSource,
+											siteUrl: e.target.value
+										}),
+										className: "w-full bg-[#F7F9FC] border border-slate-200 focus:border-[#163B8C] focus:bg-white rounded-xl px-3.5 py-2.5 text-[#0D2558] font-mono focus:outline-none transition-colors"
+									})] })]
+								}), /* @__PURE__ */ jsxs("div", {
+									className: "grid grid-cols-1 sm:grid-cols-2 gap-4",
+									children: [/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
+										className: "font-bold text-slate-600 uppercase tracking-wider block mb-1.5",
+										children: "REST Endpoint"
+									}), /* @__PURE__ */ jsx("input", {
+										type: "text",
+										value: editingSource.restApiEndpoint,
+										onChange: (e) => setEditingSource({
+											...editingSource,
+											restApiEndpoint: e.target.value
+										}),
+										className: "w-full bg-[#F7F9FC] border border-slate-200 focus:border-[#163B8C] focus:bg-white rounded-xl px-3.5 py-2.5 text-[#0D2558] font-mono focus:outline-none transition-colors"
+									})] }), /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
+										className: "font-bold text-slate-600 uppercase tracking-wider block mb-1.5",
+										children: "Post Type"
+									}), /* @__PURE__ */ jsx("input", {
+										type: "text",
+										value: editingSource.postType,
+										onChange: (e) => setEditingSource({
+											...editingSource,
+											postType: e.target.value
+										}),
+										className: "w-full bg-[#F7F9FC] border border-slate-200 focus:border-[#163B8C] focus:bg-white rounded-xl px-3.5 py-2.5 text-[#0D2558] font-mono focus:outline-none transition-colors"
+									})] })]
+								})]
+							}),
+							/* @__PURE__ */ jsxs("div", {
+								className: "flex justify-end gap-3 pt-4 border-t border-slate-200",
+								children: [/* @__PURE__ */ jsx("button", {
+									onClick: () => setEditingSource(null),
+									className: "px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold cursor-pointer transition-colors",
+									children: "Cancel"
+								}), /* @__PURE__ */ jsx("button", {
+									onClick: () => handleSaveSource(editingSource),
+									className: "px-5 py-2.5 bg-[#DC1F26] hover:bg-[#B91C1C] text-white font-bold uppercase tracking-wider rounded-xl text-xs cursor-pointer shadow-sm transition-colors",
+									children: "Save Connector"
+								})]
+							})
+						]
+					})]
 				})
 			})
 		]
@@ -12784,22 +13088,25 @@ var CsvTransferView = ({ properties, onRefreshProperties }) => {
 		}, 400);
 	};
 	return /* @__PURE__ */ jsxs("div", {
-		className: "space-y-8",
+		className: "space-y-6",
 		children: [
 			/* @__PURE__ */ jsxs("div", {
-				className: "grid grid-cols-1 md:grid-cols-2 gap-8",
+				className: "grid grid-cols-1 md:grid-cols-2 gap-6",
 				children: [/* @__PURE__ */ jsxs("div", {
-					className: "bg-[#101419] border border-[#202732] p-6 rounded-sm space-y-4 shadow-xl",
+					className: "bg-white border border-slate-200 p-6 rounded-2xl space-y-4 shadow-xs",
 					children: [
 						/* @__PURE__ */ jsxs("div", {
-							className: "flex items-center gap-2",
-							children: [/* @__PURE__ */ jsx(Download, { className: "w-5 h-5 text-[#c5a059]" }), /* @__PURE__ */ jsx("h3", {
-								className: "font-serif text-xl font-medium text-white",
+							className: "flex items-center gap-2.5",
+							children: [/* @__PURE__ */ jsx("div", {
+								className: "w-9 h-9 rounded-xl bg-[#EEF3FB] text-[#163B8C] flex items-center justify-center shrink-0",
+								children: /* @__PURE__ */ jsx(Download, { className: "w-5 h-5" })
+							}), /* @__PURE__ */ jsx("h3", {
+								className: "text-xl font-extrabold text-[#0D2558] tracking-tight",
 								children: "Export Portfolio to CSV"
 							})]
 						}),
 						/* @__PURE__ */ jsxs("p", {
-							className: "text-xs text-[#8a909a] leading-relaxed",
+							className: "text-xs text-slate-600 leading-relaxed",
 							children: [
 								"Generate an RFC 4180, Excel-compatible CSV export containing all ",
 								properties.length,
@@ -12807,10 +13114,10 @@ var CsvTransferView = ({ properties, onRefreshProperties }) => {
 							]
 						}),
 						/* @__PURE__ */ jsxs("div", {
-							className: "pt-2 flex items-center gap-3",
+							className: "pt-2 flex flex-wrap items-center gap-3",
 							children: [/* @__PURE__ */ jsxs("button", {
 								onClick: handleExportAll,
-								className: "px-5 py-2.5 bg-[#c5a059] hover:bg-[#d4af5f] text-[#0c0f12] text-xs font-semibold uppercase tracking-wider rounded-sm flex items-center gap-2 cursor-pointer shadow-sm",
+								className: "px-5 py-2.5 bg-[#DC1F26] hover:bg-[#B91C1C] text-white text-xs font-bold uppercase tracking-wider rounded-xl flex items-center gap-2 cursor-pointer shadow-sm transition-colors",
 								children: [/* @__PURE__ */ jsx(Download, { className: "w-4 h-4" }), /* @__PURE__ */ jsxs("span", { children: [
 									"Export ",
 									properties.length,
@@ -12818,23 +13125,26 @@ var CsvTransferView = ({ properties, onRefreshProperties }) => {
 								] })]
 							}), /* @__PURE__ */ jsx("button", {
 								onClick: handleDownloadSample,
-								className: "px-4 py-2.5 bg-[#161c24] border border-[#263140] hover:border-[#c5a059] text-xs font-medium text-[#cbd5e1] rounded-sm cursor-pointer",
+								className: "px-4 py-2.5 bg-[#EEF3FB] border border-[#163B8C]/20 hover:bg-[#0D2558] hover:text-white text-xs font-bold text-[#0D2558] rounded-xl cursor-pointer transition-colors",
 								children: "Download Sample Template"
 							})]
 						})
 					]
 				}), /* @__PURE__ */ jsxs("div", {
-					className: "bg-[#101419] border border-[#202732] p-6 rounded-sm space-y-4 shadow-xl",
+					className: "bg-white border border-slate-200 p-6 rounded-2xl space-y-4 shadow-xs",
 					children: [
 						/* @__PURE__ */ jsxs("div", {
-							className: "flex items-center gap-2",
-							children: [/* @__PURE__ */ jsx(Upload, { className: "w-5 h-5 text-[#c5a059]" }), /* @__PURE__ */ jsx("h3", {
-								className: "font-serif text-xl font-medium text-white",
+							className: "flex items-center gap-2.5",
+							children: [/* @__PURE__ */ jsx("div", {
+								className: "w-9 h-9 rounded-xl bg-red-50 text-[#DC1F26] flex items-center justify-center shrink-0",
+								children: /* @__PURE__ */ jsx(Upload, { className: "w-5 h-5" })
+							}), /* @__PURE__ */ jsx("h3", {
+								className: "text-xl font-extrabold text-[#0D2558] tracking-tight",
 								children: "Import Property Records"
 							})]
 						}),
 						/* @__PURE__ */ jsx("p", {
-							className: "text-xs text-[#8a909a] leading-relaxed",
+							className: "text-xs text-slate-600 leading-relaxed",
 							children: "Upload CSV data files. Supports dry-run validation, duplicate detection, and schema reconciliation."
 						}),
 						/* @__PURE__ */ jsx("input", {
@@ -12852,15 +13162,15 @@ var CsvTransferView = ({ properties, onRefreshProperties }) => {
 							onDragLeave: () => setDragActive(false),
 							onDrop: handleDrop,
 							onClick: () => fileInputRef.current?.click(),
-							className: `border-2 border-dashed rounded-sm p-6 text-center cursor-pointer transition-colors ${dragActive ? "border-[#c5a059] bg-[#161e29]" : "border-[#263140] hover:border-[#c5a059]/60 bg-[#12161d]"}`,
+							className: `border-2 border-dashed rounded-xl p-6 text-center cursor-pointer transition-colors ${dragActive ? "border-[#163B8C] bg-[#EEF3FB]" : "border-slate-300 hover:border-[#163B8C] bg-[#F7F9FC]"}`,
 							children: [
-								/* @__PURE__ */ jsx(FileText, { className: "w-8 h-8 text-[#8a909a] mx-auto mb-2" }),
+								/* @__PURE__ */ jsx(FileText, { className: "w-8 h-8 text-[#163B8C] mx-auto mb-2" }),
 								/* @__PURE__ */ jsx("p", {
-									className: "text-xs text-[#cbd5e1] font-medium",
+									className: "text-xs text-[#0D2558] font-bold",
 									children: fileName ? fileName : "Click to select CSV or drag and drop file"
 								}),
 								/* @__PURE__ */ jsx("span", {
-									className: "text-[10px] text-[#6b7280] font-mono mt-1 block",
+									className: "text-[11px] text-slate-500 font-medium mt-1 block",
 									children: "RFC 4180 or Microsoft Excel UTF-8 CSV"
 								})
 							]
@@ -12869,170 +13179,174 @@ var CsvTransferView = ({ properties, onRefreshProperties }) => {
 				})]
 			}),
 			parsedRows.length > 0 && /* @__PURE__ */ jsxs("div", {
-				className: "bg-[#101419] border border-[#202732] p-6 rounded-sm space-y-6 shadow-xl",
-				children: [/* @__PURE__ */ jsxs("div", {
-					className: "flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-[#1f2631]",
-					children: [/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsxs("span", {
-						className: "text-[10px] font-mono uppercase tracking-[0.2em] text-[#c5a059] block",
-						children: ["File Parsed: ", fileName]
-					}), /* @__PURE__ */ jsxs("h4", {
-						className: "font-serif text-xl font-medium text-white",
-						children: [
-							"Detected ",
-							parsedRows.length,
-							" Property Rows"
-						]
-					})] }), /* @__PURE__ */ jsxs("div", {
-						className: "flex items-center gap-4",
-						children: [/* @__PURE__ */ jsxs("label", {
-							className: "flex items-center gap-2 text-xs font-mono text-[#cbd5e1] cursor-pointer",
-							children: [/* @__PURE__ */ jsx("input", {
-								type: "checkbox",
-								checked: isDryRun,
-								onChange: (e) => setIsDryRun(e.target.checked),
-								className: "accent-[#c5a059]"
-							}), /* @__PURE__ */ jsx("span", { children: "Dry-Run Validation Only (No DB Writes)" })]
-						}), /* @__PURE__ */ jsxs("button", {
-							disabled: isProcessing,
-							onClick: handleExecuteImport,
-							className: "px-5 py-2 bg-[#c5a059] hover:bg-[#d4af5f] text-[#0c0f12] text-xs font-semibold uppercase tracking-wider rounded-sm flex items-center gap-2 cursor-pointer disabled:opacity-50",
-							children: [/* @__PURE__ */ jsx(RefreshCw, { className: `w-3.5 h-3.5 ${isProcessing ? "animate-spin" : ""}` }), /* @__PURE__ */ jsx("span", { children: isProcessing ? "Processing..." : isDryRun ? "Run Dry-Run Analysis" : "Import to Central Database" })]
-						})]
-					})]
-				}), /* @__PURE__ */ jsxs("div", {
-					className: "overflow-x-auto",
-					children: [/* @__PURE__ */ jsxs("table", {
-						className: "w-full text-left text-xs font-mono",
-						children: [/* @__PURE__ */ jsx("thead", { children: /* @__PURE__ */ jsxs("tr", {
-							className: "border-b border-[#202732] text-[#8a909a] uppercase text-[10px]",
+				className: "bg-white border border-slate-200 p-6 rounded-2xl space-y-6 shadow-xs",
+				children: [
+					/* @__PURE__ */ jsxs("div", {
+						className: "flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-slate-200",
+						children: [/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsxs("span", {
+							className: "text-[11px] font-bold uppercase tracking-[0.16em] text-[#DC1F26] block",
+							children: ["File Parsed: ", fileName]
+						}), /* @__PURE__ */ jsxs("h4", {
+							className: "text-xl font-extrabold text-[#0D2558] tracking-tight",
 							children: [
-								/* @__PURE__ */ jsx("th", {
-									className: "py-2 px-3",
-									children: "Title"
-								}),
-								/* @__PURE__ */ jsx("th", {
-									className: "py-2 px-3",
-									children: "Price"
-								}),
-								/* @__PURE__ */ jsx("th", {
-									className: "py-2 px-3",
-									children: "Category"
-								}),
-								/* @__PURE__ */ jsx("th", {
-									className: "py-2 px-3",
-									children: "City"
-								}),
-								/* @__PURE__ */ jsx("th", {
-									className: "py-2 px-3",
-									children: "Beds"
-								}),
-								/* @__PURE__ */ jsx("th", {
-									className: "py-2 px-3",
-									children: "Area"
-								})
+								"Detected ",
+								parsedRows.length,
+								" Property Rows"
 							]
-						}) }), /* @__PURE__ */ jsx("tbody", {
-							className: "divide-y divide-[#18202b] text-[#cbd5e1]",
-							children: parsedRows.slice(0, 5).map((r, i) => /* @__PURE__ */ jsxs("tr", {
-								className: "hover:bg-[#141922]",
+						})] }), /* @__PURE__ */ jsxs("div", {
+							className: "flex flex-wrap items-center gap-4",
+							children: [/* @__PURE__ */ jsxs("label", {
+								className: "flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer",
+								children: [/* @__PURE__ */ jsx("input", {
+									type: "checkbox",
+									checked: isDryRun,
+									onChange: (e) => setIsDryRun(e.target.checked),
+									className: "accent-[#163B8C] w-4 h-4 rounded"
+								}), /* @__PURE__ */ jsx("span", { children: "Dry-Run Validation Only (No DB Writes)" })]
+							}), /* @__PURE__ */ jsxs("button", {
+								disabled: isProcessing,
+								onClick: handleExecuteImport,
+								className: "px-5 py-2.5 bg-[#0D2558] hover:bg-[#163B8C] text-white text-xs font-bold uppercase tracking-wider rounded-xl flex items-center gap-2 cursor-pointer disabled:opacity-50 shadow-sm transition-colors",
+								children: [/* @__PURE__ */ jsx(RefreshCw, { className: `w-3.5 h-3.5 ${isProcessing ? "animate-spin" : ""}` }), /* @__PURE__ */ jsx("span", { children: isProcessing ? "Processing..." : isDryRun ? "Run Dry-Run Analysis" : "Import to Central Database" })]
+							})]
+						})]
+					}),
+					/* @__PURE__ */ jsx("div", {
+						className: "overflow-x-auto rounded-xl border border-slate-200",
+						children: /* @__PURE__ */ jsxs("table", {
+							className: "w-full text-left text-xs",
+							children: [/* @__PURE__ */ jsx("thead", { children: /* @__PURE__ */ jsxs("tr", {
+								className: "bg-[#F7F9FC] border-b border-slate-200 text-slate-500 uppercase text-[10px] font-bold tracking-wider",
 								children: [
-									/* @__PURE__ */ jsx("td", {
-										className: "py-2 px-3 text-white font-serif text-sm",
-										children: r["title"] || r["name"] || "—"
+									/* @__PURE__ */ jsx("th", {
+										className: "py-2.5 px-3.5",
+										children: "Title"
 									}),
-									/* @__PURE__ */ jsx("td", {
-										className: "py-2 px-3 text-[#c5a059] tabular-nums",
-										children: r["price"] || "—"
+									/* @__PURE__ */ jsx("th", {
+										className: "py-2.5 px-3.5",
+										children: "Price"
 									}),
-									/* @__PURE__ */ jsx("td", {
-										className: "py-2 px-3",
-										children: r["category"] || "Residential"
+									/* @__PURE__ */ jsx("th", {
+										className: "py-2.5 px-3.5",
+										children: "Category"
 									}),
-									/* @__PURE__ */ jsx("td", {
-										className: "py-2 px-3",
-										children: r["city"] || "—"
+									/* @__PURE__ */ jsx("th", {
+										className: "py-2.5 px-3.5",
+										children: "City"
 									}),
-									/* @__PURE__ */ jsx("td", {
-										className: "py-2 px-3",
-										children: r["bedrooms"] || "—"
+									/* @__PURE__ */ jsx("th", {
+										className: "py-2.5 px-3.5",
+										children: "Beds"
 									}),
-									/* @__PURE__ */ jsx("td", {
-										className: "py-2 px-3",
-										children: r["interiorareasqft"] || "—"
+									/* @__PURE__ */ jsx("th", {
+										className: "py-2.5 px-3.5",
+										children: "Area"
 									})
 								]
-							}, i))
-						})]
-					}), parsedRows.length > 5 && /* @__PURE__ */ jsxs("p", {
-						className: "text-[11px] text-[#737a85] font-mono mt-2 text-right",
+							}) }), /* @__PURE__ */ jsx("tbody", {
+								className: "divide-y divide-slate-100 text-slate-700",
+								children: parsedRows.slice(0, 5).map((r, i) => /* @__PURE__ */ jsxs("tr", {
+									className: "hover:bg-[#F7F9FC] transition-colors",
+									children: [
+										/* @__PURE__ */ jsx("td", {
+											className: "py-2.5 px-3.5 text-[#0D2558] font-bold text-sm",
+											children: r["title"] || r["name"] || "—"
+										}),
+										/* @__PURE__ */ jsx("td", {
+											className: "py-2.5 px-3.5 text-[#DC1F26] font-bold tabular-nums",
+											children: r["price"] || "—"
+										}),
+										/* @__PURE__ */ jsx("td", {
+											className: "py-2.5 px-3.5",
+											children: r["category"] || "Residential"
+										}),
+										/* @__PURE__ */ jsx("td", {
+											className: "py-2.5 px-3.5",
+											children: r["city"] || "—"
+										}),
+										/* @__PURE__ */ jsx("td", {
+											className: "py-2.5 px-3.5",
+											children: r["bedrooms"] || "—"
+										}),
+										/* @__PURE__ */ jsx("td", {
+											className: "py-2.5 px-3.5",
+											children: r["interiorareasqft"] || "—"
+										})
+									]
+								}, i))
+							})]
+						})
+					}),
+					parsedRows.length > 5 && /* @__PURE__ */ jsxs("p", {
+						className: "text-[11px] text-slate-500 font-medium text-right",
 						children: [
 							"+ ",
 							parsedRows.length - 5,
 							" more rows parsed"
 						]
-					})]
-				})]
+					})
+				]
 			}),
 			importResult && /* @__PURE__ */ jsxs("div", {
-				className: "bg-[#101419] border border-[#202732] p-6 rounded-sm space-y-4 shadow-xl",
+				className: "bg-white border border-slate-200 p-6 rounded-2xl space-y-4 shadow-xs",
 				children: [
 					/* @__PURE__ */ jsxs("div", {
-						className: "flex items-center justify-between pb-3 border-b border-[#1f2631]",
+						className: "flex items-center justify-between pb-3.5 border-b border-slate-200",
 						children: [/* @__PURE__ */ jsx("h4", {
-							className: "font-serif text-lg font-medium text-white",
+							className: "text-lg font-extrabold text-[#0D2558] tracking-tight",
 							children: importResult.isDryRun ? "CSV Dry-Run Validation Summary" : "CSV Import Execution Complete"
 						}), /* @__PURE__ */ jsxs("span", {
-							className: "text-xs font-mono px-2 py-0.5 bg-emerald-950 text-emerald-300 rounded-sm",
+							className: "text-xs font-bold px-2.5 py-1 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-full",
 							children: ["Status: ", importResult.status]
 						})]
 					}),
 					/* @__PURE__ */ jsxs("div", {
-						className: "grid grid-cols-2 sm:grid-cols-4 gap-4 font-mono text-center",
+						className: "grid grid-cols-2 sm:grid-cols-4 gap-4 text-center",
 						children: [
 							/* @__PURE__ */ jsxs("div", {
-								className: "p-3 bg-[#141922] rounded-sm border border-[#202732]",
+								className: "p-3.5 bg-[#F7F9FC] rounded-xl border border-slate-200",
 								children: [/* @__PURE__ */ jsx("span", {
-									className: "text-[10px] text-[#737a85] uppercase block",
+									className: "text-[10px] font-bold text-slate-500 uppercase block",
 									children: "Total Rows"
 								}), /* @__PURE__ */ jsx("span", {
-									className: "text-lg font-bold text-white",
+									className: "text-xl font-extrabold text-[#0D2558] tabular-nums",
 									children: importResult.totalRecords
 								})]
 							}),
 							/* @__PURE__ */ jsxs("div", {
-								className: "p-3 bg-[#141922] rounded-sm border border-[#202732]",
+								className: "p-3.5 bg-emerald-50 rounded-xl border border-emerald-200",
 								children: [/* @__PURE__ */ jsx("span", {
-									className: "text-[10px] text-emerald-400 uppercase block",
+									className: "text-[10px] font-bold text-emerald-700 uppercase block",
 									children: "New Properties"
 								}), /* @__PURE__ */ jsxs("span", {
-									className: "text-lg font-bold text-emerald-300",
+									className: "text-xl font-extrabold text-emerald-700 tabular-nums",
 									children: ["+", importResult.newRecords]
 								})]
 							}),
 							/* @__PURE__ */ jsxs("div", {
-								className: "p-3 bg-[#141922] rounded-sm border border-[#202732]",
+								className: "p-3.5 bg-amber-50 rounded-xl border border-amber-200",
 								children: [/* @__PURE__ */ jsx("span", {
-									className: "text-[10px] text-amber-400 uppercase block",
+									className: "text-[10px] font-bold text-amber-700 uppercase block",
 									children: "Existing Updates"
 								}), /* @__PURE__ */ jsxs("span", {
-									className: "text-lg font-bold text-amber-300",
+									className: "text-xl font-extrabold text-amber-700 tabular-nums",
 									children: ["~", importResult.updatedRecords]
 								})]
 							}),
 							/* @__PURE__ */ jsxs("div", {
-								className: "p-3 bg-[#141922] rounded-sm border border-[#202732]",
+								className: "p-3.5 bg-red-50 rounded-xl border border-red-200",
 								children: [/* @__PURE__ */ jsx("span", {
-									className: "text-[10px] text-red-400 uppercase block",
+									className: "text-[10px] font-bold text-[#DC1F26] uppercase block",
 									children: "Errors / Invalid"
 								}), /* @__PURE__ */ jsx("span", {
-									className: "text-lg font-bold text-red-300",
+									className: "text-xl font-extrabold text-[#DC1F26] tabular-nums",
 									children: importResult.failedRecords
 								})]
 							})
 						]
 					}),
 					/* @__PURE__ */ jsx("p", {
-						className: "text-xs font-mono text-[#cbd5e1] bg-[#141922] p-3 rounded-sm border border-[#202732]",
+						className: "text-xs font-medium text-slate-700 bg-[#F7F9FC] p-3.5 rounded-xl border border-slate-200",
 						children: importResult.reportSummary
 					})
 				]
@@ -13096,77 +13410,77 @@ var TrophyHoldingsManager = ({ properties, onRefreshProperties, onViewProperty }
 		setTimeout(() => setStatusMessage(""), 3e3);
 	};
 	return /* @__PURE__ */ jsxs("div", {
-		className: "space-y-8 animate-in fade-in duration-200",
+		className: "space-y-6 animate-in fade-in duration-200",
 		children: [
 			/* @__PURE__ */ jsxs("div", {
-				className: "bg-[#141922] border border-[#242c38] p-6 rounded-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4",
+				className: "bg-white border border-slate-200 p-6 rounded-2xl shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-4",
 				children: [/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsxs("div", {
-					className: "flex items-center gap-2",
-					children: [/* @__PURE__ */ jsx(Trophy, { className: "w-5 h-5 text-[#c5a059]" }), /* @__PURE__ */ jsx("h2", {
-						className: "font-serif text-2xl font-normal text-white",
+					className: "flex items-center gap-2.5",
+					children: [/* @__PURE__ */ jsx(Trophy, { className: "w-5 h-5 text-[#DC1F26]" }), /* @__PURE__ */ jsx("h2", {
+						className: "text-xl sm:text-2xl font-extrabold tracking-tight text-[#0D2558]",
 						children: "Trophy Holdings of the Season"
 					})]
 				}), /* @__PURE__ */ jsx("p", {
-					className: "text-xs text-[#8a909a] mt-1 max-w-xl",
-					children: "Control the marquee properties showcased prominently on the homepage. Drag, rearrange, add, or remove assets. Changes update instantly across all guest viewports."
+					className: "text-xs text-slate-500 mt-1 max-w-xl leading-relaxed",
+					children: "Control the marquee properties showcased prominently on the homepage. Rearrange, add, or remove assets. Changes update instantly across all guest viewports."
 				})] }), statusMessage && /* @__PURE__ */ jsxs("div", {
-					className: "flex items-center gap-2 px-3 py-1.5 bg-emerald-950/60 border border-emerald-700 rounded-sm text-xs text-emerald-300 font-mono",
-					children: [/* @__PURE__ */ jsx(CheckCircle2, { className: "w-4 h-4 text-emerald-400" }), /* @__PURE__ */ jsx("span", { children: statusMessage })]
+					className: "flex items-center gap-2 px-3.5 py-2 bg-emerald-50 border border-emerald-200 rounded-xl text-xs font-semibold text-emerald-700",
+					children: [/* @__PURE__ */ jsx(CheckCircle2, { className: "w-4 h-4 text-emerald-600" }), /* @__PURE__ */ jsx("span", { children: statusMessage })]
 				})]
 			}),
 			errorMessage && /* @__PURE__ */ jsxs("div", {
-				className: "p-3.5 bg-red-950/60 border border-red-700/80 text-red-100 text-xs font-mono rounded-sm flex items-center justify-between gap-3",
+				className: "p-3.5 bg-red-50 border border-red-200 text-[#DC1F26] text-xs font-medium rounded-xl flex items-center justify-between gap-3",
 				children: [/* @__PURE__ */ jsxs("div", {
 					className: "flex items-center gap-2",
-					children: [/* @__PURE__ */ jsx(AlertCircle, { className: "w-4 h-4 text-red-400 shrink-0" }), /* @__PURE__ */ jsx("span", { children: errorMessage })]
+					children: [/* @__PURE__ */ jsx(AlertCircle, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ jsx("span", { children: errorMessage })]
 				}), /* @__PURE__ */ jsx("button", {
 					type: "button",
 					onClick: () => setErrorMessage(""),
-					className: "text-red-300 hover:text-white uppercase cursor-pointer",
+					className: "text-[#DC1F26] hover:text-[#B91C1C] font-bold uppercase cursor-pointer",
 					children: "Dismiss"
 				})]
 			}),
 			/* @__PURE__ */ jsxs("div", {
-				className: "grid grid-cols-1 lg:grid-cols-12 gap-8",
+				className: "grid grid-cols-1 lg:grid-cols-12 gap-6",
 				children: [/* @__PURE__ */ jsxs("div", {
-					className: "lg:col-span-7 space-y-4",
+					className: "lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-4",
 					children: [/* @__PURE__ */ jsxs("div", {
-						className: "flex items-center justify-between border-b border-[#202732] pb-3",
+						className: "flex items-center justify-between border-b border-slate-200 pb-3",
 						children: [/* @__PURE__ */ jsxs("h3", {
-							className: "font-mono text-xs uppercase text-[#c5a059] tracking-wider flex items-center gap-2",
-							children: [/* @__PURE__ */ jsx(Sparkles, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ jsxs("span", { children: [
+							className: "text-xs font-bold uppercase text-[#0D2558] tracking-wider flex items-center gap-2",
+							children: [/* @__PURE__ */ jsx(Sparkles, { className: "w-4 h-4 text-[#DC1F26]" }), /* @__PURE__ */ jsxs("span", { children: [
 								"Active Marquee Showcase (",
 								trophyProperties.length,
 								")"
 							] })]
 						}), /* @__PURE__ */ jsx("span", {
-							className: "text-[11px] text-[#8a909a] font-mono",
+							className: "text-[11px] text-slate-500",
 							children: "Displayed on Homepage in Top-to-Bottom Order"
 						})]
 					}), trophyProperties.length === 0 ? /* @__PURE__ */ jsx("div", {
-						className: "p-8 text-center bg-[#101419] border border-[#202732] rounded-sm text-xs text-[#8a909a]",
+						className: "p-8 text-center bg-[#F7F9FC] border border-slate-200 rounded-xl text-xs text-slate-500",
 						children: "No properties selected for Trophy Holdings yet. Add properties from the list on the right."
 					}) : /* @__PURE__ */ jsx("div", {
-						className: "space-y-3",
+						className: "space-y-2.5",
 						children: trophyProperties.map((prop, idx) => /* @__PURE__ */ jsxs("div", {
-							className: "bg-[#101419] border border-[#202732] hover:border-[#c5a059]/50 p-3.5 rounded-sm flex items-center justify-between gap-4 transition-all group",
+							className: "bg-[#F7F9FC] border border-slate-200 hover:border-[#163B8C]/50 hover:bg-white p-3.5 rounded-xl flex items-center justify-between gap-4 transition-all group",
 							children: [/* @__PURE__ */ jsxs("div", {
 								className: "flex items-center gap-3 min-w-0",
 								children: [
 									/* @__PURE__ */ jsx("span", {
-										className: "w-6 h-6 flex items-center justify-center bg-[#181f2a] border border-[#2a3442] rounded-sm text-xs font-mono font-bold text-[#c5a059] shrink-0",
+										className: "w-7 h-7 flex items-center justify-center bg-[#0D2558] text-white rounded-lg text-xs font-bold shrink-0 tabular-nums",
 										children: idx + 1
 									}),
 									/* @__PURE__ */ jsx("img", {
 										src: getPrimaryPropertyImage(prop).url,
 										alt: prop.title,
-										className: "w-16 h-12 rounded-sm object-cover bg-[#181f2a] shrink-0"
+										className: "w-16 h-12 rounded-lg object-cover bg-slate-200 border border-slate-200 shrink-0"
 									}),
 									/* @__PURE__ */ jsxs("div", {
 										className: "min-w-0",
 										children: [
 											/* @__PURE__ */ jsxs("span", {
-												className: "text-[10px] font-mono uppercase text-[#c5a059] block",
+												className: "text-[10px] font-bold uppercase text-[#163B8C] block",
 												children: [
 													prop.category,
 													" · ",
@@ -13174,11 +13488,11 @@ var TrophyHoldingsManager = ({ properties, onRefreshProperties, onViewProperty }
 												]
 											}),
 											/* @__PURE__ */ jsx("h4", {
-												className: "font-serif text-sm font-medium text-white truncate group-hover:text-[#c5a059] transition-colors",
+												className: "text-sm font-bold text-[#0D2558] truncate group-hover:text-[#DC1F26] transition-colors",
 												children: prop.title
 											}),
 											/* @__PURE__ */ jsx("span", {
-												className: "text-xs font-mono text-[#cbd5e1] font-bold",
+												className: "text-xs text-slate-600 font-semibold tabular-nums",
 												children: formatPrice(prop.price, prop.currency)
 											})
 										]
@@ -13190,26 +13504,26 @@ var TrophyHoldingsManager = ({ properties, onRefreshProperties, onViewProperty }
 									/* @__PURE__ */ jsx("button", {
 										onClick: () => handleMove(idx, "up"),
 										disabled: idx === 0,
-										className: "p-1.5 bg-[#14181d] border border-[#262f3d] text-[#9ca3af] hover:text-white disabled:opacity-30 rounded-sm cursor-pointer disabled:cursor-not-allowed",
+										className: "p-1.5 bg-white border border-slate-200 text-slate-600 hover:text-[#0D2558] hover:border-[#0D2558] disabled:opacity-30 rounded-lg cursor-pointer disabled:cursor-not-allowed transition-colors",
 										title: "Move Up",
 										children: /* @__PURE__ */ jsx(ArrowUp, { className: "w-3.5 h-3.5" })
 									}),
 									/* @__PURE__ */ jsx("button", {
 										onClick: () => handleMove(idx, "down"),
 										disabled: idx === trophyProperties.length - 1,
-										className: "p-1.5 bg-[#14181d] border border-[#262f3d] text-[#9ca3af] hover:text-white disabled:opacity-30 rounded-sm cursor-pointer disabled:cursor-not-allowed",
+										className: "p-1.5 bg-white border border-slate-200 text-slate-600 hover:text-[#0D2558] hover:border-[#0D2558] disabled:opacity-30 rounded-lg cursor-pointer disabled:cursor-not-allowed transition-colors",
 										title: "Move Down",
 										children: /* @__PURE__ */ jsx(ArrowDown, { className: "w-3.5 h-3.5" })
 									}),
 									/* @__PURE__ */ jsx("button", {
 										onClick: () => onViewProperty(prop),
-										className: "p-1.5 bg-[#14181d] border border-[#262f3d] text-[#9ca3af] hover:text-[#c5a059] rounded-sm cursor-pointer ml-1",
+										className: "p-1.5 bg-white border border-slate-200 text-[#163B8C] hover:bg-[#0D2558] hover:text-white hover:border-[#0D2558] rounded-lg cursor-pointer ml-1 transition-colors",
 										title: "View Detail Page",
 										children: /* @__PURE__ */ jsx(Eye, { className: "w-3.5 h-3.5" })
 									}),
 									/* @__PURE__ */ jsx("button", {
 										onClick: () => handleRemove(prop.id),
-										className: "p-1.5 bg-[#14181d] border border-[#262f3d] text-[#9ca3af] hover:text-red-400 hover:border-red-900/50 rounded-sm cursor-pointer",
+										className: "p-1.5 bg-red-50 border border-red-200 text-[#DC1F26] hover:bg-[#DC1F26] hover:text-white rounded-lg cursor-pointer transition-colors",
 										title: "Remove from Trophy Holdings",
 										children: /* @__PURE__ */ jsx(Trash2, { className: "w-3.5 h-3.5" })
 									})
@@ -13218,48 +13532,48 @@ var TrophyHoldingsManager = ({ properties, onRefreshProperties, onViewProperty }
 						}, prop.id))
 					})]
 				}), /* @__PURE__ */ jsxs("div", {
-					className: "lg:col-span-5 space-y-4",
+					className: "lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-4",
 					children: [
 						/* @__PURE__ */ jsxs("div", {
-							className: "flex items-center justify-between border-b border-[#202732] pb-3",
+							className: "flex items-center justify-between border-b border-slate-200 pb-3",
 							children: [/* @__PURE__ */ jsx("h3", {
-								className: "font-mono text-xs uppercase text-[#8a909a] tracking-wider",
+								className: "text-xs font-bold uppercase text-[#0D2558] tracking-wider",
 								children: "Add Published Property"
 							}), /* @__PURE__ */ jsxs("span", {
-								className: "text-[11px] font-mono text-[#8a909a]",
+								className: "text-xs font-semibold text-[#163B8C]",
 								children: [availableProperties.length, " Available"]
 							})]
 						}),
 						/* @__PURE__ */ jsxs("div", {
 							className: "relative",
-							children: [/* @__PURE__ */ jsx(Search, { className: "w-3.5 h-3.5 text-[#8a909a] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" }), /* @__PURE__ */ jsx("input", {
+							children: [/* @__PURE__ */ jsx(Search, { className: "w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" }), /* @__PURE__ */ jsx("input", {
 								type: "text",
 								value: searchQuery,
 								onChange: (e) => setSearchQuery(e.target.value),
 								placeholder: "Filter by title, city, category...",
-								className: "w-full bg-[#141922] border border-[#242c38] focus:border-[#c5a059] rounded-sm pl-8 pr-3 py-2 text-xs text-[#f7f5f2] placeholder-[#64748b] focus:outline-none"
+								className: "w-full bg-[#F7F9FC] border border-slate-200 focus:border-[#163B8C] focus:bg-white rounded-xl pl-9 pr-3 py-2 text-xs text-[#0D2558] placeholder:text-slate-400 focus:outline-none"
 							})]
 						}),
 						/* @__PURE__ */ jsx("div", {
 							className: "space-y-2 max-h-[500px] overflow-y-auto pr-1",
 							children: availableProperties.length === 0 ? /* @__PURE__ */ jsx("div", {
-								className: "p-6 text-center bg-[#101419] border border-[#202732] rounded-sm text-xs text-[#8a909a]",
+								className: "p-6 text-center bg-[#F7F9FC] border border-slate-200 rounded-xl text-xs text-slate-500",
 								children: "No additional published properties match criteria."
 							}) : availableProperties.map((prop) => /* @__PURE__ */ jsxs("div", {
-								className: "bg-[#101419] border border-[#202732] hover:border-[#c5a059]/40 p-2.5 rounded-sm flex items-center justify-between gap-3",
+								className: "bg-[#F7F9FC] border border-slate-200 hover:border-[#163B8C]/40 hover:bg-white p-2.5 rounded-xl flex items-center justify-between gap-3 transition-colors",
 								children: [/* @__PURE__ */ jsxs("div", {
 									className: "flex items-center gap-2.5 min-w-0",
 									children: [/* @__PURE__ */ jsx("img", {
 										src: getPrimaryPropertyImage(prop).url,
 										alt: prop.title,
-										className: "w-12 h-10 rounded-sm object-cover bg-[#181f2a] shrink-0"
+										className: "w-12 h-10 rounded-lg object-cover bg-slate-200 shrink-0"
 									}), /* @__PURE__ */ jsxs("div", {
 										className: "min-w-0",
 										children: [/* @__PURE__ */ jsx("h5", {
-											className: "font-serif text-xs font-medium text-white truncate",
+											className: "text-xs font-bold text-[#0D2558] truncate",
 											children: prop.title
 										}), /* @__PURE__ */ jsxs("span", {
-											className: "text-[10px] text-[#8a909a] font-mono block",
+											className: "text-[11px] text-slate-500 block",
 											children: [
 												prop.city,
 												" · ",
@@ -13269,7 +13583,7 @@ var TrophyHoldingsManager = ({ properties, onRefreshProperties, onViewProperty }
 									})]
 								}), /* @__PURE__ */ jsxs("button", {
 									onClick: () => handleAdd(prop.id),
-									className: "px-2.5 py-1 bg-[#18202b] hover:bg-[#c5a059] hover:text-[#0c0f12] text-xs font-mono font-semibold rounded-sm transition-colors text-[#c5a059] flex items-center gap-1 cursor-pointer shrink-0",
+									className: "px-3 py-1.5 bg-[#0D2558] hover:bg-[#DC1F26] text-white text-xs font-bold rounded-lg transition-colors flex items-center gap-1 cursor-pointer shrink-0",
 									children: [/* @__PURE__ */ jsx(Plus, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ jsx("span", { children: "Add" })]
 								})]
 							}, prop.id))
@@ -13462,40 +13776,40 @@ var CuratedCollectionsManager = ({ properties, onRefreshProperties, onViewCollec
 	};
 	const propertyMap = new Map(properties.map((p) => [p.id, p]));
 	return /* @__PURE__ */ jsxs("div", {
-		className: "space-y-8 animate-in fade-in duration-200",
+		className: "space-y-6 animate-in fade-in duration-200",
 		children: [
 			/* @__PURE__ */ jsxs("div", {
-				className: "bg-[#141922] border border-[#242c38] p-6 rounded-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4",
+				className: "bg-white border border-slate-200 p-6 rounded-2xl shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-4",
 				children: [/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsxs("div", {
-					className: "flex items-center gap-2",
-					children: [/* @__PURE__ */ jsx(Layers, { className: "w-5 h-5 text-[#c5a059]" }), /* @__PURE__ */ jsx("h2", {
-						className: "font-serif text-2xl font-normal text-white",
+					className: "flex items-center gap-2.5",
+					children: [/* @__PURE__ */ jsx(Layers, { className: "w-5 h-5 text-[#163B8C]" }), /* @__PURE__ */ jsx("h2", {
+						className: "text-xl sm:text-2xl font-extrabold tracking-tight text-[#0D2558]",
 						children: "Curated Investment Collections"
 					})]
 				}), /* @__PURE__ */ jsx("p", {
-					className: "text-xs text-[#8a909a] mt-1 max-w-xl",
+					className: "text-xs text-slate-500 mt-1 max-w-xl leading-relaxed",
 					children: "Create and organize dynamic theme-based investment collections (e.g. Ultra Luxury Homes, Chandigarh Tricity, Luxury Sea Villas). Select properties, order them, and publish to the live site."
 				})] }), /* @__PURE__ */ jsxs("div", {
 					className: "flex items-center gap-3",
 					children: [statusMessage && /* @__PURE__ */ jsxs("div", {
-						className: "flex items-center gap-2 px-3 py-1.5 bg-emerald-950/60 border border-emerald-700 rounded-sm text-xs text-emerald-300 font-mono",
-						children: [/* @__PURE__ */ jsx(CheckCircle2, { className: "w-4 h-4 text-emerald-400" }), /* @__PURE__ */ jsx("span", { children: statusMessage })]
+						className: "flex items-center gap-2 px-3.5 py-2 bg-emerald-50 border border-emerald-200 rounded-xl text-xs font-semibold text-emerald-700",
+						children: [/* @__PURE__ */ jsx(CheckCircle2, { className: "w-4 h-4 text-emerald-600" }), /* @__PURE__ */ jsx("span", { children: statusMessage })]
 					}), /* @__PURE__ */ jsxs("button", {
 						onClick: handleOpenCreate,
-						className: "px-4 py-2 bg-[#c5a059] hover:bg-[#d4af5f] text-[#0c0f12] text-xs uppercase font-semibold tracking-wider rounded-sm flex items-center gap-1.5 cursor-pointer shadow-md shrink-0",
+						className: "px-4 py-2.5 bg-[#DC1F26] hover:bg-[#B91C1C] text-white text-xs uppercase font-bold tracking-wider rounded-xl flex items-center gap-1.5 cursor-pointer shadow-sm shadow-[#DC1F26]/20 transition-colors shrink-0",
 						children: [/* @__PURE__ */ jsx(Plus, { className: "w-4 h-4" }), /* @__PURE__ */ jsx("span", { children: "Create New Collection" })]
 					})]
 				})]
 			}),
 			errorMessage && /* @__PURE__ */ jsxs("div", {
-				className: "p-3.5 bg-red-950/60 border border-red-700/80 text-red-100 text-xs font-mono rounded-sm flex items-center justify-between gap-3",
+				className: "p-3.5 bg-red-50 border border-red-200 text-[#DC1F26] text-xs font-medium rounded-xl flex items-center justify-between gap-3",
 				children: [/* @__PURE__ */ jsxs("div", {
 					className: "flex items-center gap-2",
-					children: [/* @__PURE__ */ jsx(AlertCircle, { className: "w-4 h-4 text-red-400 shrink-0" }), /* @__PURE__ */ jsx("span", { children: errorMessage })]
+					children: [/* @__PURE__ */ jsx(AlertCircle, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ jsx("span", { children: errorMessage })]
 				}), /* @__PURE__ */ jsx("button", {
 					type: "button",
 					onClick: () => setErrorMessage(""),
-					className: "text-red-300 hover:text-white uppercase cursor-pointer",
+					className: "text-[#DC1F26] hover:text-[#B91C1C] font-bold uppercase cursor-pointer",
 					children: "Dismiss"
 				})]
 			}),
@@ -13504,33 +13818,33 @@ var CuratedCollectionsManager = ({ properties, onRefreshProperties, onViewCollec
 				children: collections.map((col, idx) => {
 					const isPublished = col.status === "Published";
 					return /* @__PURE__ */ jsxs("div", {
-						className: "bg-[#101419] border border-[#202732] hover:border-[#c5a059]/50 rounded-sm overflow-hidden flex flex-col justify-between transition-all group",
+						className: "bg-white border border-slate-200 hover:border-[#163B8C]/40 hover:shadow-md rounded-2xl overflow-hidden flex flex-col justify-between transition-all group shadow-xs",
 						children: [/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsxs("div", {
-							className: "relative h-44 w-full bg-[#181f2a] overflow-hidden",
+							className: "relative h-44 w-full bg-slate-100 overflow-hidden",
 							children: [
 								/* @__PURE__ */ jsx("img", {
 									src: col.coverImageUrl,
 									alt: col.title,
-									className: "w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 filter brightness-[0.7]"
+									className: "w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
 								}),
-								/* @__PURE__ */ jsx("div", { className: "absolute inset-0 bg-gradient-to-t from-[#101419] via-transparent to-transparent" }),
+								/* @__PURE__ */ jsx("div", { className: "absolute inset-0 bg-gradient-to-t from-[#0D2558]/85 via-[#0D2558]/25 to-transparent" }),
 								/* @__PURE__ */ jsxs("div", {
 									className: "absolute top-3 left-3 flex items-center gap-2",
 									children: [/* @__PURE__ */ jsx("span", {
-										className: `px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider rounded-sm font-semibold border ${isPublished ? "bg-emerald-950/80 text-emerald-300 border-emerald-700" : "bg-amber-950/80 text-amber-300 border-amber-700"}`,
+										className: `px-2.5 py-0.5 text-[10px] uppercase tracking-wider rounded-full font-bold border ${isPublished ? "bg-emerald-50 text-emerald-700 border-emerald-200" : "bg-amber-50 text-amber-700 border-amber-200"}`,
 										children: col.status
 									}), /* @__PURE__ */ jsxs("span", {
-										className: "px-2 py-0.5 text-[10px] font-mono bg-black/60 text-[#cbd5e1] border border-white/10 rounded-sm",
+										className: "px-2.5 py-0.5 text-[10px] font-bold bg-white/90 text-[#0D2558] rounded-full shadow-xs",
 										children: ["Order: #", col.displayOrder || idx + 1]
 									})]
 								}),
 								/* @__PURE__ */ jsxs("div", {
-									className: "absolute bottom-3 left-3 right-3",
+									className: "absolute bottom-3 left-3.5 right-3.5",
 									children: [/* @__PURE__ */ jsxs("span", {
-										className: "text-[10px] font-mono uppercase text-[#c5a059] tracking-wider block",
+										className: "text-[10px] font-mono uppercase text-blue-200 tracking-wider block",
 										children: ["/", col.slug]
 									}), /* @__PURE__ */ jsx("h3", {
-										className: "font-serif text-lg font-medium text-white group-hover:text-[#c5a059] transition-colors truncate",
+										className: "text-lg font-bold text-white truncate",
 										children: col.title
 									})]
 								})
@@ -13538,57 +13852,57 @@ var CuratedCollectionsManager = ({ properties, onRefreshProperties, onViewCollec
 						}), /* @__PURE__ */ jsxs("div", {
 							className: "p-4 space-y-3",
 							children: [/* @__PURE__ */ jsx("p", {
-								className: "text-xs text-[#8a909a] line-clamp-2 leading-relaxed",
+								className: "text-xs text-slate-600 line-clamp-2 leading-relaxed",
 								children: col.description
 							}), /* @__PURE__ */ jsxs("div", {
-								className: "flex items-center justify-between pt-2 border-t border-[#1c232d] text-xs font-mono",
+								className: "flex items-center justify-between pt-2.5 border-t border-slate-100 text-xs",
 								children: [/* @__PURE__ */ jsxs("span", {
-									className: "text-[#a0a8b4]",
+									className: "text-slate-500",
 									children: ["Selected Holdings: ", /* @__PURE__ */ jsx("strong", {
-										className: "text-white",
+										className: "text-[#0D2558]",
 										children: col.propertyIds.length
 									})]
 								}), onViewCollection && isPublished && /* @__PURE__ */ jsxs("button", {
 									onClick: () => onViewCollection(col.slug),
-									className: "text-[#c5a059] hover:underline flex items-center gap-1 cursor-pointer",
+									className: "text-[#163B8C] hover:text-[#DC1F26] font-bold hover:underline flex items-center gap-1 cursor-pointer",
 									children: [/* @__PURE__ */ jsx("span", { children: "View Live" }), /* @__PURE__ */ jsx(ExternalLink, { className: "w-3 h-3" })]
 								})]
 							})]
 						})] }), /* @__PURE__ */ jsxs("div", {
-							className: "px-4 py-3 bg-[#141922] border-t border-[#202732] flex items-center justify-between gap-2",
+							className: "px-4 py-3 bg-[#F7F9FC] border-t border-slate-200 flex items-center justify-between gap-2",
 							children: [/* @__PURE__ */ jsxs("div", {
 								className: "flex items-center gap-1",
 								children: [/* @__PURE__ */ jsx("button", {
 									onClick: () => handleMoveCollection(idx, "up"),
 									disabled: idx === 0,
-									className: "p-1.5 bg-[#18202b] text-[#9ca3af] hover:text-white disabled:opacity-30 rounded-sm cursor-pointer",
+									className: "p-1.5 bg-white border border-slate-200 text-slate-600 hover:text-[#0D2558] hover:border-[#0D2558] disabled:opacity-30 rounded-lg cursor-pointer transition-colors",
 									title: "Move Collection Up",
 									children: /* @__PURE__ */ jsx(ArrowUp, { className: "w-3.5 h-3.5" })
 								}), /* @__PURE__ */ jsx("button", {
 									onClick: () => handleMoveCollection(idx, "down"),
 									disabled: idx === collections.length - 1,
-									className: "p-1.5 bg-[#18202b] text-[#9ca3af] hover:text-white disabled:opacity-30 rounded-sm cursor-pointer",
+									className: "p-1.5 bg-white border border-slate-200 text-slate-600 hover:text-[#0D2558] hover:border-[#0D2558] disabled:opacity-30 rounded-lg cursor-pointer transition-colors",
 									title: "Move Collection Down",
 									children: /* @__PURE__ */ jsx(ArrowDown, { className: "w-3.5 h-3.5" })
 								})]
 							}), /* @__PURE__ */ jsxs("div", {
-								className: "flex items-center gap-2",
+								className: "flex items-center gap-1.5",
 								children: [
 									/* @__PURE__ */ jsxs("button", {
 										onClick: () => handleTogglePublish(col),
-										className: "px-2.5 py-1 text-xs font-mono bg-[#18202b] hover:bg-[#202a38] text-[#d1d5db] rounded-sm transition-colors cursor-pointer flex items-center gap-1",
+										className: "px-2.5 py-1.5 text-xs font-semibold bg-white border border-slate-200 hover:border-[#0D2558] text-[#0D2558] rounded-lg transition-colors cursor-pointer flex items-center gap-1",
 										title: isPublished ? "Unpublish Collection" : "Publish Collection",
-										children: [isPublished ? /* @__PURE__ */ jsx(EyeOff, { className: "w-3 h-3" }) : /* @__PURE__ */ jsx(Eye, { className: "w-3 h-3 text-[#c5a059]" }), /* @__PURE__ */ jsx("span", { children: isPublished ? "Unpublish" : "Publish" })]
+										children: [isPublished ? /* @__PURE__ */ jsx(EyeOff, { className: "w-3 h-3 text-slate-500" }) : /* @__PURE__ */ jsx(Eye, { className: "w-3 h-3 text-emerald-600" }), /* @__PURE__ */ jsx("span", { children: isPublished ? "Unpublish" : "Publish" })]
 									}),
 									/* @__PURE__ */ jsx("button", {
 										onClick: () => handleOpenEdit(col),
-										className: "p-1.5 bg-[#18202b] hover:bg-[#c5a059] hover:text-[#0c0f12] text-[#c5a059] rounded-sm transition-colors cursor-pointer",
+										className: "p-1.5 bg-white border border-slate-200 hover:bg-[#0D2558] hover:border-[#0D2558] hover:text-white text-[#163B8C] rounded-lg transition-colors cursor-pointer",
 										title: "Edit Collection & Properties",
 										children: /* @__PURE__ */ jsx(Edit3, { className: "w-3.5 h-3.5" })
 									}),
 									/* @__PURE__ */ jsx("button", {
 										onClick: () => handleDeleteCollection(col.id, col.title),
-										className: "p-1.5 bg-[#18202b] hover:bg-red-950/80 hover:text-red-400 text-[#9ca3af] rounded-sm transition-colors cursor-pointer",
+										className: "p-1.5 bg-red-50 border border-red-200 hover:bg-[#DC1F26] hover:border-[#DC1F26] hover:text-white text-[#DC1F26] rounded-lg transition-colors cursor-pointer",
 										title: "Delete Collection",
 										children: /* @__PURE__ */ jsx(Trash2, { className: "w-3.5 h-3.5" })
 									})
@@ -13599,292 +13913,297 @@ var CuratedCollectionsManager = ({ properties, onRefreshProperties, onViewCollec
 				})
 			}),
 			isCreating && /* @__PURE__ */ jsx("div", {
-				className: "fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md overflow-y-auto",
+				className: "fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0D2558]/55 backdrop-blur-sm overflow-y-auto",
 				children: /* @__PURE__ */ jsxs("div", {
-					className: "relative w-full max-w-4xl bg-[#101419] border border-[#2b3543] text-[#f7f5f2] rounded-sm shadow-2xl flex flex-col max-h-[90vh] my-6",
-					children: [/* @__PURE__ */ jsxs("div", {
-						className: "flex items-center justify-between px-6 py-4 bg-[#141a22] border-b border-[#242c38]",
-						children: [/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("span", {
-							className: "text-[10px] font-mono uppercase tracking-[0.2em] text-[#c5a059] block",
-							children: "Collection Management"
-						}), /* @__PURE__ */ jsx("h3", {
-							className: "font-serif text-xl font-medium text-white",
-							children: editingCollection ? `Edit Collection: ${editingCollection.title}` : "Create New Curated Collection"
-						})] }), /* @__PURE__ */ jsx("button", {
-							onClick: () => setIsCreating(false),
-							className: "text-[#8a909a] hover:text-white cursor-pointer",
-							children: /* @__PURE__ */ jsx(X, { className: "w-5 h-5" })
-						})]
-					}), /* @__PURE__ */ jsxs("form", {
-						onSubmit: handleSaveCollection,
-						className: "p-6 overflow-y-auto flex-1 space-y-6 text-xs",
-						children: [
-							/* @__PURE__ */ jsxs("div", {
-								className: "grid grid-cols-1 sm:grid-cols-2 gap-4",
-								children: [/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
-									className: "font-mono text-[#8a909a] uppercase block mb-1",
-									children: "Collection Title *"
-								}), /* @__PURE__ */ jsx("input", {
-									type: "text",
-									required: true,
-									value: formTitle,
-									onChange: (e) => handleTitleChange(e.target.value),
-									placeholder: "e.g. Ultra Luxury Homes",
-									className: "w-full bg-[#181f2a] border border-[#2a3442] focus:border-[#c5a059] rounded-sm px-3 py-2 text-sm text-[#f7f5f2] focus:outline-none"
-								})] }), /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
-									className: "font-mono text-[#8a909a] uppercase block mb-1",
-									children: "URL Slug * (Unique)"
-								}), /* @__PURE__ */ jsx("input", {
-									type: "text",
-									required: true,
-									value: formSlug,
-									onChange: (e) => setFormSlug(e.target.value),
-									placeholder: "e.g. ultra-luxury-homes",
-									className: "w-full bg-[#181f2a] border border-[#2a3442] focus:border-[#c5a059] rounded-sm px-3 py-2 text-xs font-mono text-[#f7f5f2] focus:outline-none"
-								})] })]
-							}),
-							/* @__PURE__ */ jsxs("div", {
-								className: "grid grid-cols-1 sm:grid-cols-3 gap-4",
-								children: [/* @__PURE__ */ jsxs("div", {
-									className: "sm:col-span-2",
-									children: [/* @__PURE__ */ jsx("label", {
-										className: "font-mono text-[#8a909a] uppercase block mb-1",
-										children: "Subtitle / Kicker"
+					className: "relative w-full max-w-4xl bg-white border border-slate-200 text-[#0D2558] rounded-2xl shadow-2xl flex flex-col max-h-[90vh] my-6 overflow-hidden",
+					children: [
+						/* @__PURE__ */ jsx("div", { className: "h-1.5 w-full bg-gradient-to-r from-[#0D2558] via-[#163B8C] to-[#DC1F26] shrink-0" }),
+						/* @__PURE__ */ jsxs("div", {
+							className: "flex items-center justify-between px-6 py-4 bg-white border-b border-slate-200",
+							children: [/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("span", {
+								className: "text-[11px] font-bold uppercase tracking-[0.16em] text-[#DC1F26] block",
+								children: "Collection Management"
+							}), /* @__PURE__ */ jsx("h3", {
+								className: "text-xl font-extrabold text-[#0D2558]",
+								children: editingCollection ? `Edit Collection: ${editingCollection.title}` : "Create New Curated Collection"
+							})] }), /* @__PURE__ */ jsx("button", {
+								type: "button",
+								onClick: () => setIsCreating(false),
+								className: "p-2 text-slate-400 hover:text-[#DC1F26] hover:bg-red-50 rounded-xl cursor-pointer transition-colors",
+								children: /* @__PURE__ */ jsx(X, { className: "w-5 h-5" })
+							})]
+						}),
+						/* @__PURE__ */ jsxs("form", {
+							onSubmit: handleSaveCollection,
+							className: "p-6 overflow-y-auto flex-1 space-y-6 text-xs",
+							children: [
+								/* @__PURE__ */ jsxs("div", {
+									className: "grid grid-cols-1 sm:grid-cols-2 gap-4",
+									children: [/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
+										className: "text-[11px] font-bold text-slate-600 uppercase block mb-1.5",
+										children: "Collection Title *"
 									}), /* @__PURE__ */ jsx("input", {
 										type: "text",
-										value: formSubtitle,
-										onChange: (e) => setFormSubtitle(e.target.value),
-										placeholder: "e.g. High-Growth Luxury Living in Mohali, Chandigarh & Zirakpur",
-										className: "w-full bg-[#181f2a] border border-[#2a3442] focus:border-[#c5a059] rounded-sm px-3 py-2 text-xs text-[#f7f5f2] focus:outline-none"
-									})]
-								}), /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
-									className: "font-mono text-[#8a909a] uppercase block mb-1",
-									children: "Publication Status"
-								}), /* @__PURE__ */ jsxs("select", {
-									value: formStatus,
-									onChange: (e) => setFormStatus(e.target.value),
-									className: "w-full bg-[#181f2a] border border-[#2a3442] focus:border-[#c5a059] rounded-sm px-3 py-2 text-xs text-[#f7f5f2] focus:outline-none cursor-pointer",
-									children: [/* @__PURE__ */ jsx("option", {
-										value: "Published",
-										children: "Published (Public)"
-									}), /* @__PURE__ */ jsx("option", {
-										value: "Draft",
-										children: "Draft (Hidden)"
-									})]
-								})] })]
-							}),
-							/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
-								className: "font-mono text-[#8a909a] uppercase block mb-1",
-								children: "Collection Editorial Description *"
-							}), /* @__PURE__ */ jsx("textarea", {
-								rows: 3,
-								required: true,
-								value: formDescription,
-								onChange: (e) => setFormDescription(e.target.value),
-								placeholder: "Provide an editorial overview of why these properties were curated together...",
-								className: "w-full bg-[#181f2a] border border-[#2a3442] focus:border-[#c5a059] rounded-sm px-3 py-2 text-xs text-[#f7f5f2] focus:outline-none leading-relaxed"
-							})] }),
-							/* @__PURE__ */ jsxs("div", {
-								className: "p-4 bg-[#141922] border border-[#242c38] rounded-sm space-y-3",
-								children: [
-									/* @__PURE__ */ jsxs("div", {
-										className: "flex items-center justify-between",
+										required: true,
+										value: formTitle,
+										onChange: (e) => handleTitleChange(e.target.value),
+										placeholder: "e.g. Ultra Luxury Homes",
+										className: "w-full bg-[#F7F9FC] border border-slate-200 focus:border-[#163B8C] focus:bg-white rounded-xl px-3.5 py-2.5 text-sm font-semibold text-[#0D2558] focus:outline-none"
+									})] }), /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
+										className: "text-[11px] font-bold text-slate-600 uppercase block mb-1.5",
+										children: "URL Slug * (Unique)"
+									}), /* @__PURE__ */ jsx("input", {
+										type: "text",
+										required: true,
+										value: formSlug,
+										onChange: (e) => setFormSlug(e.target.value),
+										placeholder: "e.g. ultra-luxury-homes",
+										className: "w-full bg-[#F7F9FC] border border-slate-200 focus:border-[#163B8C] focus:bg-white rounded-xl px-3.5 py-2.5 text-xs font-mono text-[#0D2558] focus:outline-none"
+									})] })]
+								}),
+								/* @__PURE__ */ jsxs("div", {
+									className: "grid grid-cols-1 sm:grid-cols-3 gap-4",
+									children: [/* @__PURE__ */ jsxs("div", {
+										className: "sm:col-span-2",
 										children: [/* @__PURE__ */ jsx("label", {
-											className: "font-mono text-[#c5a059] uppercase block font-semibold",
-											children: "Collection Hero Cover Image"
-										}), /* @__PURE__ */ jsxs("label", {
-											className: "px-3 py-1 bg-[#18202b] hover:bg-[#c5a059] hover:text-[#0c0f12] text-xs font-mono text-[#c5a059] rounded-sm transition-colors cursor-pointer flex items-center gap-1.5",
-											children: [
-												/* @__PURE__ */ jsx(Upload, { className: "w-3.5 h-3.5" }),
-												/* @__PURE__ */ jsx("span", { children: uploadingCover ? "Uploading..." : "Upload Cover Photo" }),
-												/* @__PURE__ */ jsx("input", {
-													type: "file",
-													accept: "image/*",
-													onChange: handleCoverUpload,
-													className: "hidden",
-													disabled: uploadingCover
-												})
-											]
+											className: "text-[11px] font-bold text-slate-600 uppercase block mb-1.5",
+											children: "Subtitle / Kicker"
+										}), /* @__PURE__ */ jsx("input", {
+											type: "text",
+											value: formSubtitle,
+											onChange: (e) => setFormSubtitle(e.target.value),
+											placeholder: "e.g. High-Growth Luxury Living in Mohali, Chandigarh & Zirakpur",
+											className: "w-full bg-[#F7F9FC] border border-slate-200 focus:border-[#163B8C] focus:bg-white rounded-xl px-3.5 py-2.5 text-xs text-[#0D2558] focus:outline-none"
 										})]
-									}),
-									/* @__PURE__ */ jsx("input", {
-										type: "url",
-										value: formCoverImage,
-										onChange: (e) => setFormCoverImage(e.target.value),
-										placeholder: "https://... image URL",
-										className: "w-full bg-[#181f2a] border border-[#2a3442] focus:border-[#c5a059] rounded-sm px-3 py-2 text-xs text-[#f7f5f2] focus:outline-none"
-									}),
-									formCoverImage && /* @__PURE__ */ jsx("div", {
-										className: "h-32 w-full rounded-sm overflow-hidden bg-[#181f2a] border border-[#262f3d]",
-										children: /* @__PURE__ */ jsx("img", {
-											src: formCoverImage,
-											alt: "Cover Preview",
-											className: "w-full h-full object-cover"
-										})
-									})
-								]
-							}),
-							/* @__PURE__ */ jsxs("div", {
-								className: "space-y-4 pt-2 border-t border-[#1f2732]",
-								children: [
-									/* @__PURE__ */ jsxs("div", {
-										className: "flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2",
-										children: [/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("h4", {
-											className: "font-mono text-xs uppercase text-[#c5a059] tracking-wider font-semibold",
-											children: "Curated Property Selection & Display Order"
-										}), /* @__PURE__ */ jsx("p", {
-											className: "text-[11px] text-[#8a909a]",
-											children: "Select properties from the database to include. Rearrange their sequence using the arrows."
-										})] }), /* @__PURE__ */ jsxs("span", {
-											className: "font-mono text-xs text-[#cbd5e1] bg-[#181f2a] px-2.5 py-1 rounded-sm border border-[#262f3d]",
-											children: ["Selected: ", /* @__PURE__ */ jsx("strong", { children: formPropertyIds.length })]
+									}), /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
+										className: "text-[11px] font-bold text-slate-600 uppercase block mb-1.5",
+										children: "Publication Status"
+									}), /* @__PURE__ */ jsxs("select", {
+										value: formStatus,
+										onChange: (e) => setFormStatus(e.target.value),
+										className: "w-full bg-[#F7F9FC] border border-slate-200 focus:border-[#163B8C] rounded-xl px-3.5 py-2.5 text-xs text-[#0D2558] font-medium focus:outline-none cursor-pointer",
+										children: [/* @__PURE__ */ jsx("option", {
+											value: "Published",
+											children: "Published (Public)"
+										}), /* @__PURE__ */ jsx("option", {
+											value: "Draft",
+											children: "Draft (Hidden)"
 										})]
-									}),
-									formPropertyIds.length > 0 && /* @__PURE__ */ jsxs("div", {
-										className: "space-y-2 bg-[#12161d] p-3 rounded-sm border border-[#202732]",
-										children: [/* @__PURE__ */ jsx("span", {
-											className: "text-[10px] font-mono uppercase text-[#a0a8b4] block mb-1",
-											children: "Current Collection Sequence (Top to Bottom)"
-										}), formPropertyIds.map((propId, idx) => {
-											const prop = propertyMap.get(propId);
-											if (!prop) return null;
-											return /* @__PURE__ */ jsxs("div", {
-												className: "bg-[#181f2a] border border-[#2b3543] p-2 rounded-sm flex items-center justify-between gap-3 text-xs",
-												children: [/* @__PURE__ */ jsxs("div", {
-													className: "flex items-center gap-2.5 min-w-0",
-													children: [
-														/* @__PURE__ */ jsx("span", {
-															className: "w-5 h-5 flex items-center justify-center bg-[#101419] text-[#c5a059] font-mono text-[10px] rounded font-bold",
-															children: idx + 1
-														}),
-														/* @__PURE__ */ jsx("img", {
-															src: getPrimaryPropertyImage(prop).url,
-															alt: prop.title,
-															className: "w-10 h-8 rounded-sm object-cover bg-black"
-														}),
-														/* @__PURE__ */ jsxs("div", {
-															className: "min-w-0",
-															children: [/* @__PURE__ */ jsx("span", {
-																className: "font-medium text-white block truncate",
-																children: prop.title
-															}), /* @__PURE__ */ jsxs("span", {
-																className: "text-[10px] font-mono text-[#8a909a]",
-																children: [
-																	prop.city,
-																	" · ",
-																	formatPrice(prop.price, prop.currency)
-																]
-															})]
-														})
-													]
-												}), /* @__PURE__ */ jsxs("div", {
-													className: "flex items-center gap-1 shrink-0",
-													children: [
-														/* @__PURE__ */ jsx("button", {
-															type: "button",
-															onClick: () => handleMovePropertyInCollection(idx, "up"),
-															disabled: idx === 0,
-															className: "p-1 bg-[#101419] text-[#9ca3af] hover:text-white disabled:opacity-30 rounded cursor-pointer",
-															children: /* @__PURE__ */ jsx(ArrowUp, { className: "w-3 h-3" })
-														}),
-														/* @__PURE__ */ jsx("button", {
-															type: "button",
-															onClick: () => handleMovePropertyInCollection(idx, "down"),
-															disabled: idx === formPropertyIds.length - 1,
-															className: "p-1 bg-[#101419] text-[#9ca3af] hover:text-white disabled:opacity-30 rounded cursor-pointer",
-															children: /* @__PURE__ */ jsx(ArrowDown, { className: "w-3 h-3" })
-														}),
-														/* @__PURE__ */ jsx("button", {
-															type: "button",
-															onClick: () => handleTogglePropertySelection(prop.id),
-															className: "p-1 bg-[#101419] text-red-400 hover:text-red-300 rounded cursor-pointer ml-1",
-															title: "Remove from collection",
-															children: /* @__PURE__ */ jsx(X, { className: "w-3 h-3" })
-														})
-													]
-												})]
-											}, prop.id);
-										})]
-									}),
-									/* @__PURE__ */ jsxs("div", {
-										className: "space-y-2",
-										children: [/* @__PURE__ */ jsxs("div", {
+									})] })]
+								}),
+								/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
+									className: "text-[11px] font-bold text-slate-600 uppercase block mb-1.5",
+									children: "Collection Editorial Description *"
+								}), /* @__PURE__ */ jsx("textarea", {
+									rows: 3,
+									required: true,
+									value: formDescription,
+									onChange: (e) => setFormDescription(e.target.value),
+									placeholder: "Provide an editorial overview of why these properties were curated together...",
+									className: "w-full bg-[#F7F9FC] border border-slate-200 focus:border-[#163B8C] focus:bg-white rounded-xl px-3.5 py-2.5 text-xs text-[#0D2558] focus:outline-none leading-relaxed"
+								})] }),
+								/* @__PURE__ */ jsxs("div", {
+									className: "p-4 bg-[#EEF3FB] border border-[#163B8C]/20 rounded-xl space-y-3",
+									children: [
+										/* @__PURE__ */ jsxs("div", {
 											className: "flex items-center justify-between",
-											children: [/* @__PURE__ */ jsx("span", {
-												className: "text-[10px] font-mono uppercase text-[#8a909a]",
-												children: "Add Properties from Database:"
-											}), /* @__PURE__ */ jsxs("div", {
-												className: "relative w-64",
-												children: [/* @__PURE__ */ jsx(Search, { className: "w-3.5 h-3.5 text-[#8a909a] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" }), /* @__PURE__ */ jsx("input", {
-													type: "text",
-													value: propertySearch,
-													onChange: (e) => setPropertySearch(e.target.value),
-													placeholder: "Search properties...",
-													className: "w-full bg-[#181f2a] border border-[#262f3d] rounded-sm pl-7 pr-2 py-1 text-xs text-white placeholder-[#6b7280] focus:outline-none"
-												})]
+											children: [/* @__PURE__ */ jsx("label", {
+												className: "text-[#0D2558] uppercase block font-bold",
+												children: "Collection Hero Cover Image"
+											}), /* @__PURE__ */ jsxs("label", {
+												className: "px-3.5 py-1.5 bg-[#0D2558] hover:bg-[#163B8C] text-xs font-bold text-white rounded-lg transition-colors cursor-pointer flex items-center gap-1.5",
+												children: [
+													/* @__PURE__ */ jsx(Upload, { className: "w-3.5 h-3.5" }),
+													/* @__PURE__ */ jsx("span", { children: uploadingCover ? "Uploading..." : "Upload Cover Photo" }),
+													/* @__PURE__ */ jsx("input", {
+														type: "file",
+														accept: "image/*",
+														onChange: handleCoverUpload,
+														className: "hidden",
+														disabled: uploadingCover
+													})
+												]
 											})]
-										}), /* @__PURE__ */ jsx("div", {
-											className: "grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-56 overflow-y-auto p-1 bg-[#12161d] rounded-sm border border-[#202732]",
-											children: properties.filter((p) => {
-												if (!propertySearch.trim()) return true;
-												const q = propertySearch.toLowerCase();
-												return p.title.toLowerCase().includes(q) || p.city.toLowerCase().includes(q);
-											}).map((prop) => {
-												const isSelected = formPropertyIds.includes(prop.id);
+										}),
+										/* @__PURE__ */ jsx("input", {
+											type: "url",
+											value: formCoverImage,
+											onChange: (e) => setFormCoverImage(e.target.value),
+											placeholder: "https://... image URL",
+											className: "w-full bg-white border border-slate-200 focus:border-[#163B8C] rounded-xl px-3.5 py-2 text-xs text-[#0D2558] focus:outline-none"
+										}),
+										formCoverImage && /* @__PURE__ */ jsx("div", {
+											className: "h-32 w-full rounded-xl overflow-hidden bg-slate-100 border border-slate-200",
+											children: /* @__PURE__ */ jsx("img", {
+												src: formCoverImage,
+												alt: "Cover Preview",
+												className: "w-full h-full object-cover"
+											})
+										})
+									]
+								}),
+								/* @__PURE__ */ jsxs("div", {
+									className: "space-y-4 pt-3 border-t border-slate-200",
+									children: [
+										/* @__PURE__ */ jsxs("div", {
+											className: "flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2",
+											children: [/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("h4", {
+												className: "text-xs uppercase text-[#0D2558] tracking-wider font-bold",
+												children: "Curated Property Selection & Display Order"
+											}), /* @__PURE__ */ jsx("p", {
+												className: "text-[11px] text-slate-500",
+												children: "Select properties from the database to include. Rearrange their sequence using the arrows."
+											})] }), /* @__PURE__ */ jsxs("span", {
+												className: "text-xs font-semibold text-[#163B8C] bg-[#EEF3FB] px-3 py-1 rounded-full border border-[#163B8C]/20",
+												children: ["Selected: ", /* @__PURE__ */ jsx("strong", { children: formPropertyIds.length })]
+											})]
+										}),
+										formPropertyIds.length > 0 && /* @__PURE__ */ jsxs("div", {
+											className: "space-y-2 bg-[#F7F9FC] p-3.5 rounded-xl border border-slate-200",
+											children: [/* @__PURE__ */ jsx("span", {
+												className: "text-[10px] font-bold uppercase text-slate-500 block mb-1",
+												children: "Current Collection Sequence (Top to Bottom)"
+											}), formPropertyIds.map((propId, idx) => {
+												const prop = propertyMap.get(propId);
+												if (!prop) return null;
 												return /* @__PURE__ */ jsxs("div", {
-													onClick: () => handleTogglePropertySelection(prop.id),
-													className: `p-2 rounded-sm border cursor-pointer transition-colors flex items-center justify-between gap-2 ${isSelected ? "bg-[#c5a059]/15 border-[#c5a059] text-white" : "bg-[#181f2a] border-[#262f3d] text-[#cbd5e1] hover:border-[#c5a059]/50"}`,
+													className: "bg-white border border-slate-200 p-2.5 rounded-xl flex items-center justify-between gap-3 text-xs",
 													children: [/* @__PURE__ */ jsxs("div", {
-														className: "flex items-center gap-2 min-w-0",
-														children: [/* @__PURE__ */ jsx("img", {
-															src: getPrimaryPropertyImage(prop).url,
-															alt: prop.title,
-															className: "w-8 h-8 rounded-sm object-cover bg-black shrink-0"
-														}), /* @__PURE__ */ jsxs("div", {
-															className: "min-w-0",
-															children: [/* @__PURE__ */ jsx("h6", {
-																className: "font-serif text-xs font-medium truncate",
-																children: prop.title
-															}), /* @__PURE__ */ jsxs("span", {
-																className: "text-[10px] font-mono text-[#8a909a] block",
-																children: [
-																	prop.city,
-																	" · ",
-																	formatPrice(prop.price, prop.currency)
-																]
-															})]
-														})]
-													}), /* @__PURE__ */ jsx("span", {
-														className: `w-5 h-5 flex items-center justify-center rounded text-xs shrink-0 ${isSelected ? "bg-[#c5a059] text-[#0c0f12] font-bold" : "border border-[#343e4f] text-[#6b7280]"}`,
-														children: isSelected ? /* @__PURE__ */ jsx(Check, { className: "w-3 h-3" }) : /* @__PURE__ */ jsx(Plus, { className: "w-3 h-3" })
+														className: "flex items-center gap-2.5 min-w-0",
+														children: [
+															/* @__PURE__ */ jsx("span", {
+																className: "w-6 h-6 flex items-center justify-center bg-[#0D2558] text-white text-[10px] rounded-lg font-bold",
+																children: idx + 1
+															}),
+															/* @__PURE__ */ jsx("img", {
+																src: getPrimaryPropertyImage(prop).url,
+																alt: prop.title,
+																className: "w-10 h-8 rounded-lg object-cover bg-slate-100"
+															}),
+															/* @__PURE__ */ jsxs("div", {
+																className: "min-w-0",
+																children: [/* @__PURE__ */ jsx("span", {
+																	className: "font-bold text-[#0D2558] block truncate",
+																	children: prop.title
+																}), /* @__PURE__ */ jsxs("span", {
+																	className: "text-[11px] text-slate-500",
+																	children: [
+																		prop.city,
+																		" · ",
+																		formatPrice(prop.price, prop.currency)
+																	]
+																})]
+															})
+														]
+													}), /* @__PURE__ */ jsxs("div", {
+														className: "flex items-center gap-1 shrink-0",
+														children: [
+															/* @__PURE__ */ jsx("button", {
+																type: "button",
+																onClick: () => handleMovePropertyInCollection(idx, "up"),
+																disabled: idx === 0,
+																className: "p-1.5 bg-[#F7F9FC] border border-slate-200 text-slate-600 hover:text-[#0D2558] disabled:opacity-30 rounded-lg cursor-pointer",
+																children: /* @__PURE__ */ jsx(ArrowUp, { className: "w-3 h-3" })
+															}),
+															/* @__PURE__ */ jsx("button", {
+																type: "button",
+																onClick: () => handleMovePropertyInCollection(idx, "down"),
+																disabled: idx === formPropertyIds.length - 1,
+																className: "p-1.5 bg-[#F7F9FC] border border-slate-200 text-slate-600 hover:text-[#0D2558] disabled:opacity-30 rounded-lg cursor-pointer",
+																children: /* @__PURE__ */ jsx(ArrowDown, { className: "w-3 h-3" })
+															}),
+															/* @__PURE__ */ jsx("button", {
+																type: "button",
+																onClick: () => handleTogglePropertySelection(prop.id),
+																className: "p-1.5 bg-red-50 border border-red-200 text-[#DC1F26] hover:bg-[#DC1F26] hover:text-white rounded-lg cursor-pointer ml-1",
+																title: "Remove from collection",
+																children: /* @__PURE__ */ jsx(X, { className: "w-3 h-3" })
+															})
+														]
 													})]
 												}, prop.id);
-											})
-										})]
-									})
-								]
-							}),
-							modalError && /* @__PURE__ */ jsxs("div", {
-								className: "p-3 bg-red-950/50 border border-red-700/80 rounded-sm text-xs text-red-200 flex items-start gap-2 font-mono",
-								children: [/* @__PURE__ */ jsx(AlertCircle, { className: "w-4 h-4 text-red-400 shrink-0 mt-0.5" }), /* @__PURE__ */ jsx("span", { children: modalError })]
-							}),
-							/* @__PURE__ */ jsxs("div", {
-								className: "pt-4 border-t border-[#1f2732] flex items-center justify-end gap-3",
-								children: [/* @__PURE__ */ jsx("button", {
-									type: "button",
-									onClick: () => setIsCreating(false),
-									disabled: saving,
-									className: "px-4 py-2 bg-[#18202b] hover:bg-[#202a38] disabled:opacity-50 text-[#cbd5e1] text-xs font-mono uppercase tracking-wider rounded-sm cursor-pointer",
-									children: "Cancel"
-								}), /* @__PURE__ */ jsx("button", {
-									type: "submit",
-									disabled: saving,
-									className: "px-6 py-2 bg-[#c5a059] hover:bg-[#d4af5f] disabled:opacity-60 text-[#0c0f12] text-xs font-semibold uppercase tracking-wider rounded-sm cursor-pointer shadow-md",
-									children: saving ? "Saving..." : "Save Collection"
-								})]
-							})
-						]
-					})]
+											})]
+										}),
+										/* @__PURE__ */ jsxs("div", {
+											className: "space-y-2",
+											children: [/* @__PURE__ */ jsxs("div", {
+												className: "flex items-center justify-between gap-2",
+												children: [/* @__PURE__ */ jsx("span", {
+													className: "text-[11px] font-bold uppercase text-slate-500",
+													children: "Add Properties from Database:"
+												}), /* @__PURE__ */ jsxs("div", {
+													className: "relative w-64",
+													children: [/* @__PURE__ */ jsx(Search, { className: "w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" }), /* @__PURE__ */ jsx("input", {
+														type: "text",
+														value: propertySearch,
+														onChange: (e) => setPropertySearch(e.target.value),
+														placeholder: "Search properties...",
+														className: "w-full bg-[#F7F9FC] border border-slate-200 focus:border-[#163B8C] rounded-xl pl-8 pr-3 py-1.5 text-xs text-[#0D2558] placeholder:text-slate-400 focus:outline-none"
+													})]
+												})]
+											}), /* @__PURE__ */ jsx("div", {
+												className: "grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-56 overflow-y-auto p-2 bg-[#F7F9FC] rounded-xl border border-slate-200",
+												children: properties.filter((p) => {
+													if (!propertySearch.trim()) return true;
+													const q = propertySearch.toLowerCase();
+													return p.title.toLowerCase().includes(q) || p.city.toLowerCase().includes(q);
+												}).map((prop) => {
+													const isSelected = formPropertyIds.includes(prop.id);
+													return /* @__PURE__ */ jsxs("div", {
+														onClick: () => handleTogglePropertySelection(prop.id),
+														className: `p-2.5 rounded-xl border cursor-pointer transition-colors flex items-center justify-between gap-2 ${isSelected ? "bg-[#EEF3FB] border-[#0D2558] text-[#0D2558]" : "bg-white border-slate-200 text-slate-700 hover:border-[#163B8C]/50"}`,
+														children: [/* @__PURE__ */ jsxs("div", {
+															className: "flex items-center gap-2 min-w-0",
+															children: [/* @__PURE__ */ jsx("img", {
+																src: getPrimaryPropertyImage(prop).url,
+																alt: prop.title,
+																className: "w-8 h-8 rounded-lg object-cover bg-slate-100 shrink-0"
+															}), /* @__PURE__ */ jsxs("div", {
+																className: "min-w-0",
+																children: [/* @__PURE__ */ jsx("h6", {
+																	className: "text-xs font-bold text-[#0D2558] truncate",
+																	children: prop.title
+																}), /* @__PURE__ */ jsxs("span", {
+																	className: "text-[10px] text-slate-500 block",
+																	children: [
+																		prop.city,
+																		" · ",
+																		formatPrice(prop.price, prop.currency)
+																	]
+																})]
+															})]
+														}), /* @__PURE__ */ jsx("span", {
+															className: `w-5 h-5 flex items-center justify-center rounded-md text-xs shrink-0 ${isSelected ? "bg-[#DC1F26] text-white font-bold" : "border border-slate-300 text-slate-400"}`,
+															children: isSelected ? /* @__PURE__ */ jsx(Check, { className: "w-3 h-3" }) : /* @__PURE__ */ jsx(Plus, { className: "w-3 h-3" })
+														})]
+													}, prop.id);
+												})
+											})]
+										})
+									]
+								}),
+								modalError && /* @__PURE__ */ jsxs("div", {
+									className: "p-3 bg-red-50 border border-red-200 rounded-xl text-xs text-[#DC1F26] flex items-start gap-2 font-medium",
+									children: [/* @__PURE__ */ jsx(AlertCircle, { className: "w-4 h-4 shrink-0 mt-0.5" }), /* @__PURE__ */ jsx("span", { children: modalError })]
+								}),
+								/* @__PURE__ */ jsxs("div", {
+									className: "pt-4 border-t border-slate-200 flex items-center justify-end gap-3",
+									children: [/* @__PURE__ */ jsx("button", {
+										type: "button",
+										onClick: () => setIsCreating(false),
+										disabled: saving,
+										className: "px-4 py-2.5 bg-slate-100 hover:bg-slate-200 disabled:opacity-50 text-slate-700 text-xs font-bold uppercase tracking-wider rounded-xl cursor-pointer transition-colors",
+										children: "Cancel"
+									}), /* @__PURE__ */ jsx("button", {
+										type: "submit",
+										disabled: saving,
+										className: "px-6 py-2.5 bg-[#DC1F26] hover:bg-[#B91C1C] disabled:opacity-60 text-white text-xs font-bold uppercase tracking-wider rounded-xl cursor-pointer shadow-md shadow-[#DC1F26]/20 transition-colors",
+										children: saving ? "Saving..." : "Save Collection"
+									})]
+								})
+							]
+						})
+					]
 				})
 			})
 		]
@@ -14034,52 +14353,52 @@ var LocationManager = ({ properties, onRefreshProperties }) => {
 		className: "space-y-6",
 		children: [
 			/* @__PURE__ */ jsxs("div", {
-				className: "flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 bg-[#12161d] border border-[#202732] rounded-sm",
+				className: "flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 bg-white border border-slate-200 rounded-2xl shadow-xs",
 				children: [/* @__PURE__ */ jsxs("div", { children: [
 					/* @__PURE__ */ jsx("span", {
-						className: "text-[10px] font-mono uppercase tracking-[0.2em] text-[#c5a059] block mb-1",
+						className: "text-[11px] font-bold uppercase tracking-[0.16em] text-[#DC1F26] block mb-1",
 						children: "Global Geographic Master"
 					}),
 					/* @__PURE__ */ jsxs("h2", {
-						className: "font-serif text-2xl font-normal text-white flex items-center gap-2",
-						children: [/* @__PURE__ */ jsx(MapPin, { className: "w-5 h-5 text-[#c5a059]" }), "Dynamic Location Management"]
+						className: "text-xl sm:text-2xl font-extrabold tracking-tight text-[#0D2558] flex items-center gap-2",
+						children: [/* @__PURE__ */ jsx(MapPin, { className: "w-5 h-5 text-[#163B8C]" }), "Dynamic Location Management"]
 					}),
 					/* @__PURE__ */ jsx("p", {
-						className: "text-xs text-[#8a909a] mt-1 max-w-xl",
+						className: "text-xs text-slate-500 mt-1 max-w-xl leading-relaxed",
 						children: "Create, edit, and organize unlimited locations and micro-markets without hardcoded limits. Locations automatically populate property dropdowns, public navigation tabs, and WordPress matching."
 					})
 				] }), /* @__PURE__ */ jsxs("button", {
 					onClick: handleStartCreate,
-					className: "px-4 py-2.5 bg-[#c5a059] hover:bg-[#d4af5f] text-[#0c0f12] text-xs font-semibold uppercase tracking-wider rounded-sm flex items-center gap-1.5 cursor-pointer shadow-md transition-colors shrink-0",
+					className: "px-4 py-2.5 bg-[#DC1F26] hover:bg-[#B91C1C] text-white text-xs font-bold uppercase tracking-wider rounded-xl flex items-center gap-1.5 cursor-pointer shadow-sm shadow-[#DC1F26]/20 transition-colors shrink-0",
 					children: [/* @__PURE__ */ jsx(Plus, { className: "w-4 h-4" }), /* @__PURE__ */ jsx("span", { children: "Add New Location" })]
 				})]
 			}),
 			errorMessage && /* @__PURE__ */ jsxs("div", {
-				className: "p-3.5 bg-red-950/60 border border-red-700/80 text-red-100 text-xs font-mono rounded-sm flex items-center justify-between gap-3",
+				className: "p-3.5 bg-red-50 border border-red-200 text-[#DC1F26] text-xs font-medium rounded-xl flex items-center justify-between gap-3",
 				children: [/* @__PURE__ */ jsxs("div", {
 					className: "flex items-center gap-2",
-					children: [/* @__PURE__ */ jsx(AlertCircle, { className: "w-4 h-4 text-red-400 shrink-0" }), /* @__PURE__ */ jsx("span", { children: errorMessage })]
+					children: [/* @__PURE__ */ jsx(AlertCircle, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ jsx("span", { children: errorMessage })]
 				}), /* @__PURE__ */ jsx("button", {
 					type: "button",
 					onClick: () => setErrorMessage(""),
-					className: "text-red-300 hover:text-white uppercase cursor-pointer",
+					className: "text-[#DC1F26] hover:text-[#B91C1C] font-bold uppercase cursor-pointer",
 					children: "Dismiss"
 				})]
 			}),
 			statusMessage && /* @__PURE__ */ jsxs("div", {
-				className: "p-3 bg-[#172218] border border-emerald-500/40 text-emerald-300 text-xs rounded-sm flex items-center gap-2",
-				children: [/* @__PURE__ */ jsx(CheckCircle2, { className: "w-4 h-4 text-emerald-400 shrink-0" }), /* @__PURE__ */ jsx("span", { children: statusMessage })]
+				className: "p-3.5 bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold rounded-xl flex items-center gap-2",
+				children: [/* @__PURE__ */ jsx(CheckCircle2, { className: "w-4 h-4 text-emerald-600 shrink-0" }), /* @__PURE__ */ jsx("span", { children: statusMessage })]
 			}),
 			(isCreating || editingLocation) && /* @__PURE__ */ jsxs("div", {
-				className: "p-6 bg-[#141922] border border-[#c5a059]/40 rounded-sm shadow-xl space-y-4",
+				className: "p-6 bg-white border-2 border-[#163B8C]/25 rounded-2xl shadow-md space-y-4",
 				children: [/* @__PURE__ */ jsxs("div", {
-					className: "flex items-center justify-between border-b border-[#242e3d] pb-3",
+					className: "flex items-center justify-between border-b border-slate-200 pb-3",
 					children: [/* @__PURE__ */ jsxs("h3", {
-						className: "font-serif text-lg font-medium text-white flex items-center gap-2",
-						children: [/* @__PURE__ */ jsx(MapPin, { className: "w-4 h-4 text-[#c5a059]" }), isCreating ? "Register New Location" : `Edit Location: ${editingLocation?.name}`]
+						className: "text-lg font-bold text-[#0D2558] flex items-center gap-2",
+						children: [/* @__PURE__ */ jsx(MapPin, { className: "w-4 h-4 text-[#DC1F26]" }), isCreating ? "Register New Location" : `Edit Location: ${editingLocation?.name}`]
 					}), /* @__PURE__ */ jsx("button", {
 						onClick: handleCancelForm,
-						className: "text-[#8a909a] hover:text-white p-1 cursor-pointer",
+						className: "text-slate-400 hover:text-[#DC1F26] p-1 cursor-pointer",
 						children: /* @__PURE__ */ jsx(X, { className: "w-4 h-4" })
 					})]
 				}), /* @__PURE__ */ jsxs("form", {
@@ -14087,11 +14406,11 @@ var LocationManager = ({ properties, onRefreshProperties }) => {
 					className: "space-y-4 text-xs",
 					children: [
 						/* @__PURE__ */ jsxs("div", {
-							className: "grid grid-cols-1 sm:grid-cols-12 gap-3",
+							className: "grid grid-cols-1 sm:grid-cols-12 gap-3.5",
 							children: [/* @__PURE__ */ jsxs("div", {
 								className: "sm:col-span-6",
 								children: [/* @__PURE__ */ jsx("label", {
-									className: "font-mono text-[#8a909a] uppercase block mb-1",
+									className: "text-[11px] font-bold text-slate-600 uppercase block mb-1.5",
 									children: "Location / City Name *"
 								}), /* @__PURE__ */ jsx("input", {
 									type: "text",
@@ -14099,20 +14418,20 @@ var LocationManager = ({ properties, onRefreshProperties }) => {
 									value: formName,
 									onChange: (e) => setFormName(e.target.value),
 									placeholder: "e.g. Chandigarh / Mohali / New Chandigarh",
-									className: "w-full bg-[#181f2a] border border-[#2a3442] focus:border-[#c5a059] rounded-sm px-3 py-2 text-sm text-[#f7f5f2] focus:outline-none"
+									className: "w-full bg-[#F7F9FC] border border-slate-200 focus:border-[#163B8C] focus:bg-white rounded-xl px-3.5 py-2.5 text-sm font-semibold text-[#0D2558] focus:outline-none"
 								})]
 							}), /* @__PURE__ */ jsxs("div", {
 								className: "sm:col-span-6",
 								children: [/* @__PURE__ */ jsxs("div", {
-									className: "flex items-center justify-between mb-1",
+									className: "flex items-center justify-between mb-1.5",
 									children: [/* @__PURE__ */ jsx("label", {
-										className: "font-mono text-[#8a909a] uppercase block",
+										className: "text-[11px] font-bold text-slate-600 uppercase block",
 										children: "URL Slug *"
 									}), /* @__PURE__ */ jsxs("button", {
 										type: "button",
 										onClick: handleGenerateSlug,
-										className: "text-[10px] text-[#c5a059] hover:underline flex items-center gap-1 cursor-pointer font-mono",
-										children: [/* @__PURE__ */ jsx(Sparkles, { className: "w-2.5 h-2.5" }), " Auto-Fill"]
+										className: "text-[11px] font-bold text-[#163B8C] hover:text-[#DC1F26] flex items-center gap-1 cursor-pointer",
+										children: [/* @__PURE__ */ jsx(Sparkles, { className: "w-3 h-3" }), " Auto-Fill"]
 									})]
 								}), /* @__PURE__ */ jsx("input", {
 									type: "text",
@@ -14120,52 +14439,52 @@ var LocationManager = ({ properties, onRefreshProperties }) => {
 									value: formSlug,
 									onChange: (e) => setFormSlug(e.target.value),
 									placeholder: "chandigarh",
-									className: "w-full bg-[#181f2a] border border-[#2a3442] focus:border-[#c5a059] rounded-sm px-3 py-2 text-xs text-[#f7f5f2] font-mono focus:outline-none"
+									className: "w-full bg-[#F7F9FC] border border-slate-200 focus:border-[#163B8C] focus:bg-white rounded-xl px-3.5 py-2.5 text-xs text-[#0D2558] font-mono focus:outline-none"
 								})]
 							})]
 						}),
 						/* @__PURE__ */ jsxs("div", {
-							className: "grid grid-cols-1 sm:grid-cols-3 gap-3",
+							className: "grid grid-cols-1 sm:grid-cols-3 gap-3.5",
 							children: [
 								/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
-									className: "font-mono text-[#8a909a] uppercase block mb-1",
+									className: "text-[11px] font-bold text-slate-600 uppercase block mb-1.5",
 									children: "State / Region"
 								}), /* @__PURE__ */ jsx("input", {
 									type: "text",
 									value: formStateRegion,
 									onChange: (e) => setFormStateRegion(e.target.value),
 									placeholder: "e.g. Punjab / Tricity",
-									className: "w-full bg-[#181f2a] border border-[#2a3442] focus:border-[#c5a059] rounded-sm px-3 py-2 text-xs text-[#f7f5f2] focus:outline-none"
+									className: "w-full bg-[#F7F9FC] border border-slate-200 focus:border-[#163B8C] focus:bg-white rounded-xl px-3.5 py-2.5 text-xs text-[#0D2558] focus:outline-none"
 								})] }),
 								/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
-									className: "font-mono text-[#8a909a] uppercase block mb-1",
+									className: "text-[11px] font-bold text-slate-600 uppercase block mb-1.5",
 									children: "Country"
 								}), /* @__PURE__ */ jsx("input", {
 									type: "text",
 									value: formCountry,
 									onChange: (e) => setFormCountry(e.target.value),
 									placeholder: "India",
-									className: "w-full bg-[#181f2a] border border-[#2a3442] focus:border-[#c5a059] rounded-sm px-3 py-2 text-xs text-[#f7f5f2] focus:outline-none"
+									className: "w-full bg-[#F7F9FC] border border-slate-200 focus:border-[#163B8C] focus:bg-white rounded-xl px-3.5 py-2.5 text-xs text-[#0D2558] focus:outline-none"
 								})] }),
 								/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
-									className: "font-mono text-[#8a909a] uppercase block mb-1",
+									className: "text-[11px] font-bold text-slate-600 uppercase block mb-1.5",
 									children: "Display Order"
 								}), /* @__PURE__ */ jsx("input", {
 									type: "number",
 									value: formDisplayOrder,
 									onChange: (e) => setFormDisplayOrder(Number(e.target.value)),
 									placeholder: "1",
-									className: "w-full bg-[#181f2a] border border-[#2a3442] focus:border-[#c5a059] rounded-sm px-3 py-2 text-xs text-[#f7f5f2] font-mono focus:outline-none"
+									className: "w-full bg-[#F7F9FC] border border-slate-200 focus:border-[#163B8C] focus:bg-white rounded-xl px-3.5 py-2.5 text-xs text-[#0D2558] font-semibold tabular-nums focus:outline-none"
 								})] })
 							]
 						}),
 						/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsxs("div", {
-							className: "flex items-center justify-between mb-1",
+							className: "flex items-center justify-between mb-1.5",
 							children: [/* @__PURE__ */ jsx("label", {
-								className: "font-mono text-[#8a909a] uppercase block",
+								className: "text-[11px] font-bold text-slate-600 uppercase block",
 								children: "Aliases & Key Sub-Localities (Comma Separated)"
 							}), /* @__PURE__ */ jsx("span", {
-								className: "text-[10px] text-[#737a85] font-mono",
+								className: "text-[11px] text-slate-400",
 								children: "Used for smart auto-matching WordPress & listings"
 							})]
 						}), /* @__PURE__ */ jsx("input", {
@@ -14173,19 +14492,19 @@ var LocationManager = ({ properties, onRefreshProperties }) => {
 							value: formAliasesText,
 							onChange: (e) => setFormAliasesText(e.target.value),
 							placeholder: "e.g. chd, sukhna, sector 8, sector 9, sector 5, tricity",
-							className: "w-full bg-[#181f2a] border border-[#2a3442] focus:border-[#c5a059] rounded-sm px-3 py-2 text-xs text-[#f7f5f2] focus:outline-none"
+							className: "w-full bg-[#F7F9FC] border border-slate-200 focus:border-[#163B8C] focus:bg-white rounded-xl px-3.5 py-2.5 text-xs text-[#0D2558] focus:outline-none"
 						})] }),
 						/* @__PURE__ */ jsxs("div", {
-							className: "flex items-center justify-between pt-2",
+							className: "flex flex-wrap items-center justify-between gap-3 pt-2",
 							children: [/* @__PURE__ */ jsxs("label", {
 								className: "flex items-center gap-2 cursor-pointer",
 								children: [/* @__PURE__ */ jsx("input", {
 									type: "checkbox",
 									checked: formIsActive,
 									onChange: (e) => setFormIsActive(e.target.checked),
-									className: "accent-[#c5a059] rounded"
+									className: "accent-[#0D2558] rounded w-4 h-4"
 								}), /* @__PURE__ */ jsx("span", {
-									className: "text-white text-xs",
+									className: "text-[#0D2558] font-semibold text-xs",
 									children: "Active (Show as tab on Homepage and Catalog pages)"
 								})]
 							}), /* @__PURE__ */ jsxs("div", {
@@ -14193,12 +14512,12 @@ var LocationManager = ({ properties, onRefreshProperties }) => {
 								children: [/* @__PURE__ */ jsx("button", {
 									type: "button",
 									onClick: handleCancelForm,
-									className: "px-4 py-2 bg-[#1b222d] hover:bg-[#252f3f] text-[#cbd5e1] text-xs font-semibold rounded-sm cursor-pointer",
+									className: "px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl cursor-pointer transition-colors",
 									children: "Cancel"
 								}), /* @__PURE__ */ jsx("button", {
 									type: "submit",
 									disabled: saving,
-									className: "px-5 py-2 bg-[#c5a059] hover:bg-[#d4af5f] disabled:opacity-60 text-[#0c0f12] text-xs font-semibold uppercase tracking-wider rounded-sm cursor-pointer",
+									className: "px-5 py-2 bg-[#DC1F26] hover:bg-[#B91C1C] disabled:opacity-60 text-white text-xs font-bold uppercase tracking-wider rounded-xl cursor-pointer transition-colors",
 									children: saving ? "Saving..." : isCreating ? "Create Location" : "Save Changes"
 								})]
 							})]
@@ -14207,85 +14526,85 @@ var LocationManager = ({ properties, onRefreshProperties }) => {
 				})]
 			}),
 			/* @__PURE__ */ jsxs("div", {
-				className: "flex flex-col sm:flex-row items-center justify-between gap-3 p-3 bg-[#101419] border border-[#202732] rounded-sm",
+				className: "flex flex-col sm:flex-row items-center justify-between gap-3 p-4 bg-white border border-slate-200 rounded-2xl shadow-xs",
 				children: [/* @__PURE__ */ jsxs("div", {
 					className: "relative w-full sm:w-80",
-					children: [/* @__PURE__ */ jsx(Search, { className: "w-3.5 h-3.5 text-[#8a909a] absolute left-3 top-1/2 -translate-y-1/2" }), /* @__PURE__ */ jsx("input", {
+					children: [/* @__PURE__ */ jsx(Search, { className: "w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" }), /* @__PURE__ */ jsx("input", {
 						type: "text",
 						value: searchQuery,
 						onChange: (e) => setSearchQuery(e.target.value),
 						placeholder: "Search managed locations, aliases, regions...",
-						className: "w-full bg-[#161c24] border border-[#242c38] focus:border-[#c5a059] rounded-sm pl-9 pr-3 py-1.5 text-xs text-white focus:outline-none placeholder-[#6b7280]"
+						className: "w-full bg-[#F7F9FC] border border-slate-200 focus:border-[#163B8C] focus:bg-white rounded-xl pl-10 pr-3.5 py-2 text-xs text-[#0D2558] focus:outline-none placeholder:text-slate-400"
 					})]
 				}), /* @__PURE__ */ jsxs("div", {
-					className: "flex items-center gap-2 text-xs font-mono text-[#8a909a]",
+					className: "flex items-center gap-2.5 text-xs text-slate-500",
 					children: [
 						/* @__PURE__ */ jsx("span", { children: "Total Locations:" }),
 						/* @__PURE__ */ jsx("span", {
-							className: "text-white font-bold",
+							className: "text-[#0D2558] font-bold",
 							children: locations.length
 						}),
 						/* @__PURE__ */ jsx("span", {
-							className: "text-[#4b5563]",
+							className: "text-slate-300",
 							children: "|"
 						}),
 						/* @__PURE__ */ jsx("span", { children: "Active Tabs:" }),
 						/* @__PURE__ */ jsx("span", {
-							className: "text-[#c5a059] font-bold",
+							className: "text-[#163B8C] font-bold",
 							children: locations.filter((l) => l.isActive).length
 						})
 					]
 				})]
 			}),
 			/* @__PURE__ */ jsx("div", {
-				className: "bg-[#101419] border border-[#202732] rounded-sm overflow-hidden shadow-sm",
+				className: "bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs",
 				children: /* @__PURE__ */ jsx("div", {
 					className: "overflow-x-auto",
 					children: /* @__PURE__ */ jsxs("table", {
 						className: "w-full text-left text-xs",
 						children: [/* @__PURE__ */ jsx("thead", {
-							className: "bg-[#141922] border-b border-[#242e3d] text-[10px] font-mono uppercase tracking-wider text-[#8a909a]",
+							className: "bg-[#F7F9FC] border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500",
 							children: /* @__PURE__ */ jsxs("tr", { children: [
 								/* @__PURE__ */ jsx("th", {
-									className: "py-3 px-4",
+									className: "py-3.5 px-4",
 									children: "Order"
 								}),
 								/* @__PURE__ */ jsx("th", {
-									className: "py-3 px-4",
+									className: "py-3.5 px-4",
 									children: "Location Name"
 								}),
 								/* @__PURE__ */ jsx("th", {
-									className: "py-3 px-4",
+									className: "py-3.5 px-4",
 									children: "Slug"
 								}),
 								/* @__PURE__ */ jsx("th", {
-									className: "py-3 px-4",
+									className: "py-3.5 px-4",
 									children: "State / Country"
 								}),
 								/* @__PURE__ */ jsx("th", {
-									className: "py-3 px-4",
+									className: "py-3.5 px-4",
 									children: "Aliases / Sub-localities"
 								}),
 								/* @__PURE__ */ jsx("th", {
-									className: "py-3 px-4 text-center",
+									className: "py-3.5 px-4 text-center",
 									children: "Properties"
 								}),
 								/* @__PURE__ */ jsx("th", {
-									className: "py-3 px-4 text-center",
+									className: "py-3.5 px-4 text-center",
 									children: "Tab Status"
 								}),
 								/* @__PURE__ */ jsx("th", {
-									className: "py-3 px-4 text-right",
+									className: "py-3.5 px-4 text-right",
 									children: "Actions"
 								})
 							] })
 						}), /* @__PURE__ */ jsxs("tbody", {
-							className: "divide-y divide-[#1b222d]",
+							className: "divide-y divide-slate-100",
 							children: [filteredLocations.map((loc, idx) => /* @__PURE__ */ jsxs("tr", {
-								className: "hover:bg-[#141a23] transition-colors",
+								className: "hover:bg-[#F7F9FC]/80 transition-colors",
 								children: [
 									/* @__PURE__ */ jsx("td", {
-										className: "py-3 px-4 font-mono text-[#c5a059] font-semibold whitespace-nowrap",
+										className: "py-3.5 px-4 font-bold text-[#163B8C] whitespace-nowrap tabular-nums",
 										children: /* @__PURE__ */ jsxs("div", {
 											className: "flex items-center gap-1.5",
 											children: [/* @__PURE__ */ jsxs("span", { children: ["#", loc.displayOrder || idx + 1] }), /* @__PURE__ */ jsxs("div", {
@@ -14293,46 +14612,46 @@ var LocationManager = ({ properties, onRefreshProperties }) => {
 												children: [/* @__PURE__ */ jsx("button", {
 													onClick: () => handleMoveOrder(loc, "up"),
 													disabled: idx === 0,
-													className: "text-[#64748b] hover:text-[#c5a059] disabled:opacity-30 disabled:pointer-events-none cursor-pointer p-0.5",
+													className: "text-slate-400 hover:text-[#0D2558] disabled:opacity-30 disabled:pointer-events-none cursor-pointer p-0.5",
 													title: "Move Up",
-													children: /* @__PURE__ */ jsx(ArrowUp, { className: "w-2.5 h-2.5" })
+													children: /* @__PURE__ */ jsx(ArrowUp, { className: "w-3 h-3" })
 												}), /* @__PURE__ */ jsx("button", {
 													onClick: () => handleMoveOrder(loc, "down"),
 													disabled: idx === filteredLocations.length - 1,
-													className: "text-[#64748b] hover:text-[#c5a059] disabled:opacity-30 disabled:pointer-events-none cursor-pointer p-0.5",
+													className: "text-slate-400 hover:text-[#0D2558] disabled:opacity-30 disabled:pointer-events-none cursor-pointer p-0.5",
 													title: "Move Down",
-													children: /* @__PURE__ */ jsx(ArrowDown, { className: "w-2.5 h-2.5" })
+													children: /* @__PURE__ */ jsx(ArrowDown, { className: "w-3 h-3" })
 												})]
 											})]
 										})
 									}),
 									/* @__PURE__ */ jsx("td", {
-										className: "py-3 px-4",
+										className: "py-3.5 px-4",
 										children: /* @__PURE__ */ jsxs("div", {
 											className: "flex items-center gap-2",
-											children: [/* @__PURE__ */ jsx(MapPin, { className: "w-3.5 h-3.5 text-[#c5a059] shrink-0" }), /* @__PURE__ */ jsx("span", {
-												className: "font-serif text-sm font-medium text-white",
+											children: [/* @__PURE__ */ jsx(MapPin, { className: "w-4 h-4 text-[#DC1F26] shrink-0" }), /* @__PURE__ */ jsx("span", {
+												className: "text-sm font-bold text-[#0D2558]",
 												children: loc.name
 											})]
 										})
 									}),
 									/* @__PURE__ */ jsxs("td", {
-										className: "py-3 px-4 font-mono text-[#9ca3af]",
+										className: "py-3.5 px-4 font-mono text-slate-500",
 										children: ["/", loc.slug]
 									}),
 									/* @__PURE__ */ jsx("td", {
-										className: "py-3 px-4 text-[#cbd5e1]",
+										className: "py-3.5 px-4 text-slate-600",
 										children: /* @__PURE__ */ jsxs("span", { children: [loc.stateRegion ? `${loc.stateRegion}, ` : "", loc.country || "India"] })
 									}),
 									/* @__PURE__ */ jsx("td", {
-										className: "py-3 px-4",
+										className: "py-3.5 px-4",
 										children: loc.aliases && loc.aliases.length > 0 ? /* @__PURE__ */ jsxs("div", {
 											className: "flex flex-wrap gap-1 max-w-xs",
 											children: [loc.aliases.slice(0, 3).map((a) => /* @__PURE__ */ jsx("span", {
-												className: "px-1.5 py-0.5 bg-[#18202b] border border-[#253040] rounded text-[10px] font-mono text-[#94a3b8]",
+												className: "px-2 py-0.5 bg-[#EEF3FB] border border-[#163B8C]/15 rounded-md text-[10px] font-medium text-[#163B8C]",
 												children: a
 											}, a)), loc.aliases.length > 3 && /* @__PURE__ */ jsxs("span", {
-												className: "text-[10px] text-[#64748b] font-mono",
+												className: "text-[10px] text-slate-400 font-medium",
 												children: [
 													"+",
 													loc.aliases.length - 3,
@@ -14340,37 +14659,37 @@ var LocationManager = ({ properties, onRefreshProperties }) => {
 												]
 											})]
 										}) : /* @__PURE__ */ jsx("span", {
-											className: "text-[#525f72] italic text-[11px]",
+											className: "text-slate-300 italic text-[11px]",
 											children: "—"
 										})
 									}),
 									/* @__PURE__ */ jsx("td", {
-										className: "py-3 px-4 text-center font-mono",
+										className: "py-3.5 px-4 text-center",
 										children: /* @__PURE__ */ jsx("span", {
-											className: "px-2 py-0.5 bg-[#18202c] border border-[#273549] rounded-sm text-xs text-[#c5a059] font-bold",
+											className: "px-2.5 py-0.5 bg-[#0D2558]/8 border border-[#0D2558]/15 rounded-full text-xs text-[#0D2558] font-bold tabular-nums",
 											children: loc.propertyCount || 0
 										})
 									}),
 									/* @__PURE__ */ jsx("td", {
-										className: "py-3 px-4 text-center",
+										className: "py-3.5 px-4 text-center",
 										children: /* @__PURE__ */ jsx("button", {
 											onClick: () => handleToggleActive(loc),
-											className: `px-2.5 py-1 rounded-sm text-[10px] font-mono uppercase tracking-wider cursor-pointer border transition-colors ${loc.isActive ? "bg-emerald-950/40 border-emerald-500/40 text-emerald-300 hover:bg-emerald-900/60" : "bg-zinc-800/40 border-zinc-700/50 text-zinc-400 hover:bg-zinc-700/50"}`,
+											className: `px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider cursor-pointer border transition-colors ${loc.isActive ? "bg-emerald-50 border-emerald-200 text-emerald-700 hover:bg-emerald-100" : "bg-slate-100 border-slate-200 text-slate-500 hover:bg-slate-200"}`,
 											children: loc.isActive ? "Active Tab" : "Hidden"
 										})
 									}),
 									/* @__PURE__ */ jsx("td", {
-										className: "py-3 px-4 text-right whitespace-nowrap",
+										className: "py-3.5 px-4 text-right whitespace-nowrap",
 										children: /* @__PURE__ */ jsxs("div", {
 											className: "flex items-center justify-end gap-1.5",
 											children: [/* @__PURE__ */ jsx("button", {
 												onClick: () => handleStartEdit(loc),
-												className: "p-1.5 text-[#9ca3af] hover:text-[#c5a059] hover:bg-[#18202b] rounded-sm cursor-pointer transition-colors",
+												className: "p-2 bg-[#F7F9FC] border border-slate-200 text-[#0D2558] hover:bg-[#0D2558] hover:border-[#0D2558] hover:text-white rounded-lg cursor-pointer transition-colors",
 												title: "Edit Location",
 												children: /* @__PURE__ */ jsx(Edit3, { className: "w-3.5 h-3.5" })
 											}), /* @__PURE__ */ jsx("button", {
 												onClick: () => handleDeleteLocation(loc),
-												className: "p-1.5 text-[#9ca3af] hover:text-red-400 hover:bg-red-950/30 rounded-sm cursor-pointer transition-colors",
+												className: "p-2 bg-red-50 border border-red-200 text-[#DC1F26] hover:bg-[#DC1F26] hover:border-[#DC1F26] hover:text-white rounded-lg cursor-pointer transition-colors",
 												title: "Delete Location",
 												children: /* @__PURE__ */ jsx(Trash2, { className: "w-3.5 h-3.5" })
 											})]
@@ -14379,7 +14698,7 @@ var LocationManager = ({ properties, onRefreshProperties }) => {
 								]
 							}, loc.id)), filteredLocations.length === 0 && /* @__PURE__ */ jsx("tr", { children: /* @__PURE__ */ jsx("td", {
 								colSpan: 8,
-								className: "py-8 text-center text-[#8a909a] italic",
+								className: "py-8 text-center text-slate-500 italic",
 								children: "No locations found matching your search. Click \"Add New Location\" above to create one."
 							}) })]
 						})]
@@ -14573,36 +14892,36 @@ var BlogManager = ({ blogs, onRefreshBlogs }) => {
 		className: "space-y-6",
 		children: [
 			/* @__PURE__ */ jsxs("div", {
-				className: "flex flex-col sm:flex-row sm:items-center justify-between gap-4",
+				className: "bg-white border border-slate-200 rounded-2xl p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4",
 				children: [/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsxs("h2", {
-					className: "font-serif text-2xl font-normal text-white flex items-center gap-2.5",
-					children: [/* @__PURE__ */ jsx(BookOpen, { className: "w-5 h-5 text-[#c5a059]" }), /* @__PURE__ */ jsx("span", { children: "Editorial Journal & Blog Publishing" })]
+					className: "text-xl sm:text-2xl font-extrabold tracking-tight text-[#0D2558] flex items-center gap-2.5",
+					children: [/* @__PURE__ */ jsx(BookOpen, { className: "w-5 h-5 text-[#163B8C]" }), /* @__PURE__ */ jsx("span", { children: "Editorial Journal & Blog Publishing" })]
 				}), /* @__PURE__ */ jsx("p", {
-					className: "text-xs text-[#8a909a] mt-1",
+					className: "text-xs text-slate-500 mt-1",
 					children: "Create, edit, publish, and manage BUILDsmore architectural insights with SEO metadata."
 				})] }), !isEditing && /* @__PURE__ */ jsxs("button", {
 					type: "button",
 					onClick: handleOpenCreate,
-					className: "inline-flex items-center gap-2 px-4 py-2.5 bg-[#c5a059] hover:bg-[#d4af5f] text-[#0c0f12] text-xs uppercase tracking-wider font-semibold rounded-sm cursor-pointer transition-colors self-start sm:self-auto",
+					className: "inline-flex items-center gap-2 px-4 py-2.5 bg-[#DC1F26] hover:bg-[#B91C1C] text-white text-xs uppercase tracking-wider font-bold rounded-xl shadow-sm shadow-[#DC1F26]/20 cursor-pointer transition-colors self-start sm:self-auto",
 					children: [/* @__PURE__ */ jsx(Plus, { className: "w-4 h-4" }), /* @__PURE__ */ jsx("span", { children: "New Article" })]
 				})]
 			}),
 			errorMsg && /* @__PURE__ */ jsxs("div", {
-				className: "p-3.5 bg-red-950/60 border border-red-700/70 rounded-sm text-xs text-red-200 flex items-center gap-2",
-				children: [/* @__PURE__ */ jsx(AlertCircle, { className: "w-4 h-4 text-red-400 shrink-0" }), /* @__PURE__ */ jsx("span", { children: errorMsg })]
+				className: "p-3.5 bg-red-50 border border-red-200 rounded-xl text-xs font-medium text-[#DC1F26] flex items-center gap-2",
+				children: [/* @__PURE__ */ jsx(AlertCircle, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ jsx("span", { children: errorMsg })]
 			}),
 			successMsg && /* @__PURE__ */ jsxs("div", {
-				className: "p-3.5 bg-emerald-950/60 border border-emerald-700/70 rounded-sm text-xs text-emerald-200 flex items-center gap-2",
-				children: [/* @__PURE__ */ jsx(CheckCircle2, { className: "w-4 h-4 text-emerald-400 shrink-0" }), /* @__PURE__ */ jsx("span", { children: successMsg })]
+				className: "p-3.5 bg-emerald-50 border border-emerald-200 rounded-xl text-xs font-semibold text-emerald-700 flex items-center gap-2",
+				children: [/* @__PURE__ */ jsx(CheckCircle2, { className: "w-4 h-4 text-emerald-600 shrink-0" }), /* @__PURE__ */ jsx("span", { children: successMsg })]
 			}),
 			isEditing ? /* @__PURE__ */ jsxs("form", {
 				onSubmit: handleSave,
-				className: "bg-[#101419] border border-[#222a36] rounded-sm p-6 space-y-6",
+				className: "bg-white border border-slate-200 rounded-2xl p-6 shadow-xs space-y-6",
 				children: [
 					/* @__PURE__ */ jsxs("div", {
-						className: "flex items-center justify-between border-b border-[#1f2632] pb-4",
+						className: "flex items-center justify-between border-b border-slate-200 pb-4",
 						children: [/* @__PURE__ */ jsx("h3", {
-							className: "font-serif text-xl text-white",
+							className: "text-xl font-extrabold text-[#0D2558]",
 							children: editingId ? "Edit Editorial Article" : "Compose New Article"
 						}), /* @__PURE__ */ jsx("button", {
 							type: "button",
@@ -14610,7 +14929,7 @@ var BlogManager = ({ blogs, onRefreshBlogs }) => {
 								setIsEditing(false);
 								resetForm();
 							},
-							className: "p-1.5 text-[#8a909a] hover:text-white cursor-pointer",
+							className: "p-1.5 text-slate-400 hover:text-[#DC1F26] cursor-pointer",
 							"aria-label": "Close editor",
 							children: /* @__PURE__ */ jsx(X, { className: "w-5 h-5" })
 						})]
@@ -14619,7 +14938,7 @@ var BlogManager = ({ blogs, onRefreshBlogs }) => {
 						className: "grid grid-cols-1 md:grid-cols-2 gap-4",
 						children: [
 							/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
-								className: "text-[11px] font-mono text-[#8a909a] uppercase block mb-1",
+								className: "text-[11px] font-bold text-slate-600 uppercase block mb-1.5",
 								children: "Headline *"
 							}), /* @__PURE__ */ jsx("input", {
 								type: "text",
@@ -14627,72 +14946,72 @@ var BlogManager = ({ blogs, onRefreshBlogs }) => {
 								value: title,
 								onChange: (e) => setTitle(e.target.value),
 								placeholder: "e.g. Mohali IT City Commercial Corridor Outlook 2026",
-								className: "w-full bg-[#161b22] border border-[#283242] focus:border-[#c5a059] rounded-sm px-3.5 py-2.5 text-xs text-[#f7f5f2] focus:outline-none"
+								className: "w-full bg-[#F7F9FC] border border-slate-200 focus:border-[#163B8C] focus:bg-white rounded-xl px-3.5 py-2.5 text-xs text-[#0D2558] font-semibold focus:outline-none"
 							})] }),
 							/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
-								className: "text-[11px] font-mono text-[#8a909a] uppercase block mb-1",
+								className: "text-[11px] font-bold text-slate-600 uppercase block mb-1.5",
 								children: "URL Slug (optional)"
 							}), /* @__PURE__ */ jsx("input", {
 								type: "text",
 								value: slug,
 								onChange: (e) => setSlug(e.target.value),
 								placeholder: "Auto-generated from headline if blank",
-								className: "w-full bg-[#161b22] border border-[#283242] focus:border-[#c5a059] rounded-sm px-3.5 py-2.5 text-xs text-[#f7f5f2] font-mono focus:outline-none"
+								className: "w-full bg-[#F7F9FC] border border-slate-200 focus:border-[#163B8C] focus:bg-white rounded-xl px-3.5 py-2.5 text-xs text-[#0D2558] font-mono focus:outline-none"
 							})] }),
 							/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
-								className: "text-[11px] font-mono text-[#8a909a] uppercase block mb-1",
+								className: "text-[11px] font-bold text-slate-600 uppercase block mb-1.5",
 								children: "Category"
 							}), /* @__PURE__ */ jsx("select", {
 								value: category,
 								onChange: (e) => setCategory(e.target.value),
-								className: "w-full bg-[#161b22] border border-[#283242] focus:border-[#c5a059] rounded-sm px-3.5 py-2.5 text-xs text-[#f7f5f2] focus:outline-none",
+								className: "w-full bg-[#F7F9FC] border border-slate-200 focus:border-[#163B8C] rounded-xl px-3.5 py-2.5 text-xs text-[#0D2558] font-medium focus:outline-none",
 								children: BLOG_CATEGORIES.map((cat) => /* @__PURE__ */ jsx("option", {
 									value: cat,
 									children: cat
 								}, cat))
 							})] }),
 							/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
-								className: "text-[11px] font-mono text-[#8a909a] uppercase block mb-1",
+								className: "text-[11px] font-bold text-slate-600 uppercase block mb-1.5",
 								children: "Tags (comma separated)"
 							}), /* @__PURE__ */ jsx("input", {
 								type: "text",
 								value: tagsInput,
 								onChange: (e) => setTagsInput(e.target.value),
 								placeholder: "Mohali, RERA, Commercial, NRI",
-								className: "w-full bg-[#161b22] border border-[#283242] focus:border-[#c5a059] rounded-sm px-3.5 py-2.5 text-xs text-[#f7f5f2] focus:outline-none"
+								className: "w-full bg-[#F7F9FC] border border-slate-200 focus:border-[#163B8C] focus:bg-white rounded-xl px-3.5 py-2.5 text-xs text-[#0D2558] focus:outline-none"
 							})] }),
 							/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
-								className: "text-[11px] font-mono text-[#8a909a] uppercase block mb-1",
+								className: "text-[11px] font-bold text-slate-600 uppercase block mb-1.5",
 								children: "Author Name"
 							}), /* @__PURE__ */ jsx("input", {
 								type: "text",
 								value: authorName,
 								onChange: (e) => setAuthorName(e.target.value),
-								className: "w-full bg-[#161b22] border border-[#283242] focus:border-[#c5a059] rounded-sm px-3.5 py-2.5 text-xs text-[#f7f5f2] focus:outline-none"
+								className: "w-full bg-[#F7F9FC] border border-slate-200 focus:border-[#163B8C] focus:bg-white rounded-xl px-3.5 py-2.5 text-xs text-[#0D2558] focus:outline-none"
 							})] }),
 							/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
-								className: "text-[11px] font-mono text-[#8a909a] uppercase block mb-1",
+								className: "text-[11px] font-bold text-slate-600 uppercase block mb-1.5",
 								children: "Author Role"
 							}), /* @__PURE__ */ jsx("input", {
 								type: "text",
 								value: authorRole,
 								onChange: (e) => setAuthorRole(e.target.value),
-								className: "w-full bg-[#161b22] border border-[#283242] focus:border-[#c5a059] rounded-sm px-3.5 py-2.5 text-xs text-[#f7f5f2] focus:outline-none"
+								className: "w-full bg-[#F7F9FC] border border-slate-200 focus:border-[#163B8C] focus:bg-white rounded-xl px-3.5 py-2.5 text-xs text-[#0D2558] focus:outline-none"
 							})] })
 						]
 					}),
 					/* @__PURE__ */ jsxs("div", {
-						className: "space-y-3 p-4 bg-[#131820] border border-[#222a36] rounded-sm",
+						className: "space-y-3 p-4 bg-[#EEF3FB] border border-[#163B8C]/20 rounded-xl",
 						children: [
 							/* @__PURE__ */ jsxs("div", {
 								className: "flex flex-col sm:flex-row sm:items-center justify-between gap-2",
 								children: [/* @__PURE__ */ jsx("label", {
-									className: "text-[11px] font-mono text-[#c5a059] uppercase",
+									className: "text-xs font-bold text-[#0D2558] uppercase",
 									children: "Featured Image"
 								}), /* @__PURE__ */ jsxs("label", {
-									className: "inline-flex items-center gap-2 px-3 py-1.5 bg-[#1a222d] hover:border-[#c5a059] border border-[#2c3747] rounded-sm text-xs text-[#f7f5f2] cursor-pointer transition-colors self-start",
+									className: "inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#0D2558] hover:bg-[#163B8C] rounded-lg text-xs font-bold text-white cursor-pointer transition-colors self-start",
 									children: [
-										/* @__PURE__ */ jsx(Upload, { className: "w-3.5 h-3.5 text-[#c5a059]" }),
+										/* @__PURE__ */ jsx(Upload, { className: "w-3.5 h-3.5" }),
 										/* @__PURE__ */ jsx("span", { children: uploadingImage ? "Uploading..." : "Upload Image File" }),
 										/* @__PURE__ */ jsx("input", {
 											type: "file",
@@ -14715,13 +15034,13 @@ var BlogManager = ({ blogs, onRefreshBlogs }) => {
 									value: featuredImage,
 									onChange: (e) => setFeaturedImage(e.target.value),
 									placeholder: "/uploads/... or https://...",
-									className: "w-full bg-[#161b22] border border-[#283242] focus:border-[#c5a059] rounded-sm px-3.5 py-2 text-xs text-[#f7f5f2] font-mono focus:outline-none"
+									className: "w-full bg-white border border-slate-200 focus:border-[#163B8C] rounded-xl px-3.5 py-2 text-xs text-[#0D2558] font-mono focus:outline-none"
 								}), /* @__PURE__ */ jsx("input", {
 									type: "text",
 									value: featuredImageAlt,
 									onChange: (e) => setFeaturedImageAlt(e.target.value),
 									placeholder: "Image alt description",
-									className: "w-full bg-[#161b22] border border-[#283242] focus:border-[#c5a059] rounded-sm px-3.5 py-2 text-xs text-[#f7f5f2] focus:outline-none"
+									className: "w-full bg-white border border-slate-200 focus:border-[#163B8C] rounded-xl px-3.5 py-2 text-xs text-[#0D2558] focus:outline-none"
 								})]
 							}),
 							featuredImage && /* @__PURE__ */ jsx("div", {
@@ -14729,23 +15048,23 @@ var BlogManager = ({ blogs, onRefreshBlogs }) => {
 								children: /* @__PURE__ */ jsx("img", {
 									src: featuredImage,
 									alt: featuredImageAlt || "Preview",
-									className: "h-32 w-56 object-cover rounded-sm border border-[#2a3444]"
+									className: "h-32 w-56 object-cover rounded-xl border border-slate-200"
 								})
 							})
 						]
 					}),
 					/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
-						className: "text-[11px] font-mono text-[#8a909a] uppercase block mb-1",
+						className: "text-[11px] font-bold text-slate-600 uppercase block mb-1.5",
 						children: "Excerpt / Summary"
 					}), /* @__PURE__ */ jsx("textarea", {
 						rows: 2,
 						value: excerpt,
 						onChange: (e) => setExcerpt(e.target.value),
 						placeholder: "Concise summary for article cards and meta description",
-						className: "w-full bg-[#161b22] border border-[#283242] focus:border-[#c5a059] rounded-sm p-3 text-xs text-[#f7f5f2] focus:outline-none"
+						className: "w-full bg-[#F7F9FC] border border-slate-200 focus:border-[#163B8C] focus:bg-white rounded-xl p-3 text-xs text-[#0D2558] focus:outline-none"
 					})] }),
 					/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
-						className: "text-[11px] font-mono text-[#8a909a] uppercase block mb-1",
+						className: "text-[11px] font-bold text-slate-600 uppercase block mb-1.5",
 						children: "Article Content * (Supports ## headings and - bullet lists)"
 					}), /* @__PURE__ */ jsx("textarea", {
 						rows: 10,
@@ -14753,43 +15072,43 @@ var BlogManager = ({ blogs, onRefreshBlogs }) => {
 						value: content,
 						onChange: (e) => setContent(e.target.value),
 						placeholder: "Write full editorial article content...",
-						className: "w-full bg-[#161b22] border border-[#283242] focus:border-[#c5a059] rounded-sm p-3.5 text-xs text-[#f7f5f2] leading-relaxed focus:outline-none"
+						className: "w-full bg-[#F7F9FC] border border-slate-200 focus:border-[#163B8C] focus:bg-white rounded-xl p-3.5 text-xs text-[#0D2558] leading-relaxed focus:outline-none"
 					})] }),
 					/* @__PURE__ */ jsxs("div", {
-						className: "grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-[#1e2632]",
+						className: "grid grid-cols-1 md:grid-cols-2 gap-4 pt-3 border-t border-slate-200",
 						children: [/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
-							className: "text-[11px] font-mono text-[#8a909a] uppercase block mb-1",
+							className: "text-[11px] font-bold text-slate-600 uppercase block mb-1.5",
 							children: "SEO Meta Title"
 						}), /* @__PURE__ */ jsx("input", {
 							type: "text",
 							value: metaTitle,
 							onChange: (e) => setMetaTitle(e.target.value),
 							placeholder: "Defaults to Headline – BUILDsmore Journal",
-							className: "w-full bg-[#161b22] border border-[#283242] focus:border-[#c5a059] rounded-sm px-3.5 py-2 text-xs text-[#f7f5f2] focus:outline-none"
+							className: "w-full bg-[#F7F9FC] border border-slate-200 focus:border-[#163B8C] focus:bg-white rounded-xl px-3.5 py-2 text-xs text-[#0D2558] focus:outline-none"
 						})] }), /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
-							className: "text-[11px] font-mono text-[#8a909a] uppercase block mb-1",
+							className: "text-[11px] font-bold text-slate-600 uppercase block mb-1.5",
 							children: "SEO Meta Description"
 						}), /* @__PURE__ */ jsx("input", {
 							type: "text",
 							value: metaDescription,
 							onChange: (e) => setMetaDescription(e.target.value),
 							placeholder: "Defaults to excerpt if blank",
-							className: "w-full bg-[#161b22] border border-[#283242] focus:border-[#c5a059] rounded-sm px-3.5 py-2 text-xs text-[#f7f5f2] focus:outline-none"
+							className: "w-full bg-[#F7F9FC] border border-slate-200 focus:border-[#163B8C] focus:bg-white rounded-xl px-3.5 py-2 text-xs text-[#0D2558] focus:outline-none"
 						})] })]
 					}),
 					/* @__PURE__ */ jsxs("div", {
-						className: "flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[#1e2632]",
+						className: "flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-200",
 						children: [/* @__PURE__ */ jsxs("div", {
 							className: "flex flex-wrap items-center gap-6",
 							children: [/* @__PURE__ */ jsxs("div", {
 								className: "flex items-center gap-2",
 								children: [/* @__PURE__ */ jsx("label", {
-									className: "text-xs text-[#cbd5e1]",
+									className: "text-xs font-bold text-slate-600",
 									children: "Status:"
 								}), /* @__PURE__ */ jsxs("select", {
 									value: status,
 									onChange: (e) => setStatus(e.target.value),
-									className: "bg-[#161b22] border border-[#283242] rounded-sm px-3 py-1.5 text-xs text-[#f7f5f2]",
+									className: "bg-[#F7F9FC] border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-semibold text-[#0D2558]",
 									children: [/* @__PURE__ */ jsx("option", {
 										value: "Draft",
 										children: "Draft"
@@ -14799,12 +15118,12 @@ var BlogManager = ({ blogs, onRefreshBlogs }) => {
 									})]
 								})]
 							}), /* @__PURE__ */ jsxs("label", {
-								className: "inline-flex items-center gap-2 text-xs text-[#cbd5e1] cursor-pointer",
+								className: "inline-flex items-center gap-2 text-xs font-semibold text-[#0D2558] cursor-pointer",
 								children: [/* @__PURE__ */ jsx("input", {
 									type: "checkbox",
 									checked: featured,
 									onChange: (e) => setFeatured(e.target.checked),
-									className: "accent-[#c5a059]"
+									className: "accent-[#DC1F26] w-4 h-4"
 								}), /* @__PURE__ */ jsx("span", { children: "Feature as Journal Spotlight" })]
 							})]
 						}), /* @__PURE__ */ jsxs("div", {
@@ -14815,19 +15134,19 @@ var BlogManager = ({ blogs, onRefreshBlogs }) => {
 									setIsEditing(false);
 									resetForm();
 								},
-								className: "px-4 py-2 bg-[#161b22] border border-[#283242] text-xs text-[#cbd5e1] hover:text-white rounded-sm cursor-pointer",
+								className: "px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 rounded-xl cursor-pointer transition-colors",
 								children: "Cancel"
 							}), /* @__PURE__ */ jsxs("button", {
 								type: "submit",
 								disabled: saving,
-								className: "inline-flex items-center gap-2 px-5 py-2 bg-[#c5a059] hover:bg-[#d4af5f] text-[#0c0f12] text-xs uppercase tracking-wider font-semibold rounded-sm cursor-pointer disabled:opacity-50",
+								className: "inline-flex items-center gap-2 px-5 py-2.5 bg-[#DC1F26] hover:bg-[#B91C1C] text-white text-xs uppercase tracking-wider font-bold rounded-xl cursor-pointer disabled:opacity-50 shadow-sm shadow-[#DC1F26]/20 transition-colors",
 								children: [/* @__PURE__ */ jsx(Save, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ jsx("span", { children: saving ? "Saving..." : "Save Article" })]
 							})]
 						})]
 					})
 				]
 			}) : /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsxs("div", {
-				className: "flex flex-col sm:flex-row sm:items-center justify-between gap-3",
+				className: "bg-white border border-slate-200 rounded-2xl p-4 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3",
 				children: [/* @__PURE__ */ jsx("div", {
 					className: "flex items-center gap-2",
 					children: [
@@ -14837,80 +15156,73 @@ var BlogManager = ({ blogs, onRefreshBlogs }) => {
 					].map((tab) => /* @__PURE__ */ jsx("button", {
 						type: "button",
 						onClick: () => setStatusFilter(tab),
-						className: `px-3.5 py-1.5 text-xs font-mono uppercase rounded-sm border cursor-pointer transition-colors ${statusFilter === tab ? "bg-[#c5a059] text-[#0c0f12] border-[#c5a059] font-bold" : "bg-[#101419] text-[#9ca3af] border-[#222a36] hover:text-white"}`,
+						className: `px-3.5 py-1.5 text-xs uppercase rounded-xl border cursor-pointer transition-colors ${statusFilter === tab ? "bg-[#0D2558] text-white border-[#0D2558] font-bold" : "bg-[#F7F9FC] text-slate-600 border-slate-200 hover:text-[#0D2558] font-semibold"}`,
 						children: tab
 					}, tab))
 				}), /* @__PURE__ */ jsxs("div", {
 					className: "relative w-full sm:w-64",
-					children: [/* @__PURE__ */ jsx(Search, { className: "w-3.5 h-3.5 text-[#8a909a] absolute left-3 top-1/2 -translate-y-1/2" }), /* @__PURE__ */ jsx("input", {
+					children: [/* @__PURE__ */ jsx(Search, { className: "w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" }), /* @__PURE__ */ jsx("input", {
 						type: "text",
 						value: searchQuery,
 						onChange: (e) => setSearchQuery(e.target.value),
 						placeholder: "Search articles...",
-						className: "w-full bg-[#101419] border border-[#222a36] rounded-sm pl-9 pr-3 py-1.5 text-xs text-[#f7f5f2] focus:border-[#c5a059] focus:outline-none"
+						className: "w-full bg-[#F7F9FC] border border-slate-200 rounded-xl pl-9 pr-3 py-2 text-xs text-[#0D2558] focus:border-[#163B8C] focus:bg-white focus:outline-none"
 					})]
 				})]
 			}), filteredBlogs.length === 0 ? /* @__PURE__ */ jsxs("div", {
-				className: "p-10 bg-[#101419] border border-[#202732] rounded-sm text-center space-y-3",
+				className: "p-10 bg-white border border-slate-200 rounded-2xl text-center space-y-3 shadow-xs",
 				children: [
-					/* @__PURE__ */ jsx(BookOpen, { className: "w-8 h-8 text-[#c5a059]/60 mx-auto" }),
+					/* @__PURE__ */ jsx(BookOpen, { className: "w-8 h-8 text-[#163B8C]/40 mx-auto" }),
 					/* @__PURE__ */ jsx("p", {
-						className: "text-sm text-[#d1d5db]",
+						className: "text-sm text-slate-600 font-medium",
 						children: "No blog articles found."
 					}),
 					/* @__PURE__ */ jsx("button", {
 						type: "button",
 						onClick: handleOpenCreate,
-						className: "text-xs text-[#c5a059] underline cursor-pointer",
+						className: "text-xs font-bold text-[#DC1F26] underline cursor-pointer",
 						children: "Create your first BUILDsmore Journal article"
 					})
 				]
 			}) : /* @__PURE__ */ jsx("div", {
 				className: "space-y-3",
 				children: filteredBlogs.map((post) => /* @__PURE__ */ jsxs("div", {
-					className: "p-4 bg-[#101419] border border-[#202732] rounded-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4",
+					className: "p-4 bg-white border border-slate-200 hover:border-[#163B8C]/40 rounded-2xl shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4 transition-colors",
 					children: [/* @__PURE__ */ jsxs("div", {
 						className: "flex items-start gap-4 min-w-0",
 						children: [post.featuredImage ? /* @__PURE__ */ jsx("img", {
 							src: post.featuredImage,
 							alt: post.title,
-							className: "w-20 h-14 object-cover rounded-sm border border-[#26303d] shrink-0"
+							className: "w-20 h-14 object-cover rounded-xl border border-slate-200 shrink-0"
 						}) : /* @__PURE__ */ jsx("div", {
-							className: "w-20 h-14 bg-[#161c24] border border-[#26303d] rounded-sm flex items-center justify-center text-[#c5a059]/40 shrink-0",
+							className: "w-20 h-14 bg-[#F7F9FC] border border-slate-200 rounded-xl flex items-center justify-center text-[#163B8C]/40 shrink-0",
 							children: /* @__PURE__ */ jsx(BookOpen, { className: "w-5 h-5" })
 						}), /* @__PURE__ */ jsxs("div", {
 							className: "min-w-0 space-y-1",
 							children: [
 								/* @__PURE__ */ jsxs("div", {
-									className: "flex flex-wrap items-center gap-2 text-[11px] font-mono",
+									className: "flex flex-wrap items-center gap-2 text-[11px] font-semibold",
 									children: [
 										/* @__PURE__ */ jsx("span", {
-											className: post.status === "Published" ? "text-emerald-400" : "text-amber-400",
+											className: `px-2 py-0.5 rounded-full text-[10px] font-bold uppercase border ${post.status === "Published" ? "bg-emerald-50 text-emerald-700 border-emerald-200" : "bg-amber-50 text-amber-700 border-amber-200"}`,
 											children: post.status
 										}),
 										/* @__PURE__ */ jsx("span", {
-											className: "text-[#4b5563]",
-											children: "·"
-										}),
-										/* @__PURE__ */ jsx("span", {
-											className: "text-[#c5a059]",
+											className: "text-[#163B8C]",
 											children: post.category
 										}),
-										post.featured && /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("span", {
-											className: "text-[#4b5563]",
-											children: "·"
-										}), /* @__PURE__ */ jsxs("span", {
-											className: "inline-flex items-center gap-1 text-[#c5a059]",
+										post.featured && /* @__PURE__ */ jsxs("span", {
+											className: "inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-50 text-[#DC1F26] border border-red-200 text-[10px] font-bold",
 											children: [/* @__PURE__ */ jsx(Star, { className: "w-3 h-3 fill-current" }), "Spotlight"]
-										})] })
+										})
 									]
 								}),
 								/* @__PURE__ */ jsx("h4", {
-									className: "font-serif text-lg text-[#f7f5f2] truncate",
+									className: "text-base font-bold text-[#0D2558] truncate",
 									children: post.title
 								}),
 								/* @__PURE__ */ jsxs("p", {
-									className: "text-xs text-[#8a909a] truncate",
+									className: "text-xs text-slate-500 truncate",
 									children: [
 										"/blog/",
 										post.slug,
@@ -14927,38 +15239,38 @@ var BlogManager = ({ blogs, onRefreshBlogs }) => {
 								href: `/blog/${encodeURIComponent(post.slug)}`,
 								target: "_blank",
 								rel: "noopener noreferrer",
-								className: "inline-flex items-center gap-1 px-2.5 py-1.5 bg-[#151a22] border border-[#26303d] hover:border-[#c5a059] text-xs text-[#cbd5e1] rounded-sm",
+								className: "inline-flex items-center gap-1 px-3 py-1.5 bg-[#F7F9FC] border border-slate-200 hover:border-[#0D2558] hover:text-[#0D2558] text-xs font-semibold text-slate-700 rounded-lg transition-colors",
 								children: [/* @__PURE__ */ jsx(ExternalLink, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ jsx("span", { children: "View" })]
 							}),
 							/* @__PURE__ */ jsx("button", {
 								type: "button",
 								onClick: () => handleTogglePublish(post.id),
-								className: "inline-flex items-center gap-1 px-2.5 py-1.5 bg-[#151a22] border border-[#26303d] hover:border-[#c5a059] text-xs text-[#cbd5e1] rounded-sm cursor-pointer",
-								children: post.status === "Published" ? /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(EyeOff, { className: "w-3.5 h-3.5 text-amber-400" }), /* @__PURE__ */ jsx("span", { children: "Unpublish" })] }) : /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(Eye, { className: "w-3.5 h-3.5 text-emerald-400" }), /* @__PURE__ */ jsx("span", { children: "Publish" })] })
+								className: "inline-flex items-center gap-1 px-3 py-1.5 bg-[#F7F9FC] border border-slate-200 hover:border-[#0D2558] text-xs font-semibold text-[#0D2558] rounded-lg cursor-pointer transition-colors",
+								children: post.status === "Published" ? /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(EyeOff, { className: "w-3.5 h-3.5 text-amber-600" }), /* @__PURE__ */ jsx("span", { children: "Unpublish" })] }) : /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(Eye, { className: "w-3.5 h-3.5 text-emerald-600" }), /* @__PURE__ */ jsx("span", { children: "Publish" })] })
 							}),
 							/* @__PURE__ */ jsxs("button", {
 								type: "button",
 								onClick: () => handleOpenEdit(post),
-								className: "inline-flex items-center gap-1 px-2.5 py-1.5 bg-[#151a22] border border-[#26303d] hover:border-[#c5a059] text-xs text-[#cbd5e1] rounded-sm cursor-pointer",
-								children: [/* @__PURE__ */ jsx(Edit, { className: "w-3.5 h-3.5 text-[#c5a059]" }), /* @__PURE__ */ jsx("span", { children: "Edit" })]
+								className: "inline-flex items-center gap-1 px-3 py-1.5 bg-[#F7F9FC] border border-slate-200 hover:bg-[#0D2558] hover:border-[#0D2558] hover:text-white text-xs font-semibold text-[#163B8C] rounded-lg cursor-pointer transition-colors",
+								children: [/* @__PURE__ */ jsx(Edit, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ jsx("span", { children: "Edit" })]
 							}),
 							pendingDeleteId === post.id ? /* @__PURE__ */ jsxs("div", {
 								className: "inline-flex items-center gap-1.5",
 								children: [/* @__PURE__ */ jsx("button", {
 									type: "button",
 									onClick: () => handleConfirmDelete(post.id),
-									className: "px-2.5 py-1.5 bg-red-600 hover:bg-red-700 text-white text-xs rounded-sm cursor-pointer",
+									className: "px-3 py-1.5 bg-[#DC1F26] hover:bg-[#B91C1C] text-white text-xs font-bold rounded-lg cursor-pointer",
 									children: "Confirm"
 								}), /* @__PURE__ */ jsx("button", {
 									type: "button",
 									onClick: () => setPendingDeleteId(null),
-									className: "px-2 py-1.5 bg-[#151a22] border border-[#26303d] text-xs text-[#9ca3af] rounded-sm cursor-pointer",
+									className: "px-3 py-1.5 bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-600 rounded-lg cursor-pointer",
 									children: "Cancel"
 								})]
 							}) : /* @__PURE__ */ jsxs("button", {
 								type: "button",
 								onClick: () => setPendingDeleteId(post.id),
-								className: "inline-flex items-center gap-1 px-2.5 py-1.5 bg-[#151a22] border border-[#26303d] hover:border-red-500/60 text-xs text-red-400 rounded-sm cursor-pointer",
+								className: "inline-flex items-center gap-1 px-3 py-1.5 bg-red-50 border border-red-200 hover:bg-[#DC1F26] hover:text-white text-xs font-semibold text-[#DC1F26] rounded-lg cursor-pointer transition-colors",
 								children: [/* @__PURE__ */ jsx(Trash2, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ jsx("span", { children: "Delete" })]
 							})
 						]
@@ -15138,46 +15450,49 @@ var HeroSliderManager = ({ slides, onRefreshSlides }) => {
 		className: "space-y-6",
 		children: [
 			/* @__PURE__ */ jsxs("div", {
-				className: "flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#202732]",
+				className: "bg-white border border-slate-200 rounded-2xl p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4",
 				children: [/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsxs("div", {
-					className: "flex items-center gap-2",
-					children: [/* @__PURE__ */ jsx(Layers, { className: "w-5 h-5 text-[#c5a059]" }), /* @__PURE__ */ jsx("h2", {
-						className: "font-serif text-2xl font-normal text-white",
+					className: "flex items-center gap-2.5",
+					children: [/* @__PURE__ */ jsx("div", {
+						className: "w-9 h-9 rounded-xl bg-[#EEF3FB] text-[#163B8C] flex items-center justify-center shrink-0",
+						children: /* @__PURE__ */ jsx(Layers, { className: "w-5 h-5" })
+					}), /* @__PURE__ */ jsx("h2", {
+						className: "text-xl sm:text-2xl font-extrabold text-[#0D2558] tracking-tight",
 						children: "Homepage Hero Banner Slider"
 					})]
 				}), /* @__PURE__ */ jsx("p", {
-					className: "text-xs text-[#8a909a] mt-1",
+					className: "text-xs text-slate-500 mt-1.5",
 					children: "Manage dynamic homepage hero slides. Each slide supports Banner Image or Video, Heading, and Content/Description."
 				})] }), /* @__PURE__ */ jsxs("button", {
 					type: "button",
 					onClick: handleOpenCreate,
-					className: "px-4 py-2 bg-[#c5a059] hover:bg-[#d4af5f] text-[#0c0f12] text-xs font-semibold uppercase tracking-wider rounded-sm flex items-center gap-1.5 cursor-pointer self-start sm:self-auto shrink-0",
+					className: "px-4 py-2.5 bg-[#DC1F26] hover:bg-[#B91C1C] text-white text-xs font-bold uppercase tracking-wider rounded-xl flex items-center gap-1.5 cursor-pointer self-start sm:self-auto shrink-0 shadow-sm transition-colors",
 					children: [/* @__PURE__ */ jsx(Plus, { className: "w-4 h-4" }), /* @__PURE__ */ jsx("span", { children: "Add Slide" })]
 				})]
 			}),
 			errorMsg && /* @__PURE__ */ jsxs("div", {
-				className: "p-3.5 bg-red-950/60 border border-red-700/80 text-red-100 text-xs font-mono rounded-sm flex items-center justify-between gap-3",
+				className: "p-4 bg-red-50 border border-red-200 text-[#B91C1C] text-xs font-medium rounded-xl flex items-center justify-between gap-3",
 				children: [/* @__PURE__ */ jsxs("div", {
 					className: "flex items-center gap-2",
-					children: [/* @__PURE__ */ jsx(AlertCircle, { className: "w-4 h-4 text-red-400 shrink-0" }), /* @__PURE__ */ jsx("span", { children: errorMsg })]
+					children: [/* @__PURE__ */ jsx(AlertCircle, { className: "w-4 h-4 text-[#DC1F26] shrink-0" }), /* @__PURE__ */ jsx("span", { children: errorMsg })]
 				}), /* @__PURE__ */ jsx("button", {
 					type: "button",
 					onClick: () => setErrorMsg(null),
-					className: "text-red-300 hover:text-white uppercase cursor-pointer",
+					className: "text-[#DC1F26] hover:text-[#991B1B] font-bold uppercase cursor-pointer",
 					children: "Dismiss"
 				})]
 			}),
 			!errorMsg && successMsg && /* @__PURE__ */ jsxs("div", {
-				className: "p-3 bg-emerald-950/50 border border-emerald-700/70 text-emerald-200 text-xs font-mono rounded-sm flex items-center gap-2",
-				children: [/* @__PURE__ */ jsx(CheckCircle2, { className: "w-4 h-4 text-emerald-400 shrink-0" }), /* @__PURE__ */ jsx("span", { children: successMsg })]
+				className: "p-3.5 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium rounded-xl flex items-center gap-2",
+				children: [/* @__PURE__ */ jsx(CheckCircle2, { className: "w-4 h-4 text-emerald-600 shrink-0" }), /* @__PURE__ */ jsx("span", { children: successMsg })]
 			}),
 			/* @__PURE__ */ jsxs("div", {
-				className: "p-4 bg-[#101419] border border-[#242d3a] rounded-sm flex items-start gap-3",
-				children: [/* @__PURE__ */ jsx(Info, { className: "w-4 h-4 text-[#c5a059] shrink-0 mt-0.5" }), /* @__PURE__ */ jsx("div", {
-					className: "text-xs text-[#a0a8b4] leading-relaxed",
+				className: "p-4 bg-[#EEF3FB] border border-[#163B8C]/20 rounded-xl flex items-start gap-3",
+				children: [/* @__PURE__ */ jsx(Info, { className: "w-4 h-4 text-[#163B8C] shrink-0 mt-0.5" }), /* @__PURE__ */ jsx("div", {
+					className: "text-xs text-slate-600 leading-relaxed",
 					children: activeCount === 0 ? /* @__PURE__ */ jsxs(Fragment, { children: [
 						/* @__PURE__ */ jsx("strong", {
-							className: "text-[#f7f5f2]",
+							className: "text-[#0D2558]",
 							children: "Default Hero Banner Active:"
 						}),
 						" No complete custom slides are configured yet. The homepage automatically displays the default Buildsmore architectural banner (",
@@ -15185,7 +15500,7 @@ var HeroSliderManager = ({ slides, onRefreshSlides }) => {
 						") so the hero is never blank."
 					] }) : /* @__PURE__ */ jsxs(Fragment, { children: [
 						/* @__PURE__ */ jsxs("strong", {
-							className: "text-[#f7f5f2]",
+							className: "text-[#0D2558]",
 							children: [
 								activeCount,
 								" Active ",
@@ -15200,12 +15515,12 @@ var HeroSliderManager = ({ slides, onRefreshSlides }) => {
 			}),
 			isFormOpen && /* @__PURE__ */ jsxs("form", {
 				onSubmit: handleSaveSlide,
-				className: "bg-[#101419] border border-[#c5a059]/40 rounded-sm p-6 space-y-5 shadow-xl",
+				className: "bg-white border border-[#163B8C]/30 rounded-2xl p-6 space-y-5 shadow-md",
 				children: [
 					/* @__PURE__ */ jsxs("div", {
-						className: "flex items-center justify-between pb-3 border-b border-[#1f2631]",
+						className: "flex items-center justify-between pb-3.5 border-b border-slate-200",
 						children: [/* @__PURE__ */ jsx("h3", {
-							className: "font-serif text-xl font-normal text-white",
+							className: "text-xl font-extrabold text-[#0D2558] tracking-tight",
 							children: editingId ? "Edit Hero Slide" : "Add Hero Banner Slide"
 						}), /* @__PURE__ */ jsx("button", {
 							type: "button",
@@ -15214,7 +15529,7 @@ var HeroSliderManager = ({ slides, onRefreshSlides }) => {
 								resetForm();
 							},
 							"aria-label": "Close slide editor",
-							className: "text-[#8a909a] hover:text-white p-1 cursor-pointer",
+							className: "text-slate-400 hover:text-[#0D2558] p-1.5 rounded-lg hover:bg-slate-100 cursor-pointer transition-colors",
 							children: /* @__PURE__ */ jsx(X, { className: "w-5 h-5" })
 						})]
 					}),
@@ -15223,10 +15538,10 @@ var HeroSliderManager = ({ slides, onRefreshSlides }) => {
 						children: [/* @__PURE__ */ jsxs("div", {
 							className: "flex flex-wrap items-center justify-between gap-2",
 							children: [/* @__PURE__ */ jsx("label", {
-								className: "text-[11px] font-mono uppercase tracking-wider text-[#a0a8b4] block",
+								className: "text-[11px] font-bold uppercase tracking-wider text-slate-600 block",
 								children: "1. Banner Background Media (Choose Image or Video) *"
 							}), /* @__PURE__ */ jsxs("div", {
-								className: "inline-flex items-center rounded-sm border border-[#2a3442] bg-[#161b22] p-0.5",
+								className: "inline-flex items-center rounded-xl border border-slate-200 bg-[#F7F9FC] p-1",
 								role: "radiogroup",
 								"aria-label": "Select banner background media type",
 								children: [/* @__PURE__ */ jsxs("button", {
@@ -15234,21 +15549,21 @@ var HeroSliderManager = ({ slides, onRefreshSlides }) => {
 									role: "radio",
 									"aria-checked": mediaKind === "image",
 									onClick: () => handleSelectMediaKind("image"),
-									className: `px-3 py-1 text-[11px] font-mono uppercase rounded-sm flex items-center gap-1.5 transition-colors cursor-pointer ${mediaKind === "image" ? "bg-[#c5a059] text-[#0c0f12] font-semibold" : "text-[#9ca3af] hover:text-white"}`,
+									className: `px-3.5 py-1.5 text-[11px] font-bold uppercase rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer ${mediaKind === "image" ? "bg-[#0D2558] text-white shadow-xs" : "text-slate-600 hover:text-[#0D2558]"}`,
 									children: [/* @__PURE__ */ jsx(Image, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ jsx("span", { children: "Image" })]
 								}), /* @__PURE__ */ jsxs("button", {
 									type: "button",
 									role: "radio",
 									"aria-checked": mediaKind === "video",
 									onClick: () => handleSelectMediaKind("video"),
-									className: `px-3 py-1 text-[11px] font-mono uppercase rounded-sm flex items-center gap-1.5 transition-colors cursor-pointer ${mediaKind === "video" ? "bg-[#c5a059] text-[#0c0f12] font-semibold" : "text-[#9ca3af] hover:text-white"}`,
+									className: `px-3.5 py-1.5 text-[11px] font-bold uppercase rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer ${mediaKind === "video" ? "bg-[#0D2558] text-white shadow-xs" : "text-slate-600 hover:text-[#0D2558]"}`,
 									children: [/* @__PURE__ */ jsx(Film, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ jsx("span", { children: "Video" })]
 								})]
 							})]
 						}), /* @__PURE__ */ jsxs("div", {
 							className: "grid grid-cols-1 md:grid-cols-12 gap-4 items-start",
 							children: [/* @__PURE__ */ jsx("div", {
-								className: "md:col-span-5 relative aspect-[16/9] bg-[#161b22] border border-[#2a3442] rounded-sm overflow-hidden flex items-center justify-center",
+								className: "md:col-span-5 relative aspect-[16/9] bg-[#F7F9FC] border border-slate-200 rounded-xl overflow-hidden flex items-center justify-center",
 								children: imageUrl.trim() ? previewIsVideo ? /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("video", {
 									src: imageUrl.trim(),
 									controls: true,
@@ -15257,22 +15572,22 @@ var HeroSliderManager = ({ slides, onRefreshSlides }) => {
 									playsInline: true,
 									className: "w-full h-full object-cover"
 								}, imageUrl.trim()), /* @__PURE__ */ jsxs("span", {
-									className: "absolute top-2 left-2 px-2 py-0.5 bg-[#0c0f12]/85 border border-[#c5a059]/50 text-[#c5a059] text-[10px] font-mono uppercase rounded-sm flex items-center gap-1 pointer-events-none",
+									className: "absolute top-2 left-2 px-2 py-0.5 bg-[#0D2558]/90 text-white text-[10px] font-bold uppercase rounded-md flex items-center gap-1 pointer-events-none shadow-xs",
 									children: [/* @__PURE__ */ jsx(Film, { className: "w-3 h-3" }), /* @__PURE__ */ jsx("span", { children: "Video" })]
 								})] }) : /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("img", {
 									src: imageUrl.trim(),
 									alt: "Slide banner preview",
 									className: "w-full h-full object-cover"
 								}), /* @__PURE__ */ jsxs("span", {
-									className: "absolute top-2 left-2 px-2 py-0.5 bg-[#0c0f12]/85 border border-[#2a3442] text-[#cbd5e1] text-[10px] font-mono uppercase rounded-sm flex items-center gap-1 pointer-events-none",
-									children: [/* @__PURE__ */ jsx(Image, { className: "w-3 h-3 text-[#c5a059]" }), /* @__PURE__ */ jsx("span", { children: "Image" })]
+									className: "absolute top-2 left-2 px-2 py-0.5 bg-[#0D2558]/90 text-white text-[10px] font-bold uppercase rounded-md flex items-center gap-1 pointer-events-none shadow-xs",
+									children: [/* @__PURE__ */ jsx(Image, { className: "w-3 h-3" }), /* @__PURE__ */ jsx("span", { children: "Image" })]
 								})] }) : /* @__PURE__ */ jsxs("div", {
-									className: "text-center p-4 space-y-1.5 text-[#64748b]",
+									className: "text-center p-4 space-y-1.5 text-slate-400",
 									children: [/* @__PURE__ */ jsx("div", {
-										className: "flex items-center justify-center opacity-75",
-										children: mediaKind === "video" ? /* @__PURE__ */ jsx(Film, { className: "w-6 h-6 text-[#c5a059]" }) : /* @__PURE__ */ jsx(Image, { className: "w-6 h-6 text-[#c5a059]" })
+										className: "flex items-center justify-center",
+										children: mediaKind === "video" ? /* @__PURE__ */ jsx(Film, { className: "w-6 h-6 text-[#163B8C]" }) : /* @__PURE__ */ jsx(Image, { className: "w-6 h-6 text-[#163B8C]" })
 									}), /* @__PURE__ */ jsx("span", {
-										className: "text-[11px] font-mono block",
+										className: "text-[11px] font-medium block",
 										children: mediaKind === "video" ? "No banner video selected yet" : "No banner image selected yet"
 									})]
 								})
@@ -15296,8 +15611,8 @@ var HeroSliderManager = ({ slides, onRefreshSlides }) => {
 												type: "button",
 												disabled: uploadingMedia,
 												onClick: () => fileInputRef.current?.click(),
-												className: "px-4 py-2 bg-[#18202b] hover:bg-[#222d3d] border border-[#c5a059]/50 text-[#f7f5f2] text-xs font-mono uppercase tracking-wider rounded-sm flex items-center gap-2 cursor-pointer disabled:opacity-50",
-												children: [/* @__PURE__ */ jsx(Upload, { className: "w-3.5 h-3.5 text-[#c5a059]" }), /* @__PURE__ */ jsx("span", { children: uploadingMedia ? mediaKind === "video" ? "Uploading Video..." : "Uploading Image..." : imageUrl.trim() ? mediaKind === "video" ? "Replace Video" : "Replace Image" : mediaKind === "video" ? "Upload Video" : "Upload Image" })]
+												className: "px-4 py-2 bg-[#0D2558] hover:bg-[#163B8C] text-white text-xs font-bold uppercase tracking-wider rounded-xl flex items-center gap-2 cursor-pointer disabled:opacity-50 transition-colors",
+												children: [/* @__PURE__ */ jsx(Upload, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ jsx("span", { children: uploadingMedia ? mediaKind === "video" ? "Uploading Video..." : "Uploading Image..." : imageUrl.trim() ? mediaKind === "video" ? "Replace Video" : "Replace Image" : mediaKind === "video" ? "Upload Video" : "Upload Image" })]
 											}),
 											mediaKind === "video" ? /* @__PURE__ */ jsx("button", {
 												type: "button",
@@ -15306,7 +15621,7 @@ var HeroSliderManager = ({ slides, onRefreshSlides }) => {
 													setImageUrl("/assets/aistudio/buildsmore-drone-hero_7194a756.mp4");
 													setErrorMsg(null);
 												},
-												className: "px-3 py-2 bg-[#14181d] border border-[#2a3442] hover:border-[#c5a059]/60 text-[#cbd5e1] hover:text-white text-xs font-mono rounded-sm cursor-pointer",
+												className: "px-3 py-2 bg-[#EEF3FB] border border-[#163B8C]/20 hover:border-[#163B8C] text-[#0D2558] text-xs font-semibold rounded-xl cursor-pointer transition-colors",
 												children: "Use Buildsmore Drone Video"
 											}) : /* @__PURE__ */ jsx("button", {
 												type: "button",
@@ -15315,13 +15630,13 @@ var HeroSliderManager = ({ slides, onRefreshSlides }) => {
 													setImageUrl("https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=2400&q=85");
 													setErrorMsg(null);
 												},
-												className: "px-3 py-2 bg-[#14181d] border border-[#2a3442] hover:border-[#c5a059]/60 text-[#cbd5e1] hover:text-white text-xs font-mono rounded-sm cursor-pointer",
+												className: "px-3 py-2 bg-[#EEF3FB] border border-[#163B8C]/20 hover:border-[#163B8C] text-[#0D2558] text-xs font-semibold rounded-xl cursor-pointer transition-colors",
 												children: "Use Default Image"
 											}),
 											imageUrl.trim() && /* @__PURE__ */ jsx("button", {
 												type: "button",
 												onClick: () => setImageUrl(""),
-												className: "px-3 py-2 bg-[#14181d] border border-[#2a3442] hover:border-red-500/50 text-[#8a909a] hover:text-red-300 text-xs font-mono rounded-sm cursor-pointer",
+												className: "px-3 py-2 bg-red-50 border border-red-200 hover:bg-[#DC1F26] text-[#DC1F26] hover:text-white text-xs font-semibold rounded-xl cursor-pointer transition-colors",
 												children: "Remove Media"
 											})
 										]
@@ -15335,10 +15650,10 @@ var HeroSliderManager = ({ slides, onRefreshSlides }) => {
 											if (nextVal.trim()) setMediaKind(isHeroVideoUrl(nextVal) ? "video" : "image");
 										},
 										placeholder: mediaKind === "video" ? "/uploads/...mp4 or /assets/aistudio/buildsmore-drone-hero_7194a756.mp4" : "/uploads/...jpg or https://... (upload image above or paste URL)",
-										className: "w-full bg-[#161b22] border border-[#2a3442] focus:border-[#c5a059] rounded-sm px-3 py-2 text-xs text-[#f7f5f2] placeholder-[#555f6d] focus:outline-none font-mono"
+										className: "w-full bg-[#F7F9FC] border border-slate-200 focus:border-[#163B8C] focus:bg-white rounded-xl px-3.5 py-2.5 text-xs text-[#0D2558] placeholder:text-slate-400 focus:outline-none font-mono transition-colors"
 									}),
 									/* @__PURE__ */ jsx("p", {
-										className: "text-[11px] text-[#737a85]",
+										className: "text-[11px] text-slate-500",
 										children: mediaKind === "video" ? "Video mode: supports MP4, WebM, and MOV up to 50MB. Plays muted, auto-playing, and looped as the banner background (never combined with an image)." : "Image mode: supports landscape JPEG, PNG, WebP, and AVIF up to 10MB. Displays cleanly as the banner background (never combined with a video)."
 									})
 								]
@@ -15349,7 +15664,7 @@ var HeroSliderManager = ({ slides, onRefreshSlides }) => {
 						className: "space-y-1.5",
 						children: [/* @__PURE__ */ jsx("label", {
 							htmlFor: "hero-slide-heading",
-							className: "text-[11px] font-mono uppercase tracking-wider text-[#a0a8b4] block",
+							className: "text-[11px] font-bold uppercase tracking-wider text-slate-600 block",
 							children: "2. Heading *"
 						}), /* @__PURE__ */ jsx("input", {
 							id: "hero-slide-heading",
@@ -15359,14 +15674,14 @@ var HeroSliderManager = ({ slides, onRefreshSlides }) => {
 							value: heading,
 							onChange: (e) => setHeading(e.target.value),
 							placeholder: "Architectural Landmarks & Private Havens",
-							className: "w-full bg-[#161b22] border border-[#2a3442] focus:border-[#c5a059] rounded-sm px-3.5 py-2.5 text-sm text-[#f7f5f2] placeholder-[#555f6d] focus:outline-none"
+							className: "w-full bg-[#F7F9FC] border border-slate-200 focus:border-[#163B8C] focus:bg-white rounded-xl px-3.5 py-2.5 text-sm text-[#0D2558] placeholder:text-slate-400 focus:outline-none transition-colors"
 						})]
 					}),
 					/* @__PURE__ */ jsxs("div", {
 						className: "space-y-1.5",
 						children: [/* @__PURE__ */ jsx("label", {
 							htmlFor: "hero-slide-description",
-							className: "text-[11px] font-mono uppercase tracking-wider text-[#a0a8b4] block",
+							className: "text-[11px] font-bold uppercase tracking-wider text-slate-600 block",
 							children: "3. Content / Description *"
 						}), /* @__PURE__ */ jsx("textarea", {
 							id: "hero-slide-description",
@@ -15376,23 +15691,23 @@ var HeroSliderManager = ({ slides, onRefreshSlides }) => {
 							value: description,
 							onChange: (e) => setDescription(e.target.value),
 							placeholder: "Representing the world’s most significant residential estates, sky penthouses, and commercial trophy assets with automated multi-registry synchronization.",
-							className: "w-full bg-[#161b22] border border-[#2a3442] focus:border-[#c5a059] rounded-sm px-3.5 py-2.5 text-sm text-[#f7f5f2] placeholder-[#555f6d] focus:outline-none resize-y"
+							className: "w-full bg-[#F7F9FC] border border-slate-200 focus:border-[#163B8C] focus:bg-white rounded-xl px-3.5 py-2.5 text-sm text-[#0D2558] placeholder:text-slate-400 focus:outline-none resize-y transition-colors"
 						})]
 					}),
 					/* @__PURE__ */ jsxs("div", {
-						className: "flex items-center justify-end gap-3 pt-2 border-t border-[#1f2631]",
+						className: "flex items-center justify-end gap-3 pt-3 border-t border-slate-200",
 						children: [/* @__PURE__ */ jsx("button", {
 							type: "button",
 							onClick: () => {
 								setIsFormOpen(false);
 								resetForm();
 							},
-							className: "px-4 py-2 bg-[#14181d] border border-[#2a3442] text-[#9ca3af] hover:text-white text-xs font-mono uppercase rounded-sm cursor-pointer",
+							className: "px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold uppercase rounded-xl cursor-pointer transition-colors",
 							children: "Cancel"
 						}), /* @__PURE__ */ jsxs("button", {
 							type: "submit",
 							disabled: saving || uploadingMedia,
-							className: "px-5 py-2 bg-[#c5a059] hover:bg-[#d4af5f] text-[#0c0f12] text-xs font-semibold uppercase tracking-wider rounded-sm flex items-center gap-2 cursor-pointer disabled:opacity-50",
+							className: "px-5 py-2.5 bg-[#DC1F26] hover:bg-[#B91C1C] text-white text-xs font-bold uppercase tracking-wider rounded-xl flex items-center gap-2 cursor-pointer disabled:opacity-50 shadow-sm transition-colors",
 							children: [/* @__PURE__ */ jsx(Save, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ jsx("span", { children: saving ? "Saving Slide..." : editingId ? "Save Changes" : "Create Slide" })]
 						})]
 					})
@@ -15423,19 +15738,19 @@ var HeroSliderManager = ({ slides, onRefreshSlides }) => {
 							setDraggedId(null);
 							setDragOverId(null);
 						},
-						className: `bg-[#101419] border rounded-sm p-4 transition-colors ${isDragTarget ? "border-[#c5a059] bg-[#151b24]" : "border-[#202732] hover:border-[#2e3847]"}`,
+						className: `bg-white border rounded-2xl p-4 shadow-xs transition-all ${isDragTarget ? "border-[#163B8C] bg-[#EEF3FB]/50 shadow-md" : "border-slate-200 hover:border-[#163B8C]/40"}`,
 						children: /* @__PURE__ */ jsxs("div", {
 							className: "flex flex-col md:flex-row gap-4 items-start md:items-center",
 							children: [
 								/* @__PURE__ */ jsxs("div", {
-									className: "flex md:flex-col items-center gap-2 shrink-0 text-[#64748b]",
-									children: [/* @__PURE__ */ jsx(GripVertical, { className: "w-4 h-4 cursor-grab" }), /* @__PURE__ */ jsxs("span", {
-										className: "text-[11px] font-mono px-2 py-0.5 bg-[#161c24] border border-[#263140] text-[#c5a059] rounded-sm",
+									className: "flex md:flex-col items-center gap-2 shrink-0 text-slate-400",
+									children: [/* @__PURE__ */ jsx(GripVertical, { className: "w-4 h-4 cursor-grab hover:text-[#0D2558]" }), /* @__PURE__ */ jsxs("span", {
+										className: "text-[11px] font-bold px-2 py-0.5 bg-[#EEF3FB] border border-[#163B8C]/20 text-[#0D2558] rounded-md",
 										children: ["#", idx + 1]
 									})]
 								}),
 								/* @__PURE__ */ jsx("div", {
-									className: "relative w-full md:w-48 aspect-[16/9] bg-[#161b22] border border-[#242c38] rounded-sm overflow-hidden shrink-0",
+									className: "relative w-full md:w-48 aspect-[16/9] bg-[#F7F9FC] border border-slate-200 rounded-xl overflow-hidden shrink-0",
 									children: slide.imageUrl ? slideIsVideo ? /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("video", {
 										src: slide.imageUrl,
 										muted: true,
@@ -15445,17 +15760,17 @@ var HeroSliderManager = ({ slides, onRefreshSlides }) => {
 										preload: "metadata",
 										className: "w-full h-full object-cover"
 									}), /* @__PURE__ */ jsxs("span", {
-										className: "absolute top-1.5 left-1.5 px-1.5 py-0.5 bg-[#0c0f12]/85 border border-[#c5a059]/50 text-[#c5a059] text-[9px] font-mono uppercase rounded-sm flex items-center gap-1 pointer-events-none",
+										className: "absolute top-1.5 left-1.5 px-2 py-0.5 bg-[#0D2558]/90 text-white text-[9px] font-bold uppercase rounded-md flex items-center gap-1 pointer-events-none",
 										children: [/* @__PURE__ */ jsx(Film, { className: "w-2.5 h-2.5" }), /* @__PURE__ */ jsx("span", { children: "Video" })]
 									})] }) : /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("img", {
 										src: slide.imageUrl,
 										alt: slide.heading || `Hero slide ${idx + 1}`,
-										className: "w-full h-full object-cover filter brightness-[0.8]"
+										className: "w-full h-full object-cover"
 									}), /* @__PURE__ */ jsxs("span", {
-										className: "absolute top-1.5 left-1.5 px-1.5 py-0.5 bg-[#0c0f12]/85 border border-[#2a3442] text-[#cbd5e1] text-[9px] font-mono uppercase rounded-sm flex items-center gap-1 pointer-events-none",
-										children: [/* @__PURE__ */ jsx(Image, { className: "w-2.5 h-2.5 text-[#c5a059]" }), /* @__PURE__ */ jsx("span", { children: "Image" })]
+										className: "absolute top-1.5 left-1.5 px-2 py-0.5 bg-[#0D2558]/90 text-white text-[9px] font-bold uppercase rounded-md flex items-center gap-1 pointer-events-none",
+										children: [/* @__PURE__ */ jsx(Image, { className: "w-2.5 h-2.5" }), /* @__PURE__ */ jsx("span", { children: "Image" })]
 									})] }) : /* @__PURE__ */ jsx("div", {
-										className: "w-full h-full flex items-center justify-center text-[#555f6d]",
+										className: "w-full h-full flex items-center justify-center text-slate-400",
 										children: /* @__PURE__ */ jsx(Image, { className: "w-6 h-6" })
 									})
 								}),
@@ -15464,14 +15779,14 @@ var HeroSliderManager = ({ slides, onRefreshSlides }) => {
 									children: [/* @__PURE__ */ jsxs("div", {
 										className: "flex flex-wrap items-center gap-2",
 										children: [/* @__PURE__ */ jsx("h4", {
-											className: "font-serif text-lg text-white leading-snug",
+											className: "text-base font-bold text-[#0D2558] leading-snug",
 											children: slide.heading || "(Missing Heading)"
 										}), /* @__PURE__ */ jsx("span", {
-											className: `text-[10px] font-mono uppercase px-2 py-0.5 rounded-sm border ${complete ? "bg-emerald-950/60 text-emerald-300 border-emerald-700/60" : "bg-amber-950/60 text-amber-300 border-amber-700/60"}`,
+											className: `text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full border ${complete ? "bg-emerald-50 text-emerald-700 border-emerald-200" : "bg-amber-50 text-amber-700 border-amber-200"}`,
 											children: complete ? "Active" : "Incomplete (Skipped)"
 										})]
 									}), /* @__PURE__ */ jsx("p", {
-										className: "text-xs text-[#9ca3af] line-clamp-2 leading-relaxed",
+										className: "text-xs text-slate-500 line-clamp-2 leading-relaxed",
 										children: slide.description || "(Missing Description)"
 									})]
 								}),
@@ -15484,7 +15799,7 @@ var HeroSliderManager = ({ slides, onRefreshSlides }) => {
 											onClick: () => handleMoveSlide(idx, -1),
 											title: "Move slide up",
 											"aria-label": `Move slide ${idx + 1} up`,
-											className: "p-2 bg-[#161c24] border border-[#263140] hover:border-[#c5a059]/60 text-[#cbd5e1] rounded-sm cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed",
+											className: "p-2 bg-white border border-slate-200 hover:border-[#163B8C] hover:text-[#163B8C] text-slate-600 rounded-lg cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed transition-colors",
 											children: /* @__PURE__ */ jsx(ArrowUp, { className: "w-3.5 h-3.5" })
 										}),
 										/* @__PURE__ */ jsx("button", {
@@ -15493,32 +15808,32 @@ var HeroSliderManager = ({ slides, onRefreshSlides }) => {
 											onClick: () => handleMoveSlide(idx, 1),
 											title: "Move slide down",
 											"aria-label": `Move slide ${idx + 1} down`,
-											className: "p-2 bg-[#161c24] border border-[#263140] hover:border-[#c5a059]/60 text-[#cbd5e1] rounded-sm cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed",
+											className: "p-2 bg-white border border-slate-200 hover:border-[#163B8C] hover:text-[#163B8C] text-slate-600 rounded-lg cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed transition-colors",
 											children: /* @__PURE__ */ jsx(ArrowDown, { className: "w-3.5 h-3.5" })
 										}),
 										/* @__PURE__ */ jsxs("button", {
 											type: "button",
 											onClick: () => handleOpenEdit(slide),
-											className: "px-3 py-2 bg-[#161c24] border border-[#263140] hover:border-[#c5a059] text-[#f7f5f2] text-xs font-mono rounded-sm flex items-center gap-1.5 cursor-pointer",
-											children: [/* @__PURE__ */ jsx(Edit, { className: "w-3.5 h-3.5 text-[#c5a059]" }), /* @__PURE__ */ jsx("span", { children: "Edit" })]
+											className: "px-3 py-2 bg-[#EEF3FB] border border-[#163B8C]/20 hover:bg-[#0D2558] hover:text-white text-[#0D2558] text-xs font-bold rounded-lg flex items-center gap-1.5 cursor-pointer transition-colors",
+											children: [/* @__PURE__ */ jsx(Edit, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ jsx("span", { children: "Edit" })]
 										}),
 										isConfirmingDelete ? /* @__PURE__ */ jsxs("div", {
 											className: "flex items-center gap-1.5",
 											children: [/* @__PURE__ */ jsx("button", {
 												type: "button",
 												onClick: () => handleDeleteSlide(slide.id),
-												className: "px-3 py-2 bg-red-700 hover:bg-red-600 text-white text-xs font-mono rounded-sm cursor-pointer",
+												className: "px-3 py-2 bg-[#DC1F26] hover:bg-[#B91C1C] text-white text-xs font-bold rounded-lg cursor-pointer transition-colors",
 												children: "Confirm Delete"
 											}), /* @__PURE__ */ jsx("button", {
 												type: "button",
 												onClick: () => setPendingDeleteId(null),
-												className: "px-2.5 py-2 bg-[#161c24] border border-[#263140] text-[#9ca3af] hover:text-white text-xs font-mono rounded-sm cursor-pointer",
+												className: "px-2.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-lg cursor-pointer transition-colors",
 												children: "Cancel"
 											})]
 										}) : /* @__PURE__ */ jsxs("button", {
 											type: "button",
 											onClick: () => setPendingDeleteId(slide.id),
-											className: "px-3 py-2 bg-[#161c24] border border-[#263140] hover:border-red-500/60 text-[#9ca3af] hover:text-red-400 text-xs font-mono rounded-sm flex items-center gap-1.5 cursor-pointer",
+											className: "px-3 py-2 bg-red-50 border border-red-200 hover:bg-[#DC1F26] text-[#DC1F26] hover:text-white text-xs font-bold rounded-lg flex items-center gap-1.5 cursor-pointer transition-colors",
 											children: [/* @__PURE__ */ jsx(Trash2, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ jsx("span", { children: "Delete" })]
 										})
 									]
@@ -15528,11 +15843,11 @@ var HeroSliderManager = ({ slides, onRefreshSlides }) => {
 					}, slide.id);
 				})
 			}) : /* @__PURE__ */ jsx("div", {
-				className: "bg-[#101419] border border-[#202732] rounded-sm p-6",
+				className: "bg-white border border-slate-200 rounded-2xl p-6 shadow-xs",
 				children: /* @__PURE__ */ jsxs("div", {
 					className: "flex flex-col md:flex-row gap-6 items-center",
 					children: [/* @__PURE__ */ jsxs("div", {
-						className: "relative w-full md:w-64 aspect-[16/9] rounded-sm overflow-hidden border border-[#263140] shrink-0 bg-[#161b22]",
+						className: "relative w-full md:w-64 aspect-[16/9] rounded-xl overflow-hidden border border-slate-200 shrink-0 bg-[#F7F9FC]",
 						children: [/* @__PURE__ */ jsx("video", {
 							src: DEFAULT_HERO_VIDEO_URL,
 							controls: true,
@@ -15542,22 +15857,22 @@ var HeroSliderManager = ({ slides, onRefreshSlides }) => {
 							preload: "metadata",
 							className: "w-full h-full object-cover"
 						}), /* @__PURE__ */ jsxs("span", {
-							className: "absolute top-2 left-2 px-2 py-0.5 bg-[#0c0f12]/85 border border-[#c5a059]/50 text-[#c5a059] text-[10px] font-mono uppercase rounded-sm flex items-center gap-1 pointer-events-none",
+							className: "absolute top-2 left-2 px-2 py-0.5 bg-[#0D2558]/90 text-white text-[10px] font-bold uppercase rounded-md flex items-center gap-1 pointer-events-none",
 							children: [/* @__PURE__ */ jsx(Film, { className: "w-3 h-3" }), /* @__PURE__ */ jsx("span", { children: "Default Video" })]
 						})]
 					}), /* @__PURE__ */ jsxs("div", {
 						className: "flex-1 space-y-2",
 						children: [
 							/* @__PURE__ */ jsx("span", {
-								className: "text-[10px] font-mono uppercase tracking-[0.2em] text-[#c5a059]",
+								className: "text-[11px] font-bold uppercase tracking-[0.18em] text-[#DC1F26] block",
 								children: "Active Default Homepage Banner"
 							}),
 							/* @__PURE__ */ jsx("h3", {
-								className: "font-serif text-xl text-white",
+								className: "text-xl font-extrabold text-[#0D2558] tracking-tight",
 								children: DEFAULT_HERO_HEADING
 							}),
 							/* @__PURE__ */ jsx("p", {
-								className: "text-xs text-[#9ca3af] leading-relaxed",
+								className: "text-xs text-slate-600 leading-relaxed",
 								children: DEFAULT_HERO_DESCRIPTION
 							}),
 							/* @__PURE__ */ jsx("div", {
@@ -15565,7 +15880,7 @@ var HeroSliderManager = ({ slides, onRefreshSlides }) => {
 								children: /* @__PURE__ */ jsxs("button", {
 									type: "button",
 									onClick: handleOpenCreate,
-									className: "px-4 py-2 bg-[#c5a059] hover:bg-[#d4af5f] text-[#0c0f12] text-xs font-semibold uppercase tracking-wider rounded-sm inline-flex items-center gap-1.5 cursor-pointer",
+									className: "px-4 py-2.5 bg-[#DC1F26] hover:bg-[#B91C1C] text-white text-xs font-bold uppercase tracking-wider rounded-xl inline-flex items-center gap-1.5 cursor-pointer shadow-sm transition-colors",
 									children: [/* @__PURE__ */ jsx(Plus, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ jsx("span", { children: "Add Custom Image or Video Slide" })]
 								})
 							})
@@ -15777,74 +16092,84 @@ var AdminDashboard = ({ adminUser, onLogout, onViewProperty, properties, onRefre
 		return true;
 	});
 	return /* @__PURE__ */ jsxs("div", {
-		className: "max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8",
+		className: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-7",
 		children: [
 			/* @__PURE__ */ jsxs("div", {
-				className: "flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-[#202732]",
+				className: "bg-white border border-slate-200/90 rounded-2xl shadow-xs p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4",
 				children: [/* @__PURE__ */ jsxs("div", {
 					className: "flex items-center gap-4",
-					children: [/* @__PURE__ */ jsx("img", {
-						src: "/assets/aistudio/logo-builds_more_aa2f07ab.jpeg",
-						alt: "BUILDsmore Logo",
-						className: "w-12 h-12 rounded-sm object-cover border border-[#c5a059]/40 shadow-sm shrink-0"
+					children: [/* @__PURE__ */ jsx("div", {
+						className: "w-12 h-12 rounded-xl bg-[#0c0f12] p-0.5 border border-[#0D2558]/15 shadow-sm shrink-0 overflow-hidden",
+						children: /* @__PURE__ */ jsx("img", {
+							src: "/assets/aistudio/logo-builds_more_aa2f07ab.jpeg",
+							alt: "BUILDsmore Logo",
+							className: "w-full h-full rounded-[9px] object-cover"
+						})
 					}), /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsxs("div", {
-						className: "flex items-center gap-2",
+						className: "flex items-center flex-wrap gap-2.5",
 						children: [/* @__PURE__ */ jsx("h1", {
-							className: "font-serif text-2xl font-medium text-white",
+							className: "text-xl sm:text-2xl font-extrabold tracking-tight text-[#0D2558]",
 							children: "BUILDsmore Admin Console"
 						}), /* @__PURE__ */ jsx("span", {
-							className: "text-[10px] px-2 py-0.5 bg-[#c5a059]/15 text-[#c5a059] border border-[#c5a059]/30 rounded-sm font-mono uppercase",
+							className: "text-[10px] px-2.5 py-0.5 bg-[#0D2558]/8 text-[#163B8C] border border-[#0D2558]/20 rounded-full font-bold uppercase tracking-wider",
 							children: adminUser.role
 						})]
 					}), /* @__PURE__ */ jsxs("p", {
-						className: "text-xs text-[#8a909a] font-mono mt-0.5",
+						className: "text-xs text-slate-500 mt-1",
 						children: [
 							"Signed in as ",
-							adminUser.name,
+							/* @__PURE__ */ jsx("span", {
+								className: "font-semibold text-[#0D2558]",
+								children: adminUser.name
+							}),
 							" (",
 							adminUser.email,
-							") · Concierge Hotline: 9779878303"
+							") · Concierge Hotline: ",
+							/* @__PURE__ */ jsx("span", {
+								className: "font-semibold text-[#163B8C]",
+								children: "9779878303"
+							})
 						]
 					})] })]
 				}), /* @__PURE__ */ jsxs("div", {
-					className: "flex items-center gap-3",
+					className: "flex items-center gap-2.5 w-full sm:w-auto",
 					children: [/* @__PURE__ */ jsxs("button", {
 						onClick: () => setIsCreatingProperty(true),
-						className: "px-4 py-2 bg-[#c5a059] hover:bg-[#d4af5f] text-[#0c0f12] text-xs uppercase font-semibold tracking-wider rounded-sm flex items-center gap-1.5 cursor-pointer shadow-md shrink-0",
+						className: "flex-1 sm:flex-none px-4 py-2.5 bg-[#DC1F26] hover:bg-[#B91C1C] text-white text-xs uppercase font-bold tracking-wider rounded-xl flex items-center justify-center gap-1.5 cursor-pointer shadow-sm shadow-[#DC1F26]/20 transition-colors shrink-0",
 						children: [/* @__PURE__ */ jsx(Plus, { className: "w-4 h-4" }), /* @__PURE__ */ jsx("span", { children: "New Property" })]
 					}), /* @__PURE__ */ jsxs("button", {
 						onClick: onLogout,
-						className: "px-3 py-2 bg-[#14181d] border border-[#242b35] hover:border-red-500/50 text-[#9ca3af] hover:text-red-400 text-xs font-mono rounded-sm flex items-center gap-1.5 cursor-pointer transition-colors shrink-0",
+						className: "px-3.5 py-2.5 bg-white border border-slate-200 hover:border-[#DC1F26]/40 hover:bg-red-50 text-slate-600 hover:text-[#DC1F26] text-xs font-semibold rounded-xl flex items-center gap-1.5 cursor-pointer transition-colors shrink-0",
 						children: [/* @__PURE__ */ jsx(LogOut, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ jsx("span", { children: "Sign Out" })]
 					})]
 				})]
 			}),
 			apiError && /* @__PURE__ */ jsxs("div", {
-				className: "p-3.5 bg-red-950/60 border border-red-700/80 text-red-100 text-xs font-mono rounded-sm flex items-center justify-between gap-3",
+				className: "p-4 bg-red-50 border border-red-200 text-red-800 text-xs font-medium rounded-xl flex items-center justify-between gap-3 shadow-xs",
 				children: [/* @__PURE__ */ jsxs("div", {
-					className: "flex items-center gap-2",
-					children: [/* @__PURE__ */ jsx(AlertCircle, { className: "w-4 h-4 text-red-400 shrink-0" }), /* @__PURE__ */ jsx("span", { children: apiError })]
+					className: "flex items-center gap-2.5",
+					children: [/* @__PURE__ */ jsx(AlertCircle, { className: "w-4 h-4 text-[#DC1F26] shrink-0" }), /* @__PURE__ */ jsx("span", { children: apiError })]
 				}), /* @__PURE__ */ jsx("button", {
 					type: "button",
 					onClick: () => setApiError(null),
-					className: "text-red-300 hover:text-white uppercase cursor-pointer",
+					className: "text-[#DC1F26] hover:text-[#B91C1C] font-bold uppercase text-[11px] cursor-pointer",
 					children: "Dismiss"
 				})]
 			}),
 			!apiError && apiSuccess && /* @__PURE__ */ jsxs("div", {
-				className: "p-3 bg-emerald-950/50 border border-emerald-700/70 text-emerald-200 text-xs font-mono rounded-sm flex items-center gap-2",
-				children: [/* @__PURE__ */ jsx(CheckCircle, { className: "w-4 h-4 text-emerald-400 shrink-0" }), /* @__PURE__ */ jsx("span", { children: apiSuccess })]
+				className: "p-3.5 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium rounded-xl flex items-center gap-2.5 shadow-xs",
+				children: [/* @__PURE__ */ jsx(CheckCircle, { className: "w-4 h-4 text-emerald-600 shrink-0" }), /* @__PURE__ */ jsx("span", { children: apiSuccess })]
 			}),
 			/* @__PURE__ */ jsxs("nav", {
 				"aria-label": "Admin Console Sections",
-				className: "relative flex items-center gap-1.5 border-b border-[#202732]",
+				className: "relative flex items-center gap-1.5 bg-white border border-slate-200 rounded-2xl px-2 pt-2 pb-1 shadow-xs",
 				children: [
 					hasTabOverflow && /* @__PURE__ */ jsx("button", {
 						type: "button",
 						onClick: () => scrollTabsBy(-280),
 						"aria-label": "Scroll admin tabs left",
 						disabled: !canScrollTabsLeft,
-						className: `shrink-0 flex items-center justify-center w-8 h-8 mb-1 rounded-sm bg-[#12161d] border border-[#222a36] text-[#c5a059] transition-all cursor-pointer z-10 ${canScrollTabsLeft ? "hover:border-[#c5a059] hover:bg-[#181f2a] opacity-100 shadow-sm" : "opacity-25 pointer-events-none"}`,
+						className: `shrink-0 flex items-center justify-center w-8 h-8 mb-1 rounded-xl bg-[#F7F9FC] border border-slate-200 text-[#0D2558] transition-all cursor-pointer z-10 ${canScrollTabsLeft ? "hover:border-[#0D2558] hover:bg-[#0D2558] hover:text-white opacity-100 shadow-xs" : "opacity-30 pointer-events-none"}`,
 						children: /* @__PURE__ */ jsx(ChevronLeft, { className: "w-4 h-4" })
 					}),
 					/* @__PURE__ */ jsxs("div", {
@@ -15852,12 +16177,12 @@ var AdminDashboard = ({ adminUser, onLogout, onViewProperty, properties, onRefre
 						children: [
 							canScrollTabsLeft && /* @__PURE__ */ jsx("div", {
 								"aria-hidden": "true",
-								className: "pointer-events-none absolute left-0 top-0 bottom-1 w-8 sm:w-12 bg-gradient-to-r from-[#0c0f12] via-[#0c0f12]/85 to-transparent z-[5]"
+								className: "pointer-events-none absolute left-0 top-0 bottom-1 w-8 sm:w-12 bg-gradient-to-r from-white via-white/90 to-transparent z-[5]"
 							}),
 							/* @__PURE__ */ jsxs("div", {
 								ref: tabsScrollRef,
 								onScroll: updateTabScrollability,
-								className: "flex items-center gap-1.5 overflow-x-auto overflow-y-hidden flex-nowrap scroll-smooth touch-pan-x admin-tabs-scrollbar text-xs font-mono uppercase pb-1",
+								className: "flex items-center gap-1 overflow-x-auto overflow-y-hidden flex-nowrap scroll-smooth touch-pan-x admin-tabs-scrollbar text-xs font-semibold pb-1.5",
 								children: [[
 									{
 										id: "properties",
@@ -15921,19 +16246,19 @@ var AdminDashboard = ({ adminUser, onLogout, onViewProperty, properties, onRefre
 										},
 										onClick: () => setLocalActiveTab(tab.id),
 										"aria-current": isActive ? "page" : void 0,
-										className: `flex items-center gap-2 py-3 px-4 border-b-2 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${isActive ? "border-[#c5a059] text-[#c5a059] font-bold bg-[#141922]" : "border-transparent text-[#8a909a] hover:text-[#f7f5f2]"}`,
-										children: [/* @__PURE__ */ jsx(Icon, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ jsx("span", { children: tab.label })]
+										className: `flex items-center gap-2 py-2.5 px-3.5 rounded-xl border transition-all cursor-pointer whitespace-nowrap shrink-0 ${isActive ? "bg-[#0D2558] text-white border-[#0D2558] font-bold shadow-sm shadow-[#0D2558]/15" : "bg-transparent border-transparent text-slate-600 hover:text-[#0D2558] hover:bg-[#F7F9FC]"}`,
+										children: [/* @__PURE__ */ jsx(Icon, { className: `w-4 h-4 shrink-0 ${isActive ? "text-[#FCA5A5]" : "text-[#163B8C]"}` }), /* @__PURE__ */ jsx("span", { children: tab.label })]
 									}, tab.id);
 								}), /* @__PURE__ */ jsxs("button", {
 									type: "button",
 									onClick: () => setIsCreatingProperty(true),
-									className: "ml-2 my-1.5 px-3.5 py-1.5 bg-[#c5a059] hover:bg-[#d4af5f] text-[#0c0f12] text-xs font-semibold uppercase tracking-wider rounded-sm flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 transition-colors shadow-sm",
+									className: "ml-2 px-3.5 py-2 bg-[#DC1F26] hover:bg-[#B91C1C] text-white text-xs font-bold uppercase tracking-wider rounded-xl flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 transition-colors shadow-xs",
 									children: [/* @__PURE__ */ jsx(Plus, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ jsx("span", { children: "Add New Property" })]
 								})]
 							}),
 							canScrollTabsRight && /* @__PURE__ */ jsx("div", {
 								"aria-hidden": "true",
-								className: "pointer-events-none absolute right-0 top-0 bottom-1 w-8 sm:w-12 bg-gradient-to-l from-[#0c0f12] via-[#0c0f12]/85 to-transparent z-[5]"
+								className: "pointer-events-none absolute right-0 top-0 bottom-1 w-8 sm:w-12 bg-gradient-to-l from-white via-white/90 to-transparent z-[5]"
 							})
 						]
 					}),
@@ -15942,29 +16267,29 @@ var AdminDashboard = ({ adminUser, onLogout, onViewProperty, properties, onRefre
 						onClick: () => scrollTabsBy(280),
 						"aria-label": "Scroll admin tabs right",
 						disabled: !canScrollTabsRight,
-						className: `shrink-0 flex items-center justify-center w-8 h-8 mb-1 rounded-sm bg-[#12161d] border border-[#222a36] text-[#c5a059] transition-all cursor-pointer z-10 ${canScrollTabsRight ? "hover:border-[#c5a059] hover:bg-[#181f2a] opacity-100 shadow-sm" : "opacity-25 pointer-events-none"}`,
+						className: `shrink-0 flex items-center justify-center w-8 h-8 mb-1 rounded-xl bg-[#F7F9FC] border border-slate-200 text-[#0D2558] transition-all cursor-pointer z-10 ${canScrollTabsRight ? "hover:border-[#0D2558] hover:bg-[#0D2558] hover:text-white opacity-100 shadow-xs" : "opacity-30 pointer-events-none"}`,
 						children: /* @__PURE__ */ jsx(ChevronRight, { className: "w-4 h-4" })
 					})
 				]
 			}),
 			activeTab === "overview" && /* @__PURE__ */ jsxs("div", {
-				className: "space-y-8",
+				className: "space-y-6",
 				children: [/* @__PURE__ */ jsxs("div", {
-					className: "grid grid-cols-2 md:grid-cols-4 gap-4 font-mono",
+					className: "grid grid-cols-2 md:grid-cols-4 gap-4",
 					children: [
 						/* @__PURE__ */ jsxs("div", {
-							className: "p-5 bg-[#101419] border border-[#202732] rounded-sm",
+							className: "p-5 bg-white border border-slate-200 rounded-2xl shadow-xs",
 							children: [
 								/* @__PURE__ */ jsx("span", {
-									className: "text-[10px] uppercase tracking-wider text-[#8a909a] block",
+									className: "text-[11px] font-bold uppercase tracking-wider text-slate-500 block",
 									children: "Total Registry Holdings"
 								}),
 								/* @__PURE__ */ jsx("span", {
-									className: "text-2xl sm:text-3xl font-bold text-white mt-1 block",
+									className: "text-2xl sm:text-3xl font-extrabold text-[#0D2558] mt-1.5 block tabular-nums",
 									children: stats.totalProperties
 								}),
 								/* @__PURE__ */ jsxs("span", {
-									className: "text-[11px] text-[#737a85] mt-1 block",
+									className: "text-xs text-slate-500 mt-1 block",
 									children: [
 										stats.publishedProperties,
 										" Published · ",
@@ -15975,48 +16300,48 @@ var AdminDashboard = ({ adminUser, onLogout, onViewProperty, properties, onRefre
 							]
 						}),
 						/* @__PURE__ */ jsxs("div", {
-							className: "p-5 bg-[#101419] border border-[#202732] rounded-sm",
+							className: "p-5 bg-white border border-slate-200 rounded-2xl shadow-xs",
 							children: [
 								/* @__PURE__ */ jsx("span", {
-									className: "text-[10px] uppercase tracking-wider text-[#8a909a] block",
+									className: "text-[11px] font-bold uppercase tracking-wider text-slate-500 block",
 									children: "WordPress Imported"
 								}),
 								/* @__PURE__ */ jsx("span", {
-									className: "text-2xl sm:text-3xl font-bold text-[#c5a059] mt-1 block",
+									className: "text-2xl sm:text-3xl font-extrabold text-[#163B8C] mt-1.5 block tabular-nums",
 									children: stats.importedProperties
 								}),
 								/* @__PURE__ */ jsxs("span", {
-									className: "text-[11px] text-[#737a85] mt-1 block",
+									className: "text-xs text-slate-500 mt-1 block",
 									children: [stats.connectedWordpressSites, " Connected WP Sites"]
 								})
 							]
 						}),
 						/* @__PURE__ */ jsxs("div", {
-							className: "p-5 bg-[#101419] border border-[#202732] rounded-sm",
+							className: "p-5 bg-white border border-slate-200 rounded-2xl shadow-xs",
 							children: [
 								/* @__PURE__ */ jsx("span", {
-									className: "text-[10px] uppercase tracking-wider text-[#8a909a] block",
+									className: "text-[11px] font-bold uppercase tracking-wider text-slate-500 block",
 									children: "Client Inquiries"
 								}),
 								/* @__PURE__ */ jsx("span", {
-									className: "text-2xl sm:text-3xl font-bold text-white mt-1 block",
+									className: "text-2xl sm:text-3xl font-extrabold text-[#0D2558] mt-1.5 block tabular-nums",
 									children: stats.totalInquiries
 								}),
 								/* @__PURE__ */ jsxs("span", {
-									className: "text-[11px] text-emerald-400 mt-1 block",
+									className: "text-xs font-semibold text-emerald-600 mt-1 block",
 									children: [stats.newInquiriesCount, " Actionable New Leads"]
 								})
 							]
 						}),
 						/* @__PURE__ */ jsxs("div", {
-							className: "p-5 bg-[#101419] border border-[#202732] rounded-sm",
+							className: "p-5 bg-white border border-slate-200 rounded-2xl shadow-xs",
 							children: [
 								/* @__PURE__ */ jsx("span", {
-									className: "text-[10px] uppercase tracking-wider text-[#8a909a] block",
+									className: "text-[11px] font-bold uppercase tracking-wider text-slate-500 block",
 									children: "Estimated Portfolio Value"
 								}),
 								/* @__PURE__ */ jsxs("span", {
-									className: "text-xl sm:text-2xl font-bold text-white mt-1 block tabular-nums",
+									className: "text-xl sm:text-2xl font-extrabold text-[#DC1F26] mt-1.5 block tabular-nums",
 									children: [
 										"₹",
 										((stats.portfolioValueINR ?? stats.portfolioValueUSD * 86.5) / 1e7).toFixed(1),
@@ -16024,20 +16349,20 @@ var AdminDashboard = ({ adminUser, onLogout, onViewProperty, properties, onRefre
 									]
 								}),
 								/* @__PURE__ */ jsx("span", {
-									className: "text-[11px] text-[#737a85] mt-1 block",
+									className: "text-xs text-slate-500 mt-1 block",
 									children: "Aggregated Active Valuation"
 								})
 							]
 						})
 					]
 				}), /* @__PURE__ */ jsxs("div", {
-					className: "bg-[#101419] border border-[#202732] p-6 rounded-sm space-y-4",
+					className: "bg-white border border-slate-200 p-6 rounded-2xl shadow-xs space-y-4",
 					children: [/* @__PURE__ */ jsxs("div", {
-						className: "flex items-center justify-between pb-3 border-b border-[#1f2631]",
+						className: "flex items-center justify-between pb-3.5 border-b border-slate-200",
 						children: [/* @__PURE__ */ jsxs("div", {
-							className: "flex items-center gap-2",
-							children: [/* @__PURE__ */ jsx(MessageSquare, { className: "w-4 h-4 text-[#c5a059]" }), /* @__PURE__ */ jsx("h3", {
-								className: "font-serif text-lg font-medium text-white",
+							className: "flex items-center gap-2.5",
+							children: [/* @__PURE__ */ jsx(MessageSquare, { className: "w-4 h-4 text-[#DC1F26]" }), /* @__PURE__ */ jsx("h3", {
+								className: "text-lg font-bold text-[#0D2558]",
 								children: "Recent High-Value Inquiries"
 							})]
 						}), /* @__PURE__ */ jsxs(AppLink, {
@@ -16047,7 +16372,7 @@ var AdminDashboard = ({ adminUser, onLogout, onViewProperty, properties, onRefre
 								onNavigate?.(dest);
 							},
 							onClick: () => setLocalActiveTab("inquiries"),
-							className: "text-xs text-[#c5a059] hover:underline font-mono cursor-pointer",
+							className: "text-xs font-bold text-[#163B8C] hover:text-[#DC1F26] hover:underline cursor-pointer",
 							children: [
 								"View CRM (",
 								inquiries.length,
@@ -16055,19 +16380,19 @@ var AdminDashboard = ({ adminUser, onLogout, onViewProperty, properties, onRefre
 							]
 						})]
 					}), /* @__PURE__ */ jsx("div", {
-						className: "divide-y divide-[#1c232d]",
+						className: "divide-y divide-slate-100",
 						children: inquiries.slice(0, 4).map((inq) => /* @__PURE__ */ jsxs("div", {
-							className: "py-3 flex items-start justify-between gap-4 text-xs",
+							className: "py-3.5 flex items-start justify-between gap-4 text-xs",
 							children: [/* @__PURE__ */ jsxs("div", { children: [
 								/* @__PURE__ */ jsxs("div", {
-									className: "flex items-center gap-2",
+									className: "flex items-center flex-wrap gap-2",
 									children: [
 										/* @__PURE__ */ jsx("span", {
-											className: "font-semibold text-white",
+											className: "font-bold text-[#0D2558] text-sm",
 											children: inq.clientName
 										}),
 										/* @__PURE__ */ jsxs("span", {
-											className: "text-[#8a909a] font-mono",
+											className: "text-slate-500",
 											children: [
 												"(",
 												inq.email,
@@ -16075,13 +16400,13 @@ var AdminDashboard = ({ adminUser, onLogout, onViewProperty, properties, onRefre
 											]
 										}),
 										/* @__PURE__ */ jsx("span", {
-											className: `text-[10px] font-mono px-2 py-0.2 rounded-sm ${inq.status === "New" ? "bg-emerald-950 text-emerald-300" : "bg-[#181f2a] text-[#9ca3af]"}`,
+											className: `text-[10px] font-bold px-2 py-0.5 rounded-full uppercase ${inq.status === "New" ? "bg-emerald-50 text-emerald-700 border border-emerald-200" : "bg-slate-100 text-slate-600 border border-slate-200"}`,
 											children: inq.status
 										})
 									]
 								}),
 								/* @__PURE__ */ jsxs("p", {
-									className: "text-[#cbd5e1] mt-1 line-clamp-1 italic",
+									className: "text-slate-600 mt-1 line-clamp-1 italic",
 									children: [
 										"\"",
 										inq.message,
@@ -16089,10 +16414,13 @@ var AdminDashboard = ({ adminUser, onLogout, onViewProperty, properties, onRefre
 									]
 								}),
 								/* @__PURE__ */ jsxs("span", {
-									className: "text-[11px] text-[#737a85] font-mono mt-0.5 block",
+									className: "text-[11px] text-slate-500 mt-1 block",
 									children: [
 										"Target: ",
-										inq.propertyTitle || "General Advisory",
+										/* @__PURE__ */ jsx("span", {
+											className: "font-medium text-[#0D2558]",
+											children: inq.propertyTitle || "General Advisory"
+										}),
 										" · ",
 										new Date(inq.createdAt).toLocaleDateString()
 									]
@@ -16103,7 +16431,7 @@ var AdminDashboard = ({ adminUser, onLogout, onViewProperty, properties, onRefre
 									setInquiryNotes(inq.notes || "");
 									navigateToTab("inquiries");
 								},
-								className: "px-3 py-1 bg-[#161c24] hover:bg-[#c5a059] hover:text-[#0c0f12] text-white rounded-sm font-mono text-[11px] cursor-pointer shrink-0 transition-colors",
+								className: "px-3.5 py-1.5 bg-[#F7F9FC] border border-slate-200 hover:bg-[#0D2558] hover:border-[#0D2558] hover:text-white text-[#0D2558] rounded-lg font-semibold text-xs cursor-pointer shrink-0 transition-colors",
 								children: "Manage"
 							})]
 						}, inq.id))
@@ -16111,24 +16439,24 @@ var AdminDashboard = ({ adminUser, onLogout, onViewProperty, properties, onRefre
 				})]
 			}),
 			activeTab === "properties" && /* @__PURE__ */ jsxs("div", {
-				className: "space-y-6",
+				className: "space-y-5",
 				children: [/* @__PURE__ */ jsxs("div", {
-					className: "flex flex-col sm:flex-row items-center justify-between gap-4 bg-[#101419] border border-[#202732] p-4 rounded-sm text-xs",
+					className: "flex flex-col sm:flex-row items-center justify-between gap-3 bg-white border border-slate-200 p-4 rounded-2xl shadow-xs text-xs",
 					children: [/* @__PURE__ */ jsxs("div", {
 						className: "relative w-full sm:w-80",
-						children: [/* @__PURE__ */ jsx(Search, { className: "w-3.5 h-3.5 text-[#64748b] absolute left-3 top-1/2 -translate-y-1/2" }), /* @__PURE__ */ jsx("input", {
+						children: [/* @__PURE__ */ jsx(Search, { className: "w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" }), /* @__PURE__ */ jsx("input", {
 							type: "text",
 							value: propertySearch,
 							onChange: (e) => setPropertySearch(e.target.value),
 							placeholder: "Search title, city, ID...",
-							className: "w-full bg-[#161b22] border border-[#283241] rounded-sm pl-9 pr-3 py-1.5 text-white focus:outline-none"
+							className: "w-full bg-[#F7F9FC] border border-slate-200 focus:border-[#163B8C] focus:bg-white rounded-xl pl-10 pr-3.5 py-2 text-[#0D2558] placeholder:text-slate-400 focus:outline-none transition-colors"
 						})]
 					}), /* @__PURE__ */ jsxs("div", {
-						className: "flex items-center gap-3 w-full sm:w-auto",
+						className: "flex items-center gap-2.5 w-full sm:w-auto",
 						children: [/* @__PURE__ */ jsxs("select", {
 							value: propertyCategoryFilter,
 							onChange: (e) => setPropertyCategoryFilter(e.target.value),
-							className: "bg-[#161b22] border border-[#283241] rounded-sm px-3 py-1.5 text-white focus:outline-none cursor-pointer",
+							className: "flex-1 sm:flex-none bg-[#F7F9FC] border border-slate-200 focus:border-[#163B8C] rounded-xl px-3.5 py-2 text-[#0D2558] font-medium focus:outline-none cursor-pointer",
 							children: [
 								/* @__PURE__ */ jsx("option", {
 									value: "All",
@@ -16154,7 +16482,7 @@ var AdminDashboard = ({ adminUser, onLogout, onViewProperty, properties, onRefre
 						}), /* @__PURE__ */ jsxs("select", {
 							value: propertyStatusFilter,
 							onChange: (e) => setPropertyStatusFilter(e.target.value),
-							className: "bg-[#161b22] border border-[#283241] rounded-sm px-3 py-1.5 text-white focus:outline-none cursor-pointer",
+							className: "flex-1 sm:flex-none bg-[#F7F9FC] border border-slate-200 focus:border-[#163B8C] rounded-xl px-3.5 py-2 text-[#0D2558] font-medium focus:outline-none cursor-pointer",
 							children: [
 								/* @__PURE__ */ jsx("option", {
 									value: "All",
@@ -16180,50 +16508,50 @@ var AdminDashboard = ({ adminUser, onLogout, onViewProperty, properties, onRefre
 						})]
 					})]
 				}), /* @__PURE__ */ jsx("div", {
-					className: "bg-[#101419] border border-[#202732] rounded-sm overflow-hidden shadow-xl",
+					className: "bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs",
 					children: /* @__PURE__ */ jsx("div", {
 						className: "overflow-x-auto",
 						children: /* @__PURE__ */ jsxs("table", {
-							className: "w-full text-left text-xs font-mono",
+							className: "w-full text-left text-xs",
 							children: [/* @__PURE__ */ jsx("thead", { children: /* @__PURE__ */ jsxs("tr", {
-								className: "bg-[#141922] border-b border-[#202732] text-[#8a909a] uppercase text-[10px]",
+								className: "bg-[#F7F9FC] border-b border-slate-200 text-slate-500 uppercase text-[11px] font-bold tracking-wider",
 								children: [
 									/* @__PURE__ */ jsx("th", {
-										className: "py-3 px-4",
+										className: "py-3.5 px-5",
 										children: "Estate"
 									}),
 									/* @__PURE__ */ jsx("th", {
-										className: "py-3 px-3",
+										className: "py-3.5 px-3",
 										children: "Category"
 									}),
 									/* @__PURE__ */ jsx("th", {
-										className: "py-3 px-3",
+										className: "py-3.5 px-3",
 										children: "Asking Price"
 									}),
 									/* @__PURE__ */ jsx("th", {
-										className: "py-3 px-3",
+										className: "py-3.5 px-3",
 										children: "Location"
 									}),
 									/* @__PURE__ */ jsx("th", {
-										className: "py-3 px-3",
+										className: "py-3.5 px-3",
 										children: "Source"
 									}),
 									/* @__PURE__ */ jsx("th", {
-										className: "py-3 px-3",
+										className: "py-3.5 px-3",
 										children: "Status"
 									}),
 									/* @__PURE__ */ jsx("th", {
-										className: "py-3 px-4 text-right",
+										className: "py-3.5 px-5 text-right",
 										children: "Actions"
 									})
 								]
 							}) }), /* @__PURE__ */ jsx("tbody", {
-								className: "divide-y divide-[#18202b] text-[#cbd5e1]",
+								className: "divide-y divide-slate-100 text-slate-700",
 								children: filteredProperties.map((p) => /* @__PURE__ */ jsxs("tr", {
-									className: "hover:bg-[#141a23] transition-colors",
+									className: "hover:bg-[#F7F9FC]/80 transition-colors",
 									children: [
 										/* @__PURE__ */ jsx("td", {
-											className: "py-3 px-4",
+											className: "py-3.5 px-5",
 											children: /* @__PURE__ */ jsxs("div", {
 												className: "flex items-center gap-3",
 												children: [(() => {
@@ -16231,26 +16559,26 @@ var AdminDashboard = ({ adminUser, onLogout, onViewProperty, properties, onRefre
 													return primaryImg.url ? /* @__PURE__ */ jsx("img", {
 														src: primaryImg.url,
 														alt: p.title,
-														className: `w-10 h-10 rounded-sm shrink-0 ${primaryImg.isLogo ? "object-contain p-1 bg-[#0b0f14] border border-[#242c38]" : "object-cover bg-[#161c24]"}`
+														className: `w-11 h-11 rounded-xl shrink-0 border border-slate-200 ${primaryImg.isLogo ? "object-contain p-1 bg-slate-50" : "object-cover bg-slate-100"}`
 													}) : /* @__PURE__ */ jsx("div", {
-														className: "w-10 h-10 rounded-sm bg-[#161c24] flex items-center justify-center text-[#c5a059] font-serif text-xs font-bold shrink-0",
+														className: "w-11 h-11 rounded-xl bg-[#0D2558]/10 text-[#0D2558] flex items-center justify-center font-bold text-sm shrink-0",
 														children: "B"
 													});
 												})(), /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("span", {
-													className: "font-serif text-sm font-medium text-white block",
+													className: "text-sm font-bold text-[#0D2558] block",
 													children: p.title
 												}), /* @__PURE__ */ jsxs("span", {
-													className: "text-[10px] text-[#737a85] font-mono",
+													className: "text-[11px] text-slate-500",
 													children: [p.bedrooms > 0 ? `${p.bedrooms} Beds · ` : "", p.interiorAreaSqFt ? `${p.interiorAreaSqFt.toLocaleString()} sq ft` : ""]
 												})] })]
 											})
 										}),
 										/* @__PURE__ */ jsx("td", {
-											className: "py-3 px-3 text-[#d1d5db]",
+											className: "py-3.5 px-3 font-medium text-slate-700",
 											children: p.category
 										}),
 										/* @__PURE__ */ jsxs("td", {
-											className: "py-3 px-3 text-[#c5a059] font-bold tabular-nums",
+											className: "py-3.5 px-3 text-[#0D2558] font-bold tabular-nums",
 											children: [
 												p.currency,
 												" ",
@@ -16258,7 +16586,7 @@ var AdminDashboard = ({ adminUser, onLogout, onViewProperty, properties, onRefre
 											]
 										}),
 										/* @__PURE__ */ jsxs("td", {
-											className: "py-3 px-3 text-[#9ca3af]",
+											className: "py-3.5 px-3 text-slate-600",
 											children: [
 												p.city,
 												", ",
@@ -16266,28 +16594,28 @@ var AdminDashboard = ({ adminUser, onLogout, onViewProperty, properties, onRefre
 											]
 										}),
 										/* @__PURE__ */ jsx("td", {
-											className: "py-3 px-3",
+											className: "py-3.5 px-3",
 											children: /* @__PURE__ */ jsx("span", {
-												className: `text-[10px] px-1.5 py-0.5 rounded-sm uppercase ${p.source.type === "wordpress" ? "bg-blue-950 text-blue-300" : p.source.type === "csv" ? "bg-purple-950 text-purple-300" : "bg-[#1e2531] text-[#9ca3af]"}`,
+												className: `text-[10px] font-bold px-2 py-0.5 rounded-full uppercase border ${p.source.type === "wordpress" ? "bg-blue-50 text-[#163B8C] border-blue-200" : p.source.type === "csv" ? "bg-purple-50 text-purple-700 border-purple-200" : "bg-slate-100 text-slate-600 border-slate-200"}`,
 												children: p.source.type
 											})
 										}),
 										/* @__PURE__ */ jsx("td", {
-											className: "py-3 px-3",
+											className: "py-3.5 px-3",
 											children: /* @__PURE__ */ jsx("button", {
 												onClick: () => handleTogglePublish(p.id),
-												className: `text-[10px] font-mono px-2 py-0.5 rounded-sm cursor-pointer uppercase ${p.status === "Published" ? "bg-emerald-950 text-emerald-300 border border-emerald-800" : "bg-amber-950 text-amber-300 border border-amber-800"}`,
+												className: `text-[10px] font-bold px-2.5 py-1 rounded-full cursor-pointer uppercase border transition-colors ${p.status === "Published" ? "bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100" : "bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-100"}`,
 												children: p.status
 											})
 										}),
 										/* @__PURE__ */ jsx("td", {
-											className: "py-3 px-4 text-right",
+											className: "py-3.5 px-5 text-right",
 											children: /* @__PURE__ */ jsxs("div", {
-												className: "inline-flex items-center gap-2",
+												className: "inline-flex items-center gap-1.5",
 												children: [
 													/* @__PURE__ */ jsx("button", {
 														onClick: () => onViewProperty(p),
-														className: "p-1.5 bg-[#181f2a] hover:bg-[#c5a059] hover:text-[#0c0f12] text-[#cbd5e1] rounded-sm cursor-pointer",
+														className: "p-2 bg-[#F7F9FC] border border-slate-200 hover:bg-[#0D2558] hover:border-[#0D2558] hover:text-white text-[#0D2558] rounded-lg cursor-pointer transition-colors",
 														title: "Inspect Live",
 														children: /* @__PURE__ */ jsx(ExternalLink, { className: "w-3.5 h-3.5" })
 													}),
@@ -16296,7 +16624,7 @@ var AdminDashboard = ({ adminUser, onLogout, onViewProperty, properties, onRefre
 															setEditingInitialTab("media");
 															setEditingProperty(p);
 														},
-														className: "p-1.5 bg-[#181f2a] hover:bg-[#c5a059] hover:text-[#0c0f12] text-[#cbd5e1] rounded-sm cursor-pointer",
+														className: "p-2 bg-[#F7F9FC] border border-slate-200 hover:bg-[#163B8C] hover:border-[#163B8C] hover:text-white text-[#163B8C] rounded-lg cursor-pointer transition-colors",
 														title: "Upload / Change Main Image",
 														children: /* @__PURE__ */ jsx(Image, { className: "w-3.5 h-3.5" })
 													}),
@@ -16305,13 +16633,13 @@ var AdminDashboard = ({ adminUser, onLogout, onViewProperty, properties, onRefre
 															setEditingInitialTab("basics");
 															setEditingProperty(p);
 														},
-														className: "p-1.5 bg-[#181f2a] hover:bg-[#c5a059] hover:text-[#0c0f12] text-[#cbd5e1] rounded-sm cursor-pointer",
+														className: "p-2 bg-[#F7F9FC] border border-slate-200 hover:bg-[#0D2558] hover:border-[#0D2558] hover:text-white text-[#0D2558] rounded-lg cursor-pointer transition-colors",
 														title: "Edit",
 														children: /* @__PURE__ */ jsx(Edit, { className: "w-3.5 h-3.5" })
 													}),
 													/* @__PURE__ */ jsx("button", {
 														onClick: () => handleDeleteProperty(p.id, p.title),
-														className: "p-1.5 bg-[#181f2a] hover:bg-red-600 text-[#cbd5e1] hover:text-white rounded-sm cursor-pointer",
+														className: "p-2 bg-red-50 border border-red-200 hover:bg-[#DC1F26] hover:border-[#DC1F26] text-[#DC1F26] hover:text-white rounded-lg cursor-pointer transition-colors",
 														title: "Delete",
 														children: /* @__PURE__ */ jsx(Trash2, { className: "w-3.5 h-3.5" })
 													})
@@ -16326,24 +16654,24 @@ var AdminDashboard = ({ adminUser, onLogout, onViewProperty, properties, onRefre
 				})]
 			}),
 			activeTab === "inquiries" && /* @__PURE__ */ jsxs("div", {
-				className: "grid grid-cols-1 lg:grid-cols-12 gap-8 items-start",
+				className: "grid grid-cols-1 lg:grid-cols-12 gap-6 items-start",
 				children: [/* @__PURE__ */ jsxs("div", {
-					className: "lg:col-span-7 bg-[#101419] border border-[#202732] rounded-sm shadow-xl overflow-hidden",
+					className: "lg:col-span-7 bg-white border border-slate-200 rounded-2xl shadow-xs overflow-hidden",
 					children: [/* @__PURE__ */ jsxs("div", {
-						className: "p-4 bg-[#141922] border-b border-[#202732] flex items-center justify-between",
+						className: "px-5 py-4 bg-[#F7F9FC] border-b border-slate-200 flex items-center justify-between",
 						children: [/* @__PURE__ */ jsxs("h3", {
-							className: "font-serif text-base font-medium text-white",
+							className: "text-base font-bold text-[#0D2558]",
 							children: [
 								"Client Transmissions (",
 								inquiries.length,
 								")"
 							]
 						}), /* @__PURE__ */ jsxs("span", {
-							className: "text-xs text-[#8a909a] font-mono",
+							className: "text-xs font-semibold text-[#163B8C]",
 							children: [inquiries.filter((i) => i.status === "New").length, " Pending Review"]
 						})]
 					}), /* @__PURE__ */ jsx("div", {
-						className: "divide-y divide-[#18202b]",
+						className: "divide-y divide-slate-100",
 						children: inquiries.map((inq) => {
 							const isSelected = selectedInquiry?.id === inq.id;
 							return /* @__PURE__ */ jsx("div", {
@@ -16351,22 +16679,22 @@ var AdminDashboard = ({ adminUser, onLogout, onViewProperty, properties, onRefre
 									setSelectedInquiry(inq);
 									setInquiryNotes(inq.notes || "");
 								},
-								className: `p-4 transition-colors cursor-pointer text-xs ${isSelected ? "bg-[#18202b]" : "hover:bg-[#131821]"}`,
+								className: `p-4 transition-colors cursor-pointer text-xs border-l-4 ${isSelected ? "bg-[#EEF3FB] border-l-[#DC1F26]" : "border-l-transparent hover:bg-[#F7F9FC]"}`,
 								children: /* @__PURE__ */ jsxs("div", {
 									className: "flex items-start justify-between gap-3",
 									children: [/* @__PURE__ */ jsxs("div", { children: [
 										/* @__PURE__ */ jsxs("div", {
 											className: "flex items-center gap-2",
 											children: [/* @__PURE__ */ jsx("span", {
-												className: "font-semibold text-white font-serif text-sm",
+												className: "font-bold text-[#0D2558] text-sm",
 												children: inq.clientName
 											}), /* @__PURE__ */ jsx("span", {
-												className: `text-[10px] font-mono px-2 py-0.2 rounded-sm ${inq.status === "New" ? "bg-emerald-950 text-emerald-300" : inq.status === "In Negotiation" ? "bg-blue-950 text-blue-300" : "bg-[#1e2531] text-[#9ca3af]"}`,
+												className: `text-[10px] font-bold px-2 py-0.5 rounded-full uppercase border ${inq.status === "New" ? "bg-emerald-50 text-emerald-700 border-emerald-200" : inq.status === "In Negotiation" ? "bg-blue-50 text-[#163B8C] border-blue-200" : "bg-slate-100 text-slate-600 border-slate-200"}`,
 												children: inq.status
 											})]
 										}),
 										/* @__PURE__ */ jsxs("p", {
-											className: "text-[#8a909a] font-mono mt-0.5",
+											className: "text-slate-500 mt-0.5",
 											children: [
 												inq.email,
 												" · ",
@@ -16374,7 +16702,7 @@ var AdminDashboard = ({ adminUser, onLogout, onViewProperty, properties, onRefre
 											]
 										}),
 										/* @__PURE__ */ jsxs("p", {
-											className: "text-[#cbd5e1] mt-1 line-clamp-1 italic",
+											className: "text-slate-700 mt-1 line-clamp-1 italic",
 											children: [
 												"\"",
 												inq.message,
@@ -16382,7 +16710,7 @@ var AdminDashboard = ({ adminUser, onLogout, onViewProperty, properties, onRefre
 											]
 										})
 									] }), /* @__PURE__ */ jsx("span", {
-										className: "text-[10px] text-[#737a85] font-mono shrink-0",
+										className: "text-[11px] text-slate-400 shrink-0 tabular-nums",
 										children: new Date(inq.createdAt).toLocaleDateString()
 									})]
 								})
@@ -16390,49 +16718,55 @@ var AdminDashboard = ({ adminUser, onLogout, onViewProperty, properties, onRefre
 						})
 					})]
 				}), selectedInquiry ? /* @__PURE__ */ jsxs("div", {
-					className: "lg:col-span-5 bg-[#101419] border border-[#202732] p-6 rounded-sm space-y-6 shadow-xl",
+					className: "lg:col-span-5 bg-white border border-slate-200 p-6 rounded-2xl space-y-5 shadow-xs",
 					children: [/* @__PURE__ */ jsxs("div", {
-						className: "flex items-center justify-between pb-3 border-b border-[#202732]",
+						className: "flex items-center justify-between pb-3.5 border-b border-slate-200",
 						children: [/* @__PURE__ */ jsxs("h4", {
-							className: "font-serif text-lg font-medium text-white",
+							className: "text-lg font-bold text-[#0D2558]",
 							children: ["Lead Dossier: ", selectedInquiry.clientName]
 						}), /* @__PURE__ */ jsx("span", {
-							className: "text-xs font-mono text-[#c5a059]",
-							children: selectedInquiry.preferredContactMethod.toUpperCase()
+							className: "text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-red-50 text-[#DC1F26] border border-red-200",
+							children: selectedInquiry.preferredContactMethod
 						})]
 					}), /* @__PURE__ */ jsxs("div", {
-						className: "space-y-3 text-xs",
+						className: "space-y-4 text-xs",
 						children: [
 							/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("span", {
-								className: "text-[#737a85] font-mono uppercase block",
+								className: "text-[11px] font-bold text-slate-400 uppercase block",
 								children: "Target Property"
 							}), /* @__PURE__ */ jsx("span", {
-								className: "text-white font-serif text-sm",
+								className: "text-[#0D2558] font-bold text-sm",
 								children: selectedInquiry.propertyTitle || "General Advisory Mandate"
 							})] }),
 							/* @__PURE__ */ jsxs("div", {
-								className: "grid grid-cols-2 gap-3 font-mono",
-								children: [/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("span", {
-									className: "text-[#737a85] uppercase block",
-									children: "Budget Indication"
-								}), /* @__PURE__ */ jsx("span", {
-									className: "text-[#f7f5f2]",
-									children: selectedInquiry.investmentBudget || "Disclosed under NDA"
-								})] }), /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("span", {
-									className: "text-[#737a85] uppercase block",
-									children: "Scheduled Tour"
-								}), /* @__PURE__ */ jsx("span", {
-									className: "text-[#f7f5f2]",
-									children: selectedInquiry.scheduledTourDate || "Flexible"
-								})] })]
+								className: "grid grid-cols-2 gap-3",
+								children: [/* @__PURE__ */ jsxs("div", {
+									className: "bg-[#F7F9FC] p-3 rounded-xl border border-slate-200/80",
+									children: [/* @__PURE__ */ jsx("span", {
+										className: "text-[10px] font-bold text-slate-400 uppercase block",
+										children: "Budget Indication"
+									}), /* @__PURE__ */ jsx("span", {
+										className: "text-[#0D2558] font-semibold mt-0.5 block",
+										children: selectedInquiry.investmentBudget || "Disclosed under NDA"
+									})]
+								}), /* @__PURE__ */ jsxs("div", {
+									className: "bg-[#F7F9FC] p-3 rounded-xl border border-slate-200/80",
+									children: [/* @__PURE__ */ jsx("span", {
+										className: "text-[10px] font-bold text-slate-400 uppercase block",
+										children: "Scheduled Tour"
+									}), /* @__PURE__ */ jsx("span", {
+										className: "text-[#0D2558] font-semibold mt-0.5 block",
+										children: selectedInquiry.scheduledTourDate || "Flexible"
+									})]
+								})]
 							}),
 							/* @__PURE__ */ jsxs("div", {
-								className: "bg-[#141922] p-3 rounded-sm border border-[#202732]",
+								className: "bg-[#F7F9FC] p-4 rounded-xl border border-slate-200",
 								children: [/* @__PURE__ */ jsx("span", {
-									className: "text-[#737a85] font-mono uppercase block mb-1",
+									className: "text-[10px] font-bold text-slate-400 uppercase block mb-1",
 									children: "Confidential Message"
 								}), /* @__PURE__ */ jsxs("p", {
-									className: "text-[#f7f5f2] leading-relaxed italic",
+									className: "text-slate-700 leading-relaxed italic",
 									children: [
 										"\"",
 										selectedInquiry.message,
@@ -16441,12 +16775,12 @@ var AdminDashboard = ({ adminUser, onLogout, onViewProperty, properties, onRefre
 								})]
 							}),
 							/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("label", {
-								className: "text-[#737a85] font-mono uppercase block mb-1",
+								className: "text-[11px] font-bold text-slate-500 uppercase block mb-1.5",
 								children: "Update Status"
 							}), /* @__PURE__ */ jsxs("select", {
 								value: selectedInquiry.status,
 								onChange: (e) => handleUpdateInquiryStatus(selectedInquiry.id, e.target.value),
-								className: "w-full bg-[#161b22] border border-[#283241] rounded-sm px-3 py-2 text-white font-mono cursor-pointer",
+								className: "w-full bg-[#F7F9FC] border border-slate-200 focus:border-[#163B8C] rounded-xl px-3.5 py-2.5 text-[#0D2558] font-semibold cursor-pointer focus:outline-none",
 								children: [
 									/* @__PURE__ */ jsx("option", {
 										value: "New",
@@ -16472,7 +16806,7 @@ var AdminDashboard = ({ adminUser, onLogout, onViewProperty, properties, onRefre
 							})] }),
 							/* @__PURE__ */ jsxs("div", { children: [
 								/* @__PURE__ */ jsx("label", {
-									className: "text-[#737a85] font-mono uppercase block mb-1",
+									className: "text-[11px] font-bold text-slate-500 uppercase block mb-1.5",
 									children: "Managing Advisor Notes"
 								}),
 								/* @__PURE__ */ jsx("textarea", {
@@ -16480,25 +16814,25 @@ var AdminDashboard = ({ adminUser, onLogout, onViewProperty, properties, onRefre
 									value: inquiryNotes,
 									onChange: (e) => setInquiryNotes(e.target.value),
 									placeholder: "Record NDA signing, verified proof of funds, or private viewing log...",
-									className: "w-full bg-[#161b22] border border-[#283241] rounded-sm p-2 text-white font-mono resize-none focus:outline-none"
+									className: "w-full bg-[#F7F9FC] border border-slate-200 focus:border-[#163B8C] focus:bg-white rounded-xl p-3 text-[#0D2558] resize-none focus:outline-none"
 								}),
 								/* @__PURE__ */ jsxs("div", {
-									className: "mt-2 flex items-center justify-between gap-2",
+									className: "mt-3 flex items-center justify-between gap-2",
 									children: [/* @__PURE__ */ jsx("button", {
 										onClick: () => handleUpdateInquiryStatus(selectedInquiry.id, selectedInquiry.status),
-										className: "px-3 py-1 bg-[#18202b] hover:bg-[#c5a059] hover:text-[#0c0f12] text-xs font-mono text-white rounded-sm cursor-pointer",
+										className: "px-4 py-2 bg-[#0D2558] hover:bg-[#163B8C] text-xs font-bold text-white rounded-xl cursor-pointer transition-colors",
 										children: "Save Notes"
 									}), /* @__PURE__ */ jsxs("button", {
 										onClick: () => handleDeleteInquiry(selectedInquiry.id),
-										className: "px-3 py-1 bg-[#18202b] hover:bg-red-700 text-xs font-mono text-[#9ca3af] hover:text-white rounded-sm cursor-pointer flex items-center gap-1",
-										children: [/* @__PURE__ */ jsx(Trash2, { className: "w-3 h-3" }), /* @__PURE__ */ jsx("span", { children: "Delete Lead" })]
+										className: "px-3.5 py-2 bg-red-50 border border-red-200 hover:bg-[#DC1F26] text-xs font-semibold text-[#DC1F26] hover:text-white rounded-xl cursor-pointer flex items-center gap-1.5 transition-colors",
+										children: [/* @__PURE__ */ jsx(Trash2, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ jsx("span", { children: "Delete Lead" })]
 									})]
 								})
 							] })
 						]
 					})]
 				}) : /* @__PURE__ */ jsx("div", {
-					className: "lg:col-span-5 p-12 bg-[#101419] border border-[#202732] rounded-sm text-center text-xs text-[#8a909a]",
+					className: "lg:col-span-5 p-12 bg-white border border-slate-200 rounded-2xl text-center text-sm text-slate-500 shadow-xs",
 					children: "Select an inquiry to review client details and update workflow status."
 				})]
 			}),
@@ -17239,23 +17573,38 @@ var AdminRouteView = ({ adminUser, onOpenLogin, onLogout, onViewProperty, proper
 		requestedPath: currentPath,
 		onNavigate
 	});
-	if (!adminUser) return /* @__PURE__ */ jsxs("div", {
-		className: "min-h-[60vh] flex flex-col items-center justify-center p-6 text-center space-y-4",
-		children: [
-			/* @__PURE__ */ jsx("h2", {
-				className: "font-serif text-3xl font-normal text-white",
-				children: "Restricted Administrative Terminal"
-			}),
-			/* @__PURE__ */ jsx("p", {
-				className: "text-xs text-[#8a909a] max-w-sm",
-				children: "Please authenticate with verified administrator credentials to access portfolio operations."
-			}),
-			/* @__PURE__ */ jsx("button", {
-				onClick: onOpenLogin,
-				className: "px-6 py-2.5 bg-[#c5a059] text-[#0c0f12] text-xs uppercase tracking-wider font-semibold rounded-sm cursor-pointer",
-				children: "Sign In to Admin Workspace"
-			})
-		]
+	if (!adminUser) return /* @__PURE__ */ jsx("div", {
+		className: "min-h-[65vh] flex flex-col items-center justify-center p-6",
+		children: /* @__PURE__ */ jsxs("div", {
+			className: "w-full max-w-md bg-white border border-slate-200 rounded-2xl shadow-lg p-8 text-center space-y-4",
+			children: [
+				/* @__PURE__ */ jsx("div", {
+					className: "mx-auto w-14 h-14 rounded-xl bg-[#0c0f12] p-0.5 border border-[#0D2558]/15 shadow-sm overflow-hidden",
+					children: /* @__PURE__ */ jsx("img", {
+						src: "/assets/aistudio/logo-builds_more_aa2f07ab.jpeg",
+						alt: "BUILDsmore Logo",
+						className: "w-full h-full rounded-[9px] object-cover"
+					})
+				}),
+				/* @__PURE__ */ jsx("span", {
+					className: "inline-block text-[11px] font-bold uppercase tracking-[0.16em] text-[#DC1F26]",
+					children: "Administrative Access Required"
+				}),
+				/* @__PURE__ */ jsx("h2", {
+					className: "text-2xl font-extrabold tracking-tight text-[#0D2558]",
+					children: "Restricted Administrative Terminal"
+				}),
+				/* @__PURE__ */ jsx("p", {
+					className: "text-sm text-slate-600 leading-relaxed",
+					children: "Please authenticate with verified administrator credentials to access portfolio operations."
+				}),
+				/* @__PURE__ */ jsx("button", {
+					onClick: onOpenLogin,
+					className: "w-full px-6 py-3 bg-[#DC1F26] hover:bg-[#B91C1C] text-white text-xs uppercase tracking-wider font-bold rounded-xl shadow-md shadow-[#DC1F26]/20 transition-colors cursor-pointer",
+					children: "Sign In to Admin Workspace"
+				})
+			]
+		})
 	});
 	const activeTab = isValidAdminTab(section) ? section : "properties";
 	return /* @__PURE__ */ jsx(AdminDashboard, {
@@ -17485,7 +17834,7 @@ var AppShell = ({ initialData }) => {
 	const initialBudgetParam = searchParams.get("budget") || "all";
 	const isAdminRoute = currentPath === "/admin" || currentPath.startsWith("/admin/");
 	return /* @__PURE__ */ jsx(CurrencyProvider, { children: /* @__PURE__ */ jsxs("div", {
-		className: isAdminRoute ? "admin-theme min-h-screen flex flex-col bg-[#0c0f12] text-[#f7f5f2] selection:bg-[#c5a059]/30 selection:text-[#f7f5f2]" : "min-h-screen flex flex-col bg-white text-[#0D2558] selection:bg-[#DC1F26]/15 selection:text-[#0D2558]",
+		className: isAdminRoute ? "admin-theme min-h-screen flex flex-col bg-[#F7F9FC] text-[#0D2558] selection:bg-[#DC1F26]/15 selection:text-[#0D2558]" : "min-h-screen flex flex-col bg-white text-[#0D2558] selection:bg-[#DC1F26]/15 selection:text-[#0D2558]",
 		children: [
 			/* @__PURE__ */ jsx(Navbar, {
 				currentPath,

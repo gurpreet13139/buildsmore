@@ -14,7 +14,9 @@ import {
 import { detectSafeImageFormat, uploadPropertyPhoto } from '../src/server/storage-local';
 import {
   authenticateAdminLogin,
+  changeAdminPassword,
   constantTimePasswordMatch,
+  savePreviewAdminPasswordReset,
   signAdminToken,
   verifyAdminToken,
   requireAdminAuth,
@@ -484,6 +486,112 @@ export async function runSecurityProductionTests(): Promise<{
       }
       if (!fetchedInq || fetchedInq.status !== 'In Negotiation' || fetchedInq.notes !== 'Tour confirmed') {
         throw new Error('Inquiry creation or status/notes update did not persist across repository restart');
+      }
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  // 9. Preview Password Reset & Authenticated Password Change (Bcrypt-Only, Isolated from Production)
+  await test('Auth Password Reset: hashes with bcrypt, isolates production, and verifies current password on change', async () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'buildsmore-auth-reset-'));
+    const storePath = path.join(tmpDir, 'preview_admin_auth.json');
+    try {
+      const devCfg: any = {
+        nodeEnv: 'development',
+        admin: {
+          initialEmail: 'admin@buildsmore.com',
+          initialPassword: 'InitialEnvValue#100',
+        },
+      };
+      const prodCfg: any = {
+        nodeEnv: 'production',
+        admin: {
+          initialEmail: 'admin@buildsmore.com',
+          initialPassword: 'InitialEnvValue#100',
+        },
+      };
+
+      await savePreviewAdminPasswordReset({
+        email: 'admin@buildsmore.com',
+        newPassword: 'ResetSampleValue#2026',
+        role: 'SuperAdmin',
+        name: 'Executive Managing Director',
+        storePath,
+        nodeEnv: 'development',
+      });
+
+      const storedRaw = fs.readFileSync(storePath, 'utf-8');
+      if (storedRaw.includes('ResetSampleValue#2026') || !storedRaw.includes('$2')) {
+        throw new Error('Preview credential store must only persist a bcrypt hash, never plaintext');
+      }
+
+      const oldLogin = await authenticateAdminLogin({
+        email: 'admin@buildsmore.com',
+        password: 'InitialEnvValue#100',
+        pool: null,
+        config: devCfg,
+        previewStorePath: storePath,
+      });
+      if (oldLogin.ok || oldLogin.status !== 401) {
+        throw new Error('Previous preview password must be rejected after reset');
+      }
+
+      const newLogin = await authenticateAdminLogin({
+        email: 'admin@buildsmore.com',
+        password: 'ResetSampleValue#2026',
+        pool: null,
+        config: devCfg,
+        previewStorePath: storePath,
+      });
+      if (!newLogin.ok || !newLogin.token || newLogin.user?.role !== 'SuperAdmin') {
+        throw new Error('Reset preview password should authenticate SuperAdmin');
+      }
+
+      const prodBlocked = await authenticateAdminLogin({
+        email: 'admin@buildsmore.com',
+        password: 'ResetSampleValue#2026',
+        pool: null,
+        config: prodCfg,
+        previewStorePath: storePath,
+      });
+      if (prodBlocked.ok || prodBlocked.status !== 503) {
+        throw new Error('Production must strictly ignore preview reset store when DB is unreachable');
+      }
+
+      const badChange = await changeAdminPassword({
+        admin: newLogin.user,
+        currentPassword: 'WrongCurrentValue#999',
+        newPassword: 'UpdatedSampleValue#2027',
+        pool: null,
+        config: devCfg,
+        previewStorePath: storePath,
+      });
+      if (badChange.ok || badChange.status !== 401) {
+        throw new Error('Password change must reject incorrect current password');
+      }
+
+      const goodChange = await changeAdminPassword({
+        admin: newLogin.user,
+        currentPassword: 'ResetSampleValue#2026',
+        newPassword: 'UpdatedSampleValue#2027',
+        pool: null,
+        config: devCfg,
+        previewStorePath: storePath,
+      });
+      if (!goodChange.ok) {
+        throw new Error(`Expected authenticated password change to succeed: ${goodChange.error}`);
+      }
+
+      const rotatedLogin = await authenticateAdminLogin({
+        email: 'admin@buildsmore.com',
+        password: 'UpdatedSampleValue#2027',
+        pool: null,
+        config: devCfg,
+        previewStorePath: storePath,
+      });
+      if (!rotatedLogin.ok) {
+        throw new Error('Expected login with rotated password to succeed');
       }
     } finally {
       fs.rmSync(tmpDir, { recursive: true, force: true });

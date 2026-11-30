@@ -27,6 +27,11 @@ import {
   mergeImportedImages,
   sanitizeWordPressText,
 } from '../utils/propertyImages';
+import {
+  extractCoordinatesFromGoogleMapsUrl,
+  extractGoogleMapsEmbedFromHtml,
+  parseGoogleMapsEmbedInput,
+} from '../utils/mapEmbed';
 
 const dnsLookup = promisify(dns.lookup);
 
@@ -1081,7 +1086,11 @@ export async function scrapePropertyWebsite(rawUrl: string): Promise<ExtractedWe
     propertyType = 'Villa';
   }
 
-  // 14. Extraction Confidence Checklist
+  // 14. Automatically extract Google Maps iframe src (and coordinates if encoded in embed URL)
+  const extractedMapEmbedUrl = extractGoogleMapsEmbedFromHtml(rawHtml);
+  const extractedMapCoords = extractCoordinatesFromGoogleMapsUrl(extractedMapEmbedUrl);
+
+  // 15. Extraction Confidence Checklist
   const extractionConfidence = {
     title: Boolean(title && title.length > 3),
     price: Boolean(price > 0),
@@ -1112,6 +1121,8 @@ export async function scrapePropertyWebsite(rawUrl: string): Promise<ExtractedWe
     city,
     stateRegion,
     country,
+    mapEmbedUrl: extractedMapEmbedUrl,
+    coordinates: extractedMapCoords,
     phone,
     email,
     bedrooms: 0,
@@ -1267,10 +1278,13 @@ export function convertExtractedDataToProperty(
     city: effectiveCity,
     stateRegion: locMatch.location?.stateRegion || existing?.stateRegion || data.stateRegion,
     country: locMatch.location?.country || existing?.country || data.country,
-    coordinates: existing?.coordinates || {
+    coordinates: existing?.coordinates || data.coordinates || {
       lat: 30.6425 + latSeed * 0.05,
       lng: 76.8173 + lngSeed * 0.05,
     },
+    mapEmbedUrl:
+      parseGoogleMapsEmbedInput(existing?.mapEmbedUrl) ||
+      parseGoogleMapsEmbedInput(data.mapEmbedUrl),
     bedrooms: data.bedrooms || 0,
     bathrooms: data.bathrooms || 0,
     interiorAreaSqFt: data.interiorAreaSqFt || 1350,

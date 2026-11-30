@@ -244,15 +244,17 @@ export const HeroSliderManager: React.FC<HeroSliderManagerProps> = ({
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#202732]">
+      <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2">
-            <Layers className="w-5 h-5 text-[#c5a059]" />
-            <h2 className="font-serif text-2xl font-normal text-white">
+          <div className="flex items-center gap-2.5">
+            <div className="w-9 h-9 rounded-xl bg-[#EEF3FB] text-[#163B8C] flex items-center justify-center shrink-0">
+              <Layers className="w-5 h-5" />
+            </div>
+            <h2 className="text-xl sm:text-2xl font-extrabold text-[#0D2558] tracking-tight">
               Homepage Hero Banner Slider
             </h2>
           </div>
-          <p className="text-xs text-[#8a909a] mt-1">
+          <p className="text-xs text-slate-500 mt-1.5">
             Manage dynamic homepage hero slides. Each slide supports Banner Image or Video, Heading,
             and Content/Description.
           </p>
@@ -261,7 +263,7 @@ export const HeroSliderManager: React.FC<HeroSliderManagerProps> = ({
         <button
           type="button"
           onClick={handleOpenCreate}
-          className="px-4 py-2 bg-[#c5a059] hover:bg-[#d4af5f] text-[#0c0f12] text-xs font-semibold uppercase tracking-wider rounded-sm flex items-center gap-1.5 cursor-pointer self-start sm:self-auto shrink-0"
+          className="px-4 py-2.5 bg-[#DC1F26] hover:bg-[#B91C1C] text-white text-xs font-bold uppercase tracking-wider rounded-xl flex items-center gap-1.5 cursor-pointer self-start sm:self-auto shrink-0 shadow-sm transition-colors"
         >
           <Plus className="w-4 h-4" />
           <span>Add Slide</span>
@@ -270,15 +272,15 @@ export const HeroSliderManager: React.FC<HeroSliderManagerProps> = ({
 
       {/* Status Alerts */}
       {errorMsg && (
-        <div className="p-3.5 bg-red-950/60 border border-red-700/80 text-red-100 text-xs font-mono rounded-sm flex items-center justify-between gap-3">
+        <div className="p-4 bg-red-50 border border-red-200 text-[#B91C1C] text-xs font-medium rounded-xl flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />
+            <AlertCircle className="w-4 h-4 text-[#DC1F26] shrink-0" />
             <span>{errorMsg}</span>
           </div>
           <button
             type="button"
             onClick={() => setErrorMsg(null)}
-            className="text-red-300 hover:text-white uppercase cursor-pointer"
+            className="text-[#DC1F26] hover:text-[#991B1B] font-bold uppercase cursor-pointer"
           >
             Dismiss
           </button>
@@ -286,25 +288,25 @@ export const HeroSliderManager: React.FC<HeroSliderManagerProps> = ({
       )}
 
       {!errorMsg && successMsg && (
-        <div className="p-3 bg-emerald-950/50 border border-emerald-700/70 text-emerald-200 text-xs font-mono rounded-sm flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+        <div className="p-3.5 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium rounded-xl flex items-center gap-2">
+          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
           <span>{successMsg}</span>
         </div>
       )}
 
       {/* Default Fallback Notice */}
-      <div className="p-4 bg-[#101419] border border-[#242d3a] rounded-sm flex items-start gap-3">
-        <Info className="w-4 h-4 text-[#c5a059] shrink-0 mt-0.5" />
-        <div className="text-xs text-[#a0a8b4] leading-relaxed">
+      <div className="p-4 bg-[#EEF3FB] border border-[#163B8C]/20 rounded-xl flex items-start gap-3">
+        <Info className="w-4 h-4 text-[#163B8C] shrink-0 mt-0.5" />
+        <div className="text-xs text-slate-600 leading-relaxed">
           {activeCount === 0 ? (
             <>
-              <strong className="text-[#f7f5f2]">Default Hero Banner Active:</strong> No complete
+              <strong className="text-[#0D2558]">Default Hero Banner Active:</strong> No complete
               custom slides are configured yet. The homepage automatically displays the default
               Buildsmore architectural banner ({DEFAULT_HERO_HEADING}) so the hero is never blank.
             </>
           ) : (
             <>
-              <strong className="text-[#f7f5f2]">
+              <strong className="text-[#0D2558]">
                 {activeCount} Active {activeCount === 1 ? 'Slide' : 'Slides'} Live on Homepage:
               </strong>{' '}
               {activeCount > 1
@@ -319,10 +321,10 @@ export const HeroSliderManager: React.FC<HeroSliderManagerProps> = ({
       {isFormOpen && (
         <form
           onSubmit={handleSaveSlide}
-          className="bg-[#101419] border border-[#c5a059]/40 rounded-sm p-6 space-y-5 shadow-xl"
+          className="bg-white border border-[#163B8C]/30 rounded-2xl p-6 space-y-5 shadow-md"
         >
-          <div className="flex items-center justify-between pb-3 border-b border-[#1f2631]">
-            <h3 className="font-serif text-xl font-normal text-white">
+          <div className="flex items-center justify-between pb-3.5 border-b border-slate-200">
+            <h3 className="text-xl font-extrabold text-[#0D2558] tracking-tight">
               {editingId ? 'Edit Hero Slide' : 'Add Hero Banner Slide'}
             </h3>
             <button
@@ -332,7 +334,7 @@ export const HeroSliderManager: React.FC<HeroSliderManagerProps> = ({
                 resetForm();
               }}
               aria-label="Close slide editor"
-              className="text-[#8a909a] hover:text-white p-1 cursor-pointer"
+              className="text-slate-400 hover:text-[#0D2558] p-1.5 rounded-lg hover:bg-slate-100 cursor-pointer transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
@@ -341,13 +343,13 @@ export const HeroSliderManager: React.FC<HeroSliderManagerProps> = ({
           {/* Field 1: Exclusive Banner Image OR Video (Upload / Replace / Remove + Live Preview) */}
           <div className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <label className="text-[11px] font-mono uppercase tracking-wider text-[#a0a8b4] block">
+              <label className="text-[11px] font-bold uppercase tracking-wider text-slate-600 block">
                 1. Banner Background Media (Choose Image or Video) *
               </label>
 
               {/* Mutually Exclusive Media Type Toggle */}
               <div
-                className="inline-flex items-center rounded-sm border border-[#2a3442] bg-[#161b22] p-0.5"
+                className="inline-flex items-center rounded-xl border border-slate-200 bg-[#F7F9FC] p-1"
                 role="radiogroup"
                 aria-label="Select banner background media type"
               >
@@ -356,10 +358,10 @@ export const HeroSliderManager: React.FC<HeroSliderManagerProps> = ({
                   role="radio"
                   aria-checked={mediaKind === 'image'}
                   onClick={() => handleSelectMediaKind('image')}
-                  className={`px-3 py-1 text-[11px] font-mono uppercase rounded-sm flex items-center gap-1.5 transition-colors cursor-pointer ${
+                  className={`px-3.5 py-1.5 text-[11px] font-bold uppercase rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer ${
                     mediaKind === 'image'
-                      ? 'bg-[#c5a059] text-[#0c0f12] font-semibold'
-                      : 'text-[#9ca3af] hover:text-white'
+                      ? 'bg-[#0D2558] text-white shadow-xs'
+                      : 'text-slate-600 hover:text-[#0D2558]'
                   }`}
                 >
                   <ImageIcon className="w-3.5 h-3.5" />
@@ -370,10 +372,10 @@ export const HeroSliderManager: React.FC<HeroSliderManagerProps> = ({
                   role="radio"
                   aria-checked={mediaKind === 'video'}
                   onClick={() => handleSelectMediaKind('video')}
-                  className={`px-3 py-1 text-[11px] font-mono uppercase rounded-sm flex items-center gap-1.5 transition-colors cursor-pointer ${
+                  className={`px-3.5 py-1.5 text-[11px] font-bold uppercase rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer ${
                     mediaKind === 'video'
-                      ? 'bg-[#c5a059] text-[#0c0f12] font-semibold'
-                      : 'text-[#9ca3af] hover:text-white'
+                      ? 'bg-[#0D2558] text-white shadow-xs'
+                      : 'text-slate-600 hover:text-[#0D2558]'
                   }`}
                 >
                   <Film className="w-3.5 h-3.5" />
@@ -383,7 +385,7 @@ export const HeroSliderManager: React.FC<HeroSliderManagerProps> = ({
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
-              <div className="md:col-span-5 relative aspect-[16/9] bg-[#161b22] border border-[#2a3442] rounded-sm overflow-hidden flex items-center justify-center">
+              <div className="md:col-span-5 relative aspect-[16/9] bg-[#F7F9FC] border border-slate-200 rounded-xl overflow-hidden flex items-center justify-center">
                 {imageUrl.trim() ? (
                   previewIsVideo ? (
                     <>
@@ -396,7 +398,7 @@ export const HeroSliderManager: React.FC<HeroSliderManagerProps> = ({
                         playsInline
                         className="w-full h-full object-cover"
                       />
-                      <span className="absolute top-2 left-2 px-2 py-0.5 bg-[#0c0f12]/85 border border-[#c5a059]/50 text-[#c5a059] text-[10px] font-mono uppercase rounded-sm flex items-center gap-1 pointer-events-none">
+                      <span className="absolute top-2 left-2 px-2 py-0.5 bg-[#0D2558]/90 text-white text-[10px] font-bold uppercase rounded-md flex items-center gap-1 pointer-events-none shadow-xs">
                         <Film className="w-3 h-3" />
                         <span>Video</span>
                       </span>
@@ -408,22 +410,22 @@ export const HeroSliderManager: React.FC<HeroSliderManagerProps> = ({
                         alt="Slide banner preview"
                         className="w-full h-full object-cover"
                       />
-                      <span className="absolute top-2 left-2 px-2 py-0.5 bg-[#0c0f12]/85 border border-[#2a3442] text-[#cbd5e1] text-[10px] font-mono uppercase rounded-sm flex items-center gap-1 pointer-events-none">
-                        <ImageIcon className="w-3 h-3 text-[#c5a059]" />
+                      <span className="absolute top-2 left-2 px-2 py-0.5 bg-[#0D2558]/90 text-white text-[10px] font-bold uppercase rounded-md flex items-center gap-1 pointer-events-none shadow-xs">
+                        <ImageIcon className="w-3 h-3" />
                         <span>Image</span>
                       </span>
                     </>
                   )
                 ) : (
-                  <div className="text-center p-4 space-y-1.5 text-[#64748b]">
-                    <div className="flex items-center justify-center opacity-75">
+                  <div className="text-center p-4 space-y-1.5 text-slate-400">
+                    <div className="flex items-center justify-center">
                       {mediaKind === 'video' ? (
-                        <Film className="w-6 h-6 text-[#c5a059]" />
+                        <Film className="w-6 h-6 text-[#163B8C]" />
                       ) : (
-                        <ImageIcon className="w-6 h-6 text-[#c5a059]" />
+                        <ImageIcon className="w-6 h-6 text-[#163B8C]" />
                       )}
                     </div>
-                    <span className="text-[11px] font-mono block">
+                    <span className="text-[11px] font-medium block">
                       {mediaKind === 'video'
                         ? 'No banner video selected yet'
                         : 'No banner image selected yet'}
@@ -452,9 +454,9 @@ export const HeroSliderManager: React.FC<HeroSliderManagerProps> = ({
                     type="button"
                     disabled={uploadingMedia}
                     onClick={() => fileInputRef.current?.click()}
-                    className="px-4 py-2 bg-[#18202b] hover:bg-[#222d3d] border border-[#c5a059]/50 text-[#f7f5f2] text-xs font-mono uppercase tracking-wider rounded-sm flex items-center gap-2 cursor-pointer disabled:opacity-50"
+                    className="px-4 py-2 bg-[#0D2558] hover:bg-[#163B8C] text-white text-xs font-bold uppercase tracking-wider rounded-xl flex items-center gap-2 cursor-pointer disabled:opacity-50 transition-colors"
                   >
-                    <Upload className="w-3.5 h-3.5 text-[#c5a059]" />
+                    <Upload className="w-3.5 h-3.5" />
                     <span>
                       {uploadingMedia
                         ? mediaKind === 'video'
@@ -478,7 +480,7 @@ export const HeroSliderManager: React.FC<HeroSliderManagerProps> = ({
                         setImageUrl(DEFAULT_HERO_VIDEO_URL);
                         setErrorMsg(null);
                       }}
-                      className="px-3 py-2 bg-[#14181d] border border-[#2a3442] hover:border-[#c5a059]/60 text-[#cbd5e1] hover:text-white text-xs font-mono rounded-sm cursor-pointer"
+                      className="px-3 py-2 bg-[#EEF3FB] border border-[#163B8C]/20 hover:border-[#163B8C] text-[#0D2558] text-xs font-semibold rounded-xl cursor-pointer transition-colors"
                     >
                       Use Buildsmore Drone Video
                     </button>
@@ -490,7 +492,7 @@ export const HeroSliderManager: React.FC<HeroSliderManagerProps> = ({
                         setImageUrl(DEFAULT_HERO_FALLBACK_IMAGE_URL);
                         setErrorMsg(null);
                       }}
-                      className="px-3 py-2 bg-[#14181d] border border-[#2a3442] hover:border-[#c5a059]/60 text-[#cbd5e1] hover:text-white text-xs font-mono rounded-sm cursor-pointer"
+                      className="px-3 py-2 bg-[#EEF3FB] border border-[#163B8C]/20 hover:border-[#163B8C] text-[#0D2558] text-xs font-semibold rounded-xl cursor-pointer transition-colors"
                     >
                       Use Default Image
                     </button>
@@ -500,7 +502,7 @@ export const HeroSliderManager: React.FC<HeroSliderManagerProps> = ({
                     <button
                       type="button"
                       onClick={() => setImageUrl('')}
-                      className="px-3 py-2 bg-[#14181d] border border-[#2a3442] hover:border-red-500/50 text-[#8a909a] hover:text-red-300 text-xs font-mono rounded-sm cursor-pointer"
+                      className="px-3 py-2 bg-red-50 border border-red-200 hover:bg-[#DC1F26] text-[#DC1F26] hover:text-white text-xs font-semibold rounded-xl cursor-pointer transition-colors"
                     >
                       Remove Media
                     </button>
@@ -522,9 +524,9 @@ export const HeroSliderManager: React.FC<HeroSliderManagerProps> = ({
                       ? '/uploads/...mp4 or /assets/aistudio/buildsmore-drone-hero_7194a756.mp4'
                       : '/uploads/...jpg or https://... (upload image above or paste URL)'
                   }
-                  className="w-full bg-[#161b22] border border-[#2a3442] focus:border-[#c5a059] rounded-sm px-3 py-2 text-xs text-[#f7f5f2] placeholder-[#555f6d] focus:outline-none font-mono"
+                  className="w-full bg-[#F7F9FC] border border-slate-200 focus:border-[#163B8C] focus:bg-white rounded-xl px-3.5 py-2.5 text-xs text-[#0D2558] placeholder:text-slate-400 focus:outline-none font-mono transition-colors"
                 />
-                <p className="text-[11px] text-[#737a85]">
+                <p className="text-[11px] text-slate-500">
                   {mediaKind === 'video'
                     ? 'Video mode: supports MP4, WebM, and MOV up to 50MB. Plays muted, auto-playing, and looped as the banner background (never combined with an image).'
                     : 'Image mode: supports landscape JPEG, PNG, WebP, and AVIF up to 10MB. Displays cleanly as the banner background (never combined with a video).'}
@@ -537,7 +539,7 @@ export const HeroSliderManager: React.FC<HeroSliderManagerProps> = ({
           <div className="space-y-1.5">
             <label
               htmlFor="hero-slide-heading"
-              className="text-[11px] font-mono uppercase tracking-wider text-[#a0a8b4] block"
+              className="text-[11px] font-bold uppercase tracking-wider text-slate-600 block"
             >
               2. Heading *
             </label>
@@ -549,7 +551,7 @@ export const HeroSliderManager: React.FC<HeroSliderManagerProps> = ({
               value={heading}
               onChange={(e) => setHeading(e.target.value)}
               placeholder={DEFAULT_HERO_HEADING}
-              className="w-full bg-[#161b22] border border-[#2a3442] focus:border-[#c5a059] rounded-sm px-3.5 py-2.5 text-sm text-[#f7f5f2] placeholder-[#555f6d] focus:outline-none"
+              className="w-full bg-[#F7F9FC] border border-slate-200 focus:border-[#163B8C] focus:bg-white rounded-xl px-3.5 py-2.5 text-sm text-[#0D2558] placeholder:text-slate-400 focus:outline-none transition-colors"
             />
           </div>
 
@@ -557,7 +559,7 @@ export const HeroSliderManager: React.FC<HeroSliderManagerProps> = ({
           <div className="space-y-1.5">
             <label
               htmlFor="hero-slide-description"
-              className="text-[11px] font-mono uppercase tracking-wider text-[#a0a8b4] block"
+              className="text-[11px] font-bold uppercase tracking-wider text-slate-600 block"
             >
               3. Content / Description *
             </label>
@@ -569,25 +571,25 @@ export const HeroSliderManager: React.FC<HeroSliderManagerProps> = ({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder={DEFAULT_HERO_DESCRIPTION}
-              className="w-full bg-[#161b22] border border-[#2a3442] focus:border-[#c5a059] rounded-sm px-3.5 py-2.5 text-sm text-[#f7f5f2] placeholder-[#555f6d] focus:outline-none resize-y"
+              className="w-full bg-[#F7F9FC] border border-slate-200 focus:border-[#163B8C] focus:bg-white rounded-xl px-3.5 py-2.5 text-sm text-[#0D2558] placeholder:text-slate-400 focus:outline-none resize-y transition-colors"
             />
           </div>
 
-          <div className="flex items-center justify-end gap-3 pt-2 border-t border-[#1f2631]">
+          <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-200">
             <button
               type="button"
               onClick={() => {
                 setIsFormOpen(false);
                 resetForm();
               }}
-              className="px-4 py-2 bg-[#14181d] border border-[#2a3442] text-[#9ca3af] hover:text-white text-xs font-mono uppercase rounded-sm cursor-pointer"
+              className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold uppercase rounded-xl cursor-pointer transition-colors"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={saving || uploadingMedia}
-              className="px-5 py-2 bg-[#c5a059] hover:bg-[#d4af5f] text-[#0c0f12] text-xs font-semibold uppercase tracking-wider rounded-sm flex items-center gap-2 cursor-pointer disabled:opacity-50"
+              className="px-5 py-2.5 bg-[#DC1F26] hover:bg-[#B91C1C] text-white text-xs font-bold uppercase tracking-wider rounded-xl flex items-center gap-2 cursor-pointer disabled:opacity-50 shadow-sm transition-colors"
             >
               <Save className="w-3.5 h-3.5" />
               <span>{saving ? 'Saving Slide...' : editingId ? 'Save Changes' : 'Create Slide'}</span>
@@ -625,23 +627,23 @@ export const HeroSliderManager: React.FC<HeroSliderManagerProps> = ({
                   setDraggedId(null);
                   setDragOverId(null);
                 }}
-                className={`bg-[#101419] border rounded-sm p-4 transition-colors ${
+                className={`bg-white border rounded-2xl p-4 shadow-xs transition-all ${
                   isDragTarget
-                    ? 'border-[#c5a059] bg-[#151b24]'
-                    : 'border-[#202732] hover:border-[#2e3847]'
+                    ? 'border-[#163B8C] bg-[#EEF3FB]/50 shadow-md'
+                    : 'border-slate-200 hover:border-[#163B8C]/40'
                 }`}
               >
                 <div className="flex flex-col md:flex-row gap-4 items-start md:items-center">
                   {/* Drag & Order Badge */}
-                  <div className="flex md:flex-col items-center gap-2 shrink-0 text-[#64748b]">
-                    <GripVertical className="w-4 h-4 cursor-grab" />
-                    <span className="text-[11px] font-mono px-2 py-0.5 bg-[#161c24] border border-[#263140] text-[#c5a059] rounded-sm">
+                  <div className="flex md:flex-col items-center gap-2 shrink-0 text-slate-400">
+                    <GripVertical className="w-4 h-4 cursor-grab hover:text-[#0D2558]" />
+                    <span className="text-[11px] font-bold px-2 py-0.5 bg-[#EEF3FB] border border-[#163B8C]/20 text-[#0D2558] rounded-md">
                       #{idx + 1}
                     </span>
                   </div>
 
                   {/* Thumbnail Preview (Image or Video) */}
-                  <div className="relative w-full md:w-48 aspect-[16/9] bg-[#161b22] border border-[#242c38] rounded-sm overflow-hidden shrink-0">
+                  <div className="relative w-full md:w-48 aspect-[16/9] bg-[#F7F9FC] border border-slate-200 rounded-xl overflow-hidden shrink-0">
                     {slide.imageUrl ? (
                       slideIsVideo ? (
                         <>
@@ -654,7 +656,7 @@ export const HeroSliderManager: React.FC<HeroSliderManagerProps> = ({
                             preload="metadata"
                             className="w-full h-full object-cover"
                           />
-                          <span className="absolute top-1.5 left-1.5 px-1.5 py-0.5 bg-[#0c0f12]/85 border border-[#c5a059]/50 text-[#c5a059] text-[9px] font-mono uppercase rounded-sm flex items-center gap-1 pointer-events-none">
+                          <span className="absolute top-1.5 left-1.5 px-2 py-0.5 bg-[#0D2558]/90 text-white text-[9px] font-bold uppercase rounded-md flex items-center gap-1 pointer-events-none">
                             <Film className="w-2.5 h-2.5" />
                             <span>Video</span>
                           </span>
@@ -664,16 +666,16 @@ export const HeroSliderManager: React.FC<HeroSliderManagerProps> = ({
                           <img
                             src={slide.imageUrl}
                             alt={slide.heading || `Hero slide ${idx + 1}`}
-                            className="w-full h-full object-cover filter brightness-[0.8]"
+                            className="w-full h-full object-cover"
                           />
-                          <span className="absolute top-1.5 left-1.5 px-1.5 py-0.5 bg-[#0c0f12]/85 border border-[#2a3442] text-[#cbd5e1] text-[9px] font-mono uppercase rounded-sm flex items-center gap-1 pointer-events-none">
-                            <ImageIcon className="w-2.5 h-2.5 text-[#c5a059]" />
+                          <span className="absolute top-1.5 left-1.5 px-2 py-0.5 bg-[#0D2558]/90 text-white text-[9px] font-bold uppercase rounded-md flex items-center gap-1 pointer-events-none">
+                            <ImageIcon className="w-2.5 h-2.5" />
                             <span>Image</span>
                           </span>
                         </>
                       )
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center text-[#555f6d]">
+                      <div className="w-full h-full flex items-center justify-center text-slate-400">
                         <ImageIcon className="w-6 h-6" />
                       </div>
                     )}
@@ -682,20 +684,20 @@ export const HeroSliderManager: React.FC<HeroSliderManagerProps> = ({
                   {/* Slide Content */}
                   <div className="flex-1 min-w-0 space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h4 className="font-serif text-lg text-white leading-snug">
+                      <h4 className="text-base font-bold text-[#0D2558] leading-snug">
                         {slide.heading || '(Missing Heading)'}
                       </h4>
                       <span
-                        className={`text-[10px] font-mono uppercase px-2 py-0.5 rounded-sm border ${
+                        className={`text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full border ${
                           complete
-                            ? 'bg-emerald-950/60 text-emerald-300 border-emerald-700/60'
-                            : 'bg-amber-950/60 text-amber-300 border-amber-700/60'
+                            ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                            : 'bg-amber-50 text-amber-700 border-amber-200'
                         }`}
                       >
                         {complete ? 'Active' : 'Incomplete (Skipped)'}
                       </span>
                     </div>
-                    <p className="text-xs text-[#9ca3af] line-clamp-2 leading-relaxed">
+                    <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed">
                       {slide.description || '(Missing Description)'}
                     </p>
                   </div>
@@ -708,7 +710,7 @@ export const HeroSliderManager: React.FC<HeroSliderManagerProps> = ({
                       onClick={() => handleMoveSlide(idx, -1)}
                       title="Move slide up"
                       aria-label={`Move slide ${idx + 1} up`}
-                      className="p-2 bg-[#161c24] border border-[#263140] hover:border-[#c5a059]/60 text-[#cbd5e1] rounded-sm cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed"
+                      className="p-2 bg-white border border-slate-200 hover:border-[#163B8C] hover:text-[#163B8C] text-slate-600 rounded-lg cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed transition-colors"
                     >
                       <ArrowUp className="w-3.5 h-3.5" />
                     </button>
@@ -718,7 +720,7 @@ export const HeroSliderManager: React.FC<HeroSliderManagerProps> = ({
                       onClick={() => handleMoveSlide(idx, 1)}
                       title="Move slide down"
                       aria-label={`Move slide ${idx + 1} down`}
-                      className="p-2 bg-[#161c24] border border-[#263140] hover:border-[#c5a059]/60 text-[#cbd5e1] rounded-sm cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed"
+                      className="p-2 bg-white border border-slate-200 hover:border-[#163B8C] hover:text-[#163B8C] text-slate-600 rounded-lg cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed transition-colors"
                     >
                       <ArrowDown className="w-3.5 h-3.5" />
                     </button>
@@ -726,9 +728,9 @@ export const HeroSliderManager: React.FC<HeroSliderManagerProps> = ({
                     <button
                       type="button"
                       onClick={() => handleOpenEdit(slide)}
-                      className="px-3 py-2 bg-[#161c24] border border-[#263140] hover:border-[#c5a059] text-[#f7f5f2] text-xs font-mono rounded-sm flex items-center gap-1.5 cursor-pointer"
+                      className="px-3 py-2 bg-[#EEF3FB] border border-[#163B8C]/20 hover:bg-[#0D2558] hover:text-white text-[#0D2558] text-xs font-bold rounded-lg flex items-center gap-1.5 cursor-pointer transition-colors"
                     >
-                      <Edit className="w-3.5 h-3.5 text-[#c5a059]" />
+                      <Edit className="w-3.5 h-3.5" />
                       <span>Edit</span>
                     </button>
 
@@ -737,14 +739,14 @@ export const HeroSliderManager: React.FC<HeroSliderManagerProps> = ({
                         <button
                           type="button"
                           onClick={() => handleDeleteSlide(slide.id)}
-                          className="px-3 py-2 bg-red-700 hover:bg-red-600 text-white text-xs font-mono rounded-sm cursor-pointer"
+                          className="px-3 py-2 bg-[#DC1F26] hover:bg-[#B91C1C] text-white text-xs font-bold rounded-lg cursor-pointer transition-colors"
                         >
                           Confirm Delete
                         </button>
                         <button
                           type="button"
                           onClick={() => setPendingDeleteId(null)}
-                          className="px-2.5 py-2 bg-[#161c24] border border-[#263140] text-[#9ca3af] hover:text-white text-xs font-mono rounded-sm cursor-pointer"
+                          className="px-2.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-lg cursor-pointer transition-colors"
                         >
                           Cancel
                         </button>
@@ -753,7 +755,7 @@ export const HeroSliderManager: React.FC<HeroSliderManagerProps> = ({
                       <button
                         type="button"
                         onClick={() => setPendingDeleteId(slide.id)}
-                        className="px-3 py-2 bg-[#161c24] border border-[#263140] hover:border-red-500/60 text-[#9ca3af] hover:text-red-400 text-xs font-mono rounded-sm flex items-center gap-1.5 cursor-pointer"
+                        className="px-3 py-2 bg-red-50 border border-red-200 hover:bg-[#DC1F26] text-[#DC1F26] hover:text-white text-xs font-bold rounded-lg flex items-center gap-1.5 cursor-pointer transition-colors"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                         <span>Delete</span>
@@ -767,9 +769,9 @@ export const HeroSliderManager: React.FC<HeroSliderManagerProps> = ({
         </div>
       ) : (
         /* Default Fallback Preview Card when 0 custom slides exist */
-        <div className="bg-[#101419] border border-[#202732] rounded-sm p-6">
+        <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs">
           <div className="flex flex-col md:flex-row gap-6 items-center">
-            <div className="relative w-full md:w-64 aspect-[16/9] rounded-sm overflow-hidden border border-[#263140] shrink-0 bg-[#161b22]">
+            <div className="relative w-full md:w-64 aspect-[16/9] rounded-xl overflow-hidden border border-slate-200 shrink-0 bg-[#F7F9FC]">
               <video
                 src={DEFAULT_HERO_VIDEO_URL}
                 controls
@@ -779,22 +781,22 @@ export const HeroSliderManager: React.FC<HeroSliderManagerProps> = ({
                 preload="metadata"
                 className="w-full h-full object-cover"
               />
-              <span className="absolute top-2 left-2 px-2 py-0.5 bg-[#0c0f12]/85 border border-[#c5a059]/50 text-[#c5a059] text-[10px] font-mono uppercase rounded-sm flex items-center gap-1 pointer-events-none">
+              <span className="absolute top-2 left-2 px-2 py-0.5 bg-[#0D2558]/90 text-white text-[10px] font-bold uppercase rounded-md flex items-center gap-1 pointer-events-none">
                 <Film className="w-3 h-3" />
                 <span>Default Video</span>
               </span>
             </div>
             <div className="flex-1 space-y-2">
-              <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#c5a059]">
+              <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#DC1F26] block">
                 Active Default Homepage Banner
               </span>
-              <h3 className="font-serif text-xl text-white">{DEFAULT_HERO_HEADING}</h3>
-              <p className="text-xs text-[#9ca3af] leading-relaxed">{DEFAULT_HERO_DESCRIPTION}</p>
+              <h3 className="text-xl font-extrabold text-[#0D2558] tracking-tight">{DEFAULT_HERO_HEADING}</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">{DEFAULT_HERO_DESCRIPTION}</p>
               <div className="pt-2">
                 <button
                   type="button"
                   onClick={handleOpenCreate}
-                  className="px-4 py-2 bg-[#c5a059] hover:bg-[#d4af5f] text-[#0c0f12] text-xs font-semibold uppercase tracking-wider rounded-sm inline-flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 py-2.5 bg-[#DC1F26] hover:bg-[#B91C1C] text-white text-xs font-bold uppercase tracking-wider rounded-xl inline-flex items-center gap-1.5 cursor-pointer shadow-sm transition-colors"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>Add Custom Image or Video Slide</span>

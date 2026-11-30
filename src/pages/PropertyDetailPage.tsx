@@ -9,6 +9,7 @@ import { Breadcrumbs } from '../components/common/Breadcrumbs';
 import { AppLink } from '../components/common/AppLink';
 import { getCategoryRoute } from '../utils/seo';
 import { submitPublicInquiry, validateInquiryFields } from '../utils/inquiryValidation';
+import { hasVerifiedCoordinates, resolvePropertyMapEmbed } from '../utils/mapEmbed';
 import {
   MapPin,
   Bed,
@@ -510,55 +511,107 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({
                 Building &amp; Material Specifications
               </h3>
               <div className="text-xs sm:text-sm divide-y divide-slate-100">
-                {Object.entries(property.specifications).map(([key, val]) => (
-                  <div key={key} className="flex justify-between gap-4 py-3">
-                    <span className="text-slate-500 font-semibold">{key}</span>
-                    <span className="text-[#0D2558] font-bold text-right max-w-xs">{val}</span>
-                  </div>
-                ))}
+                {Object.entries(property.specifications)
+                  .filter(([key]) => !key.startsWith('_'))
+                  .map(([key, val]) => (
+                    <div key={key} className="flex justify-between gap-4 py-3">
+                      <span className="text-slate-500 font-semibold">{key}</span>
+                      <span className="text-[#0D2558] font-bold text-right max-w-xs">{val}</span>
+                    </div>
+                  ))}
               </div>
             </div>
 
             {/* Location & Infrastructure Panel */}
-            <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-4">
-              <div className="flex items-center justify-between gap-3 flex-wrap">
-                <h3 className="text-xl font-extrabold text-[#0D2558]">
-                  Location &amp; Luxury Infrastructure
-                </h3>
-                <span className="text-xs font-semibold text-slate-500 tabular-nums">
-                  {property.coordinates.lat.toFixed(4)}° N, {property.coordinates.lng.toFixed(4)}° E
-                </span>
-              </div>
+            {(() => {
+              const resolvedMap = resolvePropertyMapEmbed(property);
+              const coordsVerified = hasVerifiedCoordinates(property.coordinates);
+              const mapsExternalUrl = coordsVerified
+                ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                    `${property.coordinates.lat},${property.coordinates.lng}`
+                  )}`
+                : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                    `${property.address}, ${property.city}, ${property.country}`
+                  )}`;
 
-              <div className="relative aspect-[16/9] w-full rounded-xl overflow-hidden border border-slate-200 bg-gradient-to-br from-[#0D2558] via-[#133378] to-[#0B1F4B] flex flex-col items-center justify-center p-8 text-center">
-                <div className="absolute inset-0 opacity-20 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:18px_18px]" />
-
-                <div className="relative z-10 space-y-2.5">
-                  <div className="w-12 h-12 rounded-full bg-[#DC1F26]/20 border border-[#DC1F26] flex items-center justify-center text-white mx-auto">
-                    <Compass className="w-6 h-6" />
+              return (
+                <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-4">
+                  <div className="flex items-center justify-between gap-3 flex-wrap">
+                    <div>
+                      <h3 className="text-xl font-extrabold text-[#0D2558]">
+                        Location &amp; Luxury Infrastructure
+                      </h3>
+                      <p className="text-xs text-slate-500 mt-0.5 flex items-center gap-1.5">
+                        <MapPin className="w-3.5 h-3.5 text-[#DC1F26] shrink-0" />
+                        <span>
+                          {property.address}
+                          {property.city && !property.address.toLowerCase().includes(property.city.toLowerCase())
+                            ? `, ${property.city}`
+                            : ''}
+                        </span>
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      {coordsVerified && (
+                        <span className="text-xs font-semibold text-slate-500 tabular-nums">
+                          {property.coordinates.lat.toFixed(4)}° N, {property.coordinates.lng.toFixed(4)}° E
+                        </span>
+                      )}
+                      <a
+                        href={mapsExternalUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-[#163B8C] bg-[#EEF3FB] hover:bg-[#0D2558] hover:text-white transition-colors"
+                      >
+                        <span>Open in Maps</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                    </div>
                   </div>
-                  <h4 className="text-lg font-extrabold text-white">
-                    {property.city}, {property.country}
-                  </h4>
-                  <p className="text-xs text-slate-200 max-w-sm">{property.address}</p>
+
+                  {resolvedMap.embedUrl ? (
+                    <div className="relative aspect-[16/9] w-full rounded-xl overflow-hidden border border-slate-200 bg-[#F7F9FC]">
+                      <iframe
+                        src={resolvedMap.embedUrl}
+                        title={`Google Map for ${property.title}`}
+                        loading="lazy"
+                        allowFullScreen
+                        referrerPolicy="no-referrer-when-downgrade"
+                        className="w-full h-full border-0"
+                      />
+                    </div>
+                  ) : (
+                    <div className="relative aspect-[16/9] w-full rounded-xl overflow-hidden border border-slate-200 bg-gradient-to-br from-[#0D2558] via-[#133378] to-[#0B1F4B] flex flex-col items-center justify-center p-8 text-center">
+                      <div className="absolute inset-0 opacity-20 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:18px_18px]" />
+                      <div className="relative z-10 space-y-2.5">
+                        <div className="w-12 h-12 rounded-full bg-[#DC1F26]/20 border border-[#DC1F26] flex items-center justify-center text-white mx-auto">
+                          <Compass className="w-6 h-6" />
+                        </div>
+                        <h4 className="text-lg font-extrabold text-white">
+                          {property.city}, {property.country}
+                        </h4>
+                        <p className="text-xs text-slate-200 max-w-sm">{property.address}</p>
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-semibold text-[#0D2558]">
+                    <div className="bg-[#F7F9FC] p-3 rounded-xl border border-slate-200 flex items-center justify-center gap-2">
+                      <Plane className="w-4 h-4 text-[#163B8C] shrink-0" />
+                      <span>Airport Access: ~18 min</span>
+                    </div>
+                    <div className="bg-[#F7F9FC] p-3 rounded-xl border border-slate-200 flex items-center justify-center gap-2">
+                      <Anchor className="w-4 h-4 text-[#163B8C] shrink-0" />
+                      <span>Prime Corridor: ~8 min</span>
+                    </div>
+                    <div className="bg-[#F7F9FC] p-3 rounded-xl border border-slate-200 flex items-center justify-center gap-2">
+                      <Sparkles className="w-4 h-4 text-[#DC1F26] shrink-0" />
+                      <span>Fine Dining &amp; Retail: ~5 min</span>
+                    </div>
+                  </div>
                 </div>
-
-                <div className="absolute bottom-3 left-3 right-3 grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px] text-white font-semibold">
-                  <div className="bg-[#0B1F4B]/80 backdrop-blur-sm p-2 rounded-lg border border-white/15 flex items-center justify-center gap-1.5">
-                    <Plane className="w-3.5 h-3.5 text-sky-300" />
-                    <span>Airport Access: ~18 min</span>
-                  </div>
-                  <div className="bg-[#0B1F4B]/80 backdrop-blur-sm p-2 rounded-lg border border-white/15 flex items-center justify-center gap-1.5">
-                    <Anchor className="w-3.5 h-3.5 text-sky-300" />
-                    <span>Prime Corridor: ~8 min</span>
-                  </div>
-                  <div className="bg-[#0B1F4B]/80 backdrop-blur-sm p-2 rounded-lg border border-white/15 flex items-center justify-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5 text-sky-300" />
-                    <span>Fine Dining &amp; Retail: ~5 min</span>
-                  </div>
-                </div>
-              </div>
-            </div>
+              );
+            })()}
 
             {/* Floor Plans & Master Site Layout */}
             {property.floorPlans && property.floorPlans.length > 0 && (

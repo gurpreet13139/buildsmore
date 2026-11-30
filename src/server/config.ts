@@ -10,12 +10,12 @@ import dotenv from 'dotenv';
 
 dotenv.config();
 
-// In local development / preview only, allow .env.development.local to override
-// container-injected environment defaults. Strictly skipped in production and tests.
+// In local development / preview only, optionally load .env.development.local
+// without overriding already configured environment variables. Strictly skipped in production and tests.
 if (process.env.NODE_ENV !== 'production' && process.env.NODE_ENV !== 'test') {
   const devLocalEnvPath = path.resolve(process.cwd(), '.env.development.local');
   if (fs.existsSync(devLocalEnvPath)) {
-    dotenv.config({ path: devLocalEnvPath, override: true });
+    dotenv.config({ path: devLocalEnvPath, override: false });
   }
 }
 

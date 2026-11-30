@@ -19,6 +19,11 @@ import {
   looksLikeRawMarkupOrCss,
   sanitizeWordPressText,
 } from '../utils/propertyImages';
+import {
+  extractCoordinatesFromGoogleMapsUrl,
+  extractGoogleMapsEmbedFromHtml,
+  parseGoogleMapsEmbedInput,
+} from '../utils/mapEmbed';
 
 export interface WordPressEndpointDiscovery {
   siteUrl: string;
@@ -493,6 +498,17 @@ export function transformWpPostToProperty(
     });
   }
 
+  const acfMapCandidate =
+    extractValueByPath(post, 'acf.google_map_iframe') ||
+    extractValueByPath(post, 'acf.map_embed') ||
+    extractValueByPath(post, 'acf.map_iframe') ||
+    extractValueByPath(post, 'acf.map_url') ||
+    extractValueByPath(post, 'meta.map_embed_url');
+  const mapEmbedUrl =
+    parseGoogleMapsEmbedInput(typeof acfMapCandidate === 'string' ? acfMapCandidate : undefined) ||
+    extractGoogleMapsEmbedFromHtml(contentHtml);
+  const extractedCoords = extractCoordinatesFromGoogleMapsUrl(mapEmbedUrl);
+
   const now = new Date().toISOString();
 
   return {
@@ -519,7 +535,8 @@ export function transformWpPostToProperty(
     locality: rawLocality || city,
     stateRegion,
     country,
-    coordinates: { lat: 30.64, lng: 76.82 },
+    coordinates: extractedCoords || { lat: 30.64, lng: 76.82 },
+    mapEmbedUrl,
     needsLocationReview,
 
     bedrooms,

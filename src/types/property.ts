@@ -88,6 +88,7 @@ export interface Property {
   country: string;
   postalCode?: string;
   coordinates: PropertyCoordinates;
+  mapEmbedUrl?: string;
   needsLocationReview?: boolean;
 
   // Key Specs
@@ -176,6 +177,8 @@ export interface ExtractedWebsiteData {
   city: string;
   stateRegion: string;
   country: string;
+  mapEmbedUrl?: string;
+  coordinates?: PropertyCoordinates;
   phone?: string;
   email?: string;
   bedrooms?: number;

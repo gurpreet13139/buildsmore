@@ -86,7 +86,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     onNavigate(path);
   };
 
-  // Preserve the exact existing dark-luxury navbar on /admin routes so Admin Dashboard stays unchanged
+  // Clean white, royal blue, and red Admin Navbar matching the BUILDsmore brand
   if (isAdminRoute) {
     const adminNavLinks = [
       { label: 'Portfolio', path: '/properties' },
@@ -98,23 +98,25 @@ export const Navbar: React.FC<NavbarProps> = ({
     ];
 
     return (
-      <header className="sticky top-0 z-50 bg-[#0c0f12]/95 backdrop-blur-md border-b border-[#242b35]/80 transition-colors w-full overflow-x-clip">
-        <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-2 sm:gap-3 xl:gap-4">
+      <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_2px_16px_rgba(13,37,88,0.04)] transition-colors w-full overflow-x-clip">
+        <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-2 sm:gap-3 xl:gap-4">
           <AppLink
             href="/"
             onNavigate={handleNavClick}
-            className="flex items-center gap-2.5 text-left group cursor-pointer focus:outline-none shrink-0"
+            className="flex items-center gap-3 text-left group cursor-pointer focus:outline-none shrink-0"
           >
-            <img
-              src="/assets/aistudio/logo-builds_more_aa2f07ab.jpeg"
-              alt="BUILDsmore Logo"
-              className="h-9 w-9 rounded-sm object-cover border border-[#c5a059]/40 shadow-sm shrink-0"
-            />
+            <div className="h-10 w-10 rounded-xl bg-[#0c0f12] p-0.5 border border-[#0D2558]/15 shadow-sm group-hover:border-[#DC1F26]/50 transition-colors shrink-0 overflow-hidden">
+              <img
+                src="/assets/aistudio/logo-builds_more_aa2f07ab.jpeg"
+                alt="BUILDsmore Logo"
+                className="w-full h-full rounded-[8px] object-cover"
+              />
+            </div>
             <div className="flex flex-col">
-              <span className="font-serif text-sm sm:text-base tracking-[0.12em] font-medium text-[#f7f5f2] group-hover:text-[#c5a059] transition-colors uppercase leading-none whitespace-nowrap">
+              <span className="text-lg sm:text-xl font-extrabold tracking-tight text-[#0D2558] group-hover:text-[#163B8C] transition-colors leading-none whitespace-nowrap">
                 BUILDsmore
               </span>
-              <span className="text-[8px] font-mono tracking-[0.15em] text-[#c5a059] uppercase mt-1 hidden sm:block whitespace-nowrap">
+              <span className="text-[10px] font-semibold tracking-[0.06em] text-[#163B8C]/80 mt-1 hidden sm:block whitespace-nowrap">
                 Let&apos;s Grow Together
               </span>
             </div>
@@ -122,14 +124,14 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           <nav
             aria-label="Primary Navigation"
-            className="hidden xl:flex flex-1 min-w-0 items-center justify-center gap-4 text-[11px] uppercase tracking-[0.06em] font-medium text-[#a0a5ad]"
+            className="hidden xl:flex flex-1 min-w-0 items-center justify-center gap-1.5 text-[13px] font-semibold text-[#0D2558]"
           >
             {adminNavLinks.map((link) => (
               <AppLink
                 key={link.path}
                 href={link.path}
                 onNavigate={handleNavClick}
-                className="transition-colors whitespace-nowrap cursor-pointer hover:text-[#f7f5f2] py-1 shrink-0"
+                className="px-3.5 py-2 rounded-lg transition-colors whitespace-nowrap cursor-pointer text-[#0D2558] hover:text-[#DC1F26] hover:bg-slate-50 shrink-0"
               >
                 {link.label}
               </AppLink>
@@ -142,15 +144,15 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <AppLink
                   href="/admin"
                   onNavigate={handleNavClick}
-                  className="flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] tracking-[0.05em] uppercase rounded-sm border bg-[#c5a059]/15 text-[#c5a059] border-[#c5a059]/40 hover:bg-[#c5a059]/25 whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold tracking-wide uppercase rounded-xl bg-[#0D2558] text-white border border-[#0D2558] hover:bg-[#163B8C] shadow-sm shadow-[#0D2558]/15 transition-colors whitespace-nowrap shrink-0"
                 >
-                  <Shield className="w-3.5 h-3.5 text-[#c5a059]" />
+                  <Shield className="w-3.5 h-3.5 text-white" />
                   <span>Admin Panel</span>
                 </AppLink>
                 {onLogout && (
                   <button
                     onClick={onLogout}
-                    className="flex items-center gap-1 px-2.5 py-1.5 text-[11px] uppercase rounded-sm border bg-[#14181d] text-[#9ca3af] border-[#242b35] hover:border-red-500/50 hover:text-red-400 cursor-pointer whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold uppercase rounded-xl border bg-white text-slate-600 border-slate-200 hover:border-[#DC1F26]/40 hover:bg-red-50 hover:text-[#DC1F26] cursor-pointer transition-colors whitespace-nowrap shrink-0"
                     title="Sign Out of Admin Session"
                   >
                     <LogOut className="w-3.5 h-3.5" />
@@ -161,9 +163,9 @@ export const Navbar: React.FC<NavbarProps> = ({
             ) : (
               <button
                 onClick={onOpenAdmin}
-                className="flex items-center gap-1.5 px-3 py-1.5 text-[11px] uppercase rounded-sm border bg-[#14181d] text-[#f7f5f2] border-[#242b35] hover:border-[#c5a059] hover:text-[#c5a059] cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold uppercase rounded-xl border bg-[#0D2558] text-white border-[#0D2558] hover:bg-[#163B8C] shadow-sm cursor-pointer transition-colors whitespace-nowrap shrink-0"
               >
-                <Lock className="w-3.5 h-3.5 text-[#c5a059]" />
+                <Lock className="w-3.5 h-3.5 text-white" />
                 <span>Login</span>
               </button>
             )}

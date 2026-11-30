@@ -231,33 +231,33 @@ export const CuratedCollectionsManager: React.FC<CuratedCollectionsManagerProps>
   const propertyMap = new Map(properties.map(p => [p.id, p]));
 
   return (
-    <div className="space-y-8 animate-in fade-in duration-200">
+    <div className="space-y-6 animate-in fade-in duration-200">
       
       {/* Top Banner */}
-      <div className="bg-[#141922] border border-[#242c38] p-6 rounded-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div className="bg-white border border-slate-200 p-6 rounded-2xl shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2">
-            <Layers className="w-5 h-5 text-[#c5a059]" />
-            <h2 className="font-serif text-2xl font-normal text-white">
+          <div className="flex items-center gap-2.5">
+            <Layers className="w-5 h-5 text-[#163B8C]" />
+            <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0D2558]">
               Curated Investment Collections
             </h2>
           </div>
-          <p className="text-xs text-[#8a909a] mt-1 max-w-xl">
+          <p className="text-xs text-slate-500 mt-1 max-w-xl leading-relaxed">
             Create and organize dynamic theme-based investment collections (e.g. Ultra Luxury Homes, Chandigarh Tricity, Luxury Sea Villas). Select properties, order them, and publish to the live site.
           </p>
         </div>
 
         <div className="flex items-center gap-3">
           {statusMessage && (
-            <div className="flex items-center gap-2 px-3 py-1.5 bg-emerald-950/60 border border-emerald-700 rounded-sm text-xs text-emerald-300 font-mono">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+            <div className="flex items-center gap-2 px-3.5 py-2 bg-emerald-50 border border-emerald-200 rounded-xl text-xs font-semibold text-emerald-700">
+              <CheckCircle2 className="w-4 h-4 text-emerald-600" />
               <span>{statusMessage}</span>
             </div>
           )}
 
           <button
             onClick={handleOpenCreate}
-            className="px-4 py-2 bg-[#c5a059] hover:bg-[#d4af5f] text-[#0c0f12] text-xs uppercase font-semibold tracking-wider rounded-sm flex items-center gap-1.5 cursor-pointer shadow-md shrink-0"
+            className="px-4 py-2.5 bg-[#DC1F26] hover:bg-[#B91C1C] text-white text-xs uppercase font-bold tracking-wider rounded-xl flex items-center gap-1.5 cursor-pointer shadow-sm shadow-[#DC1F26]/20 transition-colors shrink-0"
           >
             <Plus className="w-4 h-4" />
             <span>Create New Collection</span>
@@ -266,15 +266,15 @@ export const CuratedCollectionsManager: React.FC<CuratedCollectionsManagerProps>
       </div>
 
       {errorMessage && (
-        <div className="p-3.5 bg-red-950/60 border border-red-700/80 text-red-100 text-xs font-mono rounded-sm flex items-center justify-between gap-3">
+        <div className="p-3.5 bg-red-50 border border-red-200 text-[#DC1F26] text-xs font-medium rounded-xl flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />
+            <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{errorMessage}</span>
           </div>
           <button
             type="button"
             onClick={() => setErrorMessage('')}
-            className="text-red-300 hover:text-white uppercase cursor-pointer"
+            className="text-[#DC1F26] hover:text-[#B91C1C] font-bold uppercase cursor-pointer"
           >
             Dismiss
           </button>
@@ -288,36 +288,36 @@ export const CuratedCollectionsManager: React.FC<CuratedCollectionsManagerProps>
           return (
             <div
               key={col.id}
-              className="bg-[#101419] border border-[#202732] hover:border-[#c5a059]/50 rounded-sm overflow-hidden flex flex-col justify-between transition-all group"
+              className="bg-white border border-slate-200 hover:border-[#163B8C]/40 hover:shadow-md rounded-2xl overflow-hidden flex flex-col justify-between transition-all group shadow-xs"
             >
               <div>
                 {/* Cover Image & Status Badge */}
-                <div className="relative h-44 w-full bg-[#181f2a] overflow-hidden">
+                <div className="relative h-44 w-full bg-slate-100 overflow-hidden">
                   <img
                     src={col.coverImageUrl}
                     alt={col.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 filter brightness-[0.7]"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#101419] via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0D2558]/85 via-[#0D2558]/25 to-transparent" />
                   
                   <div className="absolute top-3 left-3 flex items-center gap-2">
-                    <span className={`px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider rounded-sm font-semibold border ${
+                    <span className={`px-2.5 py-0.5 text-[10px] uppercase tracking-wider rounded-full font-bold border ${
                       isPublished 
-                        ? 'bg-emerald-950/80 text-emerald-300 border-emerald-700'
-                        : 'bg-amber-950/80 text-amber-300 border-amber-700'
+                        ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                        : 'bg-amber-50 text-amber-700 border-amber-200'
                     }`}>
                       {col.status}
                     </span>
-                    <span className="px-2 py-0.5 text-[10px] font-mono bg-black/60 text-[#cbd5e1] border border-white/10 rounded-sm">
+                    <span className="px-2.5 py-0.5 text-[10px] font-bold bg-white/90 text-[#0D2558] rounded-full shadow-xs">
                       Order: #{col.displayOrder || idx + 1}
                     </span>
                   </div>
 
-                  <div className="absolute bottom-3 left-3 right-3">
-                    <span className="text-[10px] font-mono uppercase text-[#c5a059] tracking-wider block">
+                  <div className="absolute bottom-3 left-3.5 right-3.5">
+                    <span className="text-[10px] font-mono uppercase text-blue-200 tracking-wider block">
                       /{col.slug}
                     </span>
-                    <h3 className="font-serif text-lg font-medium text-white group-hover:text-[#c5a059] transition-colors truncate">
+                    <h3 className="text-lg font-bold text-white truncate">
                       {col.title}
                     </h3>
                   </div>
@@ -325,18 +325,18 @@ export const CuratedCollectionsManager: React.FC<CuratedCollectionsManagerProps>
 
                 {/* Description & Included Properties Count */}
                 <div className="p-4 space-y-3">
-                  <p className="text-xs text-[#8a909a] line-clamp-2 leading-relaxed">
+                  <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">
                     {col.description}
                   </p>
 
-                  <div className="flex items-center justify-between pt-2 border-t border-[#1c232d] text-xs font-mono">
-                    <span className="text-[#a0a8b4]">
-                      Selected Holdings: <strong className="text-white">{col.propertyIds.length}</strong>
+                  <div className="flex items-center justify-between pt-2.5 border-t border-slate-100 text-xs">
+                    <span className="text-slate-500">
+                      Selected Holdings: <strong className="text-[#0D2558]">{col.propertyIds.length}</strong>
                     </span>
                     {onViewCollection && isPublished && (
                       <button
                         onClick={() => onViewCollection(col.slug)}
-                        className="text-[#c5a059] hover:underline flex items-center gap-1 cursor-pointer"
+                        className="text-[#163B8C] hover:text-[#DC1F26] font-bold hover:underline flex items-center gap-1 cursor-pointer"
                       >
                         <span>View Live</span>
                         <ExternalLink className="w-3 h-3" />
@@ -347,12 +347,12 @@ export const CuratedCollectionsManager: React.FC<CuratedCollectionsManagerProps>
               </div>
 
               {/* Action Toolbar */}
-              <div className="px-4 py-3 bg-[#141922] border-t border-[#202732] flex items-center justify-between gap-2">
+              <div className="px-4 py-3 bg-[#F7F9FC] border-t border-slate-200 flex items-center justify-between gap-2">
                 <div className="flex items-center gap-1">
                   <button
                     onClick={() => handleMoveCollection(idx, 'up')}
                     disabled={idx === 0}
-                    className="p-1.5 bg-[#18202b] text-[#9ca3af] hover:text-white disabled:opacity-30 rounded-sm cursor-pointer"
+                    className="p-1.5 bg-white border border-slate-200 text-slate-600 hover:text-[#0D2558] hover:border-[#0D2558] disabled:opacity-30 rounded-lg cursor-pointer transition-colors"
                     title="Move Collection Up"
                   >
                     <ArrowUp className="w-3.5 h-3.5" />
@@ -360,26 +360,26 @@ export const CuratedCollectionsManager: React.FC<CuratedCollectionsManagerProps>
                   <button
                     onClick={() => handleMoveCollection(idx, 'down')}
                     disabled={idx === collections.length - 1}
-                    className="p-1.5 bg-[#18202b] text-[#9ca3af] hover:text-white disabled:opacity-30 rounded-sm cursor-pointer"
+                    className="p-1.5 bg-white border border-slate-200 text-slate-600 hover:text-[#0D2558] hover:border-[#0D2558] disabled:opacity-30 rounded-lg cursor-pointer transition-colors"
                     title="Move Collection Down"
                   >
                     <ArrowDown className="w-3.5 h-3.5" />
                   </button>
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5">
                   <button
                     onClick={() => handleTogglePublish(col)}
-                    className="px-2.5 py-1 text-xs font-mono bg-[#18202b] hover:bg-[#202a38] text-[#d1d5db] rounded-sm transition-colors cursor-pointer flex items-center gap-1"
+                    className="px-2.5 py-1.5 text-xs font-semibold bg-white border border-slate-200 hover:border-[#0D2558] text-[#0D2558] rounded-lg transition-colors cursor-pointer flex items-center gap-1"
                     title={isPublished ? 'Unpublish Collection' : 'Publish Collection'}
                   >
-                    {isPublished ? <EyeOff className="w-3 h-3" /> : <Eye className="w-3 h-3 text-[#c5a059]" />}
+                    {isPublished ? <EyeOff className="w-3 h-3 text-slate-500" /> : <Eye className="w-3 h-3 text-emerald-600" />}
                     <span>{isPublished ? 'Unpublish' : 'Publish'}</span>
                   </button>
 
                   <button
                     onClick={() => handleOpenEdit(col)}
-                    className="p-1.5 bg-[#18202b] hover:bg-[#c5a059] hover:text-[#0c0f12] text-[#c5a059] rounded-sm transition-colors cursor-pointer"
+                    className="p-1.5 bg-white border border-slate-200 hover:bg-[#0D2558] hover:border-[#0D2558] hover:text-white text-[#163B8C] rounded-lg transition-colors cursor-pointer"
                     title="Edit Collection & Properties"
                   >
                     <Edit3 className="w-3.5 h-3.5" />
@@ -387,7 +387,7 @@ export const CuratedCollectionsManager: React.FC<CuratedCollectionsManagerProps>
 
                   <button
                     onClick={() => handleDeleteCollection(col.id, col.title)}
-                    className="p-1.5 bg-[#18202b] hover:bg-red-950/80 hover:text-red-400 text-[#9ca3af] rounded-sm transition-colors cursor-pointer"
+                    className="p-1.5 bg-red-50 border border-red-200 hover:bg-[#DC1F26] hover:border-[#DC1F26] hover:text-white text-[#DC1F26] rounded-lg transition-colors cursor-pointer"
                     title="Delete Collection"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
@@ -401,22 +401,25 @@ export const CuratedCollectionsManager: React.FC<CuratedCollectionsManagerProps>
 
       {/* CREATE / EDIT COLLECTION MODAL */}
       {isCreating && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md overflow-y-auto">
-          <div className="relative w-full max-w-4xl bg-[#101419] border border-[#2b3543] text-[#f7f5f2] rounded-sm shadow-2xl flex flex-col max-h-[90vh] my-6">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0D2558]/55 backdrop-blur-sm overflow-y-auto">
+          <div className="relative w-full max-w-4xl bg-white border border-slate-200 text-[#0D2558] rounded-2xl shadow-2xl flex flex-col max-h-[90vh] my-6 overflow-hidden">
             
+            <div className="h-1.5 w-full bg-gradient-to-r from-[#0D2558] via-[#163B8C] to-[#DC1F26] shrink-0" />
+
             {/* Modal Header */}
-            <div className="flex items-center justify-between px-6 py-4 bg-[#141a22] border-b border-[#242c38]">
+            <div className="flex items-center justify-between px-6 py-4 bg-white border-b border-slate-200">
               <div>
-                <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#c5a059] block">
+                <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#DC1F26] block">
                   Collection Management
                 </span>
-                <h3 className="font-serif text-xl font-medium text-white">
+                <h3 className="text-xl font-extrabold text-[#0D2558]">
                   {editingCollection ? `Edit Collection: ${editingCollection.title}` : 'Create New Curated Collection'}
                 </h3>
               </div>
               <button
+                type="button"
                 onClick={() => setIsCreating(false)}
-                className="text-[#8a909a] hover:text-white cursor-pointer"
+                className="p-2 text-slate-400 hover:text-[#DC1F26] hover:bg-red-50 rounded-xl cursor-pointer transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -428,7 +431,7 @@ export const CuratedCollectionsManager: React.FC<CuratedCollectionsManagerProps>
               {/* Row 1: Title & Slug */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="font-mono text-[#8a909a] uppercase block mb-1">
+                  <label className="text-[11px] font-bold text-slate-600 uppercase block mb-1.5">
                     Collection Title *
                   </label>
                   <input
@@ -437,12 +440,12 @@ export const CuratedCollectionsManager: React.FC<CuratedCollectionsManagerProps>
                     value={formTitle}
                     onChange={(e) => handleTitleChange(e.target.value)}
                     placeholder="e.g. Ultra Luxury Homes"
-                    className="w-full bg-[#181f2a] border border-[#2a3442] focus:border-[#c5a059] rounded-sm px-3 py-2 text-sm text-[#f7f5f2] focus:outline-none"
+                    className="w-full bg-[#F7F9FC] border border-slate-200 focus:border-[#163B8C] focus:bg-white rounded-xl px-3.5 py-2.5 text-sm font-semibold text-[#0D2558] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="font-mono text-[#8a909a] uppercase block mb-1">
+                  <label className="text-[11px] font-bold text-slate-600 uppercase block mb-1.5">
                     URL Slug * (Unique)
                   </label>
                   <input
@@ -451,7 +454,7 @@ export const CuratedCollectionsManager: React.FC<CuratedCollectionsManagerProps>
                     value={formSlug}
                     onChange={(e) => setFormSlug(e.target.value)}
                     placeholder="e.g. ultra-luxury-homes"
-                    className="w-full bg-[#181f2a] border border-[#2a3442] focus:border-[#c5a059] rounded-sm px-3 py-2 text-xs font-mono text-[#f7f5f2] focus:outline-none"
+                    className="w-full bg-[#F7F9FC] border border-slate-200 focus:border-[#163B8C] focus:bg-white rounded-xl px-3.5 py-2.5 text-xs font-mono text-[#0D2558] focus:outline-none"
                   />
                 </div>
               </div>
@@ -459,7 +462,7 @@ export const CuratedCollectionsManager: React.FC<CuratedCollectionsManagerProps>
               {/* Subtitle & Status */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="sm:col-span-2">
-                  <label className="font-mono text-[#8a909a] uppercase block mb-1">
+                  <label className="text-[11px] font-bold text-slate-600 uppercase block mb-1.5">
                     Subtitle / Kicker
                   </label>
                   <input
@@ -467,18 +470,18 @@ export const CuratedCollectionsManager: React.FC<CuratedCollectionsManagerProps>
                     value={formSubtitle}
                     onChange={(e) => setFormSubtitle(e.target.value)}
                     placeholder="e.g. High-Growth Luxury Living in Mohali, Chandigarh & Zirakpur"
-                    className="w-full bg-[#181f2a] border border-[#2a3442] focus:border-[#c5a059] rounded-sm px-3 py-2 text-xs text-[#f7f5f2] focus:outline-none"
+                    className="w-full bg-[#F7F9FC] border border-slate-200 focus:border-[#163B8C] focus:bg-white rounded-xl px-3.5 py-2.5 text-xs text-[#0D2558] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="font-mono text-[#8a909a] uppercase block mb-1">
+                  <label className="text-[11px] font-bold text-slate-600 uppercase block mb-1.5">
                     Publication Status
                   </label>
                   <select
                     value={formStatus}
                     onChange={(e) => setFormStatus(e.target.value as any)}
-                    className="w-full bg-[#181f2a] border border-[#2a3442] focus:border-[#c5a059] rounded-sm px-3 py-2 text-xs text-[#f7f5f2] focus:outline-none cursor-pointer"
+                    className="w-full bg-[#F7F9FC] border border-slate-200 focus:border-[#163B8C] rounded-xl px-3.5 py-2.5 text-xs text-[#0D2558] font-medium focus:outline-none cursor-pointer"
                   >
                     <option value="Published">Published (Public)</option>
                     <option value="Draft">Draft (Hidden)</option>
@@ -488,7 +491,7 @@ export const CuratedCollectionsManager: React.FC<CuratedCollectionsManagerProps>
 
               {/* Description */}
               <div>
-                <label className="font-mono text-[#8a909a] uppercase block mb-1">
+                <label className="text-[11px] font-bold text-slate-600 uppercase block mb-1.5">
                   Collection Editorial Description *
                 </label>
                 <textarea
@@ -497,17 +500,17 @@ export const CuratedCollectionsManager: React.FC<CuratedCollectionsManagerProps>
                   value={formDescription}
                   onChange={(e) => setFormDescription(e.target.value)}
                   placeholder="Provide an editorial overview of why these properties were curated together..."
-                  className="w-full bg-[#181f2a] border border-[#2a3442] focus:border-[#c5a059] rounded-sm px-3 py-2 text-xs text-[#f7f5f2] focus:outline-none leading-relaxed"
+                  className="w-full bg-[#F7F9FC] border border-slate-200 focus:border-[#163B8C] focus:bg-white rounded-xl px-3.5 py-2.5 text-xs text-[#0D2558] focus:outline-none leading-relaxed"
                 />
               </div>
 
               {/* Cover Image Upload / URL */}
-              <div className="p-4 bg-[#141922] border border-[#242c38] rounded-sm space-y-3">
+              <div className="p-4 bg-[#EEF3FB] border border-[#163B8C]/20 rounded-xl space-y-3">
                 <div className="flex items-center justify-between">
-                  <label className="font-mono text-[#c5a059] uppercase block font-semibold">
+                  <label className="text-[#0D2558] uppercase block font-bold">
                     Collection Hero Cover Image
                   </label>
-                  <label className="px-3 py-1 bg-[#18202b] hover:bg-[#c5a059] hover:text-[#0c0f12] text-xs font-mono text-[#c5a059] rounded-sm transition-colors cursor-pointer flex items-center gap-1.5">
+                  <label className="px-3.5 py-1.5 bg-[#0D2558] hover:bg-[#163B8C] text-xs font-bold text-white rounded-lg transition-colors cursor-pointer flex items-center gap-1.5">
                     <Upload className="w-3.5 h-3.5" />
                     <span>{uploadingCover ? 'Uploading...' : 'Upload Cover Photo'}</span>
                     <input
@@ -525,11 +528,11 @@ export const CuratedCollectionsManager: React.FC<CuratedCollectionsManagerProps>
                   value={formCoverImage}
                   onChange={(e) => setFormCoverImage(e.target.value)}
                   placeholder="https://... image URL"
-                  className="w-full bg-[#181f2a] border border-[#2a3442] focus:border-[#c5a059] rounded-sm px-3 py-2 text-xs text-[#f7f5f2] focus:outline-none"
+                  className="w-full bg-white border border-slate-200 focus:border-[#163B8C] rounded-xl px-3.5 py-2 text-xs text-[#0D2558] focus:outline-none"
                 />
 
                 {formCoverImage && (
-                  <div className="h-32 w-full rounded-sm overflow-hidden bg-[#181f2a] border border-[#262f3d]">
+                  <div className="h-32 w-full rounded-xl overflow-hidden bg-slate-100 border border-slate-200">
                     <img
                       src={formCoverImage}
                       alt="Cover Preview"
@@ -540,25 +543,25 @@ export const CuratedCollectionsManager: React.FC<CuratedCollectionsManagerProps>
               </div>
 
               {/* SELECT AND REARRANGE PROPERTIES */}
-              <div className="space-y-4 pt-2 border-t border-[#1f2732]">
+              <div className="space-y-4 pt-3 border-t border-slate-200">
                 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
                   <div>
-                    <h4 className="font-mono text-xs uppercase text-[#c5a059] tracking-wider font-semibold">
-                      Curated Property Selection & Display Order
+                    <h4 className="text-xs uppercase text-[#0D2558] tracking-wider font-bold">
+                      Curated Property Selection &amp; Display Order
                     </h4>
-                    <p className="text-[11px] text-[#8a909a]">
+                    <p className="text-[11px] text-slate-500">
                       Select properties from the database to include. Rearrange their sequence using the arrows.
                     </p>
                   </div>
-                  <span className="font-mono text-xs text-[#cbd5e1] bg-[#181f2a] px-2.5 py-1 rounded-sm border border-[#262f3d]">
+                  <span className="text-xs font-semibold text-[#163B8C] bg-[#EEF3FB] px-3 py-1 rounded-full border border-[#163B8C]/20">
                     Selected: <strong>{formPropertyIds.length}</strong>
                   </span>
                 </div>
 
                 {/* Selected Properties in Order */}
                 {formPropertyIds.length > 0 && (
-                  <div className="space-y-2 bg-[#12161d] p-3 rounded-sm border border-[#202732]">
-                    <span className="text-[10px] font-mono uppercase text-[#a0a8b4] block mb-1">
+                  <div className="space-y-2 bg-[#F7F9FC] p-3.5 rounded-xl border border-slate-200">
+                    <span className="text-[10px] font-bold uppercase text-slate-500 block mb-1">
                       Current Collection Sequence (Top to Bottom)
                     </span>
                     {formPropertyIds.map((propId, idx) => {
@@ -567,22 +570,22 @@ export const CuratedCollectionsManager: React.FC<CuratedCollectionsManagerProps>
                       return (
                         <div
                           key={prop.id}
-                          className="bg-[#181f2a] border border-[#2b3543] p-2 rounded-sm flex items-center justify-between gap-3 text-xs"
+                          className="bg-white border border-slate-200 p-2.5 rounded-xl flex items-center justify-between gap-3 text-xs"
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
-                            <span className="w-5 h-5 flex items-center justify-center bg-[#101419] text-[#c5a059] font-mono text-[10px] rounded font-bold">
+                            <span className="w-6 h-6 flex items-center justify-center bg-[#0D2558] text-white text-[10px] rounded-lg font-bold">
                               {idx + 1}
                             </span>
                             <img
                               src={getPrimaryPropertyImage(prop).url}
                               alt={prop.title}
-                              className="w-10 h-8 rounded-sm object-cover bg-black"
+                              className="w-10 h-8 rounded-lg object-cover bg-slate-100"
                             />
                             <div className="min-w-0">
-                              <span className="font-medium text-white block truncate">
+                              <span className="font-bold text-[#0D2558] block truncate">
                                 {prop.title}
                               </span>
-                              <span className="text-[10px] font-mono text-[#8a909a]">
+                              <span className="text-[11px] text-slate-500">
                                 {prop.city} · {formatPrice(prop.price, prop.currency)}
                               </span>
                             </div>
@@ -593,7 +596,7 @@ export const CuratedCollectionsManager: React.FC<CuratedCollectionsManagerProps>
                               type="button"
                               onClick={() => handleMovePropertyInCollection(idx, 'up')}
                               disabled={idx === 0}
-                              className="p-1 bg-[#101419] text-[#9ca3af] hover:text-white disabled:opacity-30 rounded cursor-pointer"
+                              className="p-1.5 bg-[#F7F9FC] border border-slate-200 text-slate-600 hover:text-[#0D2558] disabled:opacity-30 rounded-lg cursor-pointer"
                             >
                               <ArrowUp className="w-3 h-3" />
                             </button>
@@ -601,14 +604,14 @@ export const CuratedCollectionsManager: React.FC<CuratedCollectionsManagerProps>
                               type="button"
                               onClick={() => handleMovePropertyInCollection(idx, 'down')}
                               disabled={idx === formPropertyIds.length - 1}
-                              className="p-1 bg-[#101419] text-[#9ca3af] hover:text-white disabled:opacity-30 rounded cursor-pointer"
+                              className="p-1.5 bg-[#F7F9FC] border border-slate-200 text-slate-600 hover:text-[#0D2558] disabled:opacity-30 rounded-lg cursor-pointer"
                             >
                               <ArrowDown className="w-3 h-3" />
                             </button>
                             <button
                               type="button"
                               onClick={() => handleTogglePropertySelection(prop.id)}
-                              className="p-1 bg-[#101419] text-red-400 hover:text-red-300 rounded cursor-pointer ml-1"
+                              className="p-1.5 bg-red-50 border border-red-200 text-[#DC1F26] hover:bg-[#DC1F26] hover:text-white rounded-lg cursor-pointer ml-1"
                               title="Remove from collection"
                             >
                               <X className="w-3 h-3" />
@@ -622,23 +625,23 @@ export const CuratedCollectionsManager: React.FC<CuratedCollectionsManagerProps>
 
                 {/* Available Properties Picker */}
                 <div className="space-y-2">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-mono uppercase text-[#8a909a]">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[11px] font-bold uppercase text-slate-500">
                       Add Properties from Database:
                     </span>
                     <div className="relative w-64">
-                      <Search className="w-3.5 h-3.5 text-[#8a909a] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                       <input
                         type="text"
                         value={propertySearch}
                         onChange={(e) => setPropertySearch(e.target.value)}
                         placeholder="Search properties..."
-                        className="w-full bg-[#181f2a] border border-[#262f3d] rounded-sm pl-7 pr-2 py-1 text-xs text-white placeholder-[#6b7280] focus:outline-none"
+                        className="w-full bg-[#F7F9FC] border border-slate-200 focus:border-[#163B8C] rounded-xl pl-8 pr-3 py-1.5 text-xs text-[#0D2558] placeholder:text-slate-400 focus:outline-none"
                       />
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-56 overflow-y-auto p-1 bg-[#12161d] rounded-sm border border-[#202732]">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-56 overflow-y-auto p-2 bg-[#F7F9FC] rounded-xl border border-slate-200">
                     {properties
                       .filter(p => {
                         if (!propertySearch.trim()) return true;
@@ -651,30 +654,30 @@ export const CuratedCollectionsManager: React.FC<CuratedCollectionsManagerProps>
                           <div
                             key={prop.id}
                             onClick={() => handleTogglePropertySelection(prop.id)}
-                            className={`p-2 rounded-sm border cursor-pointer transition-colors flex items-center justify-between gap-2 ${
+                            className={`p-2.5 rounded-xl border cursor-pointer transition-colors flex items-center justify-between gap-2 ${
                               isSelected
-                                ? 'bg-[#c5a059]/15 border-[#c5a059] text-white'
-                                : 'bg-[#181f2a] border-[#262f3d] text-[#cbd5e1] hover:border-[#c5a059]/50'
+                                ? 'bg-[#EEF3FB] border-[#0D2558] text-[#0D2558]'
+                                : 'bg-white border-slate-200 text-slate-700 hover:border-[#163B8C]/50'
                             }`}
                           >
                             <div className="flex items-center gap-2 min-w-0">
                               <img
                                 src={getPrimaryPropertyImage(prop).url}
                                 alt={prop.title}
-                                className="w-8 h-8 rounded-sm object-cover bg-black shrink-0"
+                                className="w-8 h-8 rounded-lg object-cover bg-slate-100 shrink-0"
                               />
                               <div className="min-w-0">
-                                <h6 className="font-serif text-xs font-medium truncate">
+                                <h6 className="text-xs font-bold text-[#0D2558] truncate">
                                   {prop.title}
                                 </h6>
-                                <span className="text-[10px] font-mono text-[#8a909a] block">
+                                <span className="text-[10px] text-slate-500 block">
                                   {prop.city} · {formatPrice(prop.price, prop.currency)}
                                 </span>
                               </div>
                             </div>
 
-                            <span className={`w-5 h-5 flex items-center justify-center rounded text-xs shrink-0 ${
-                              isSelected ? 'bg-[#c5a059] text-[#0c0f12] font-bold' : 'border border-[#343e4f] text-[#6b7280]'
+                            <span className={`w-5 h-5 flex items-center justify-center rounded-md text-xs shrink-0 ${
+                              isSelected ? 'bg-[#DC1F26] text-white font-bold' : 'border border-slate-300 text-slate-400'
                             }`}>
                               {isSelected ? <Check className="w-3 h-3" /> : <Plus className="w-3 h-3" />}
                             </span>
@@ -686,26 +689,26 @@ export const CuratedCollectionsManager: React.FC<CuratedCollectionsManagerProps>
               </div>
 
               {modalError && (
-                <div className="p-3 bg-red-950/50 border border-red-700/80 rounded-sm text-xs text-red-200 flex items-start gap-2 font-mono">
-                  <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
+                <div className="p-3 bg-red-50 border border-red-200 rounded-xl text-xs text-[#DC1F26] flex items-start gap-2 font-medium">
+                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                   <span>{modalError}</span>
                 </div>
               )}
 
               {/* Modal Actions */}
-              <div className="pt-4 border-t border-[#1f2732] flex items-center justify-end gap-3">
+              <div className="pt-4 border-t border-slate-200 flex items-center justify-end gap-3">
                 <button
                   type="button"
                   onClick={() => setIsCreating(false)}
                   disabled={saving}
-                  className="px-4 py-2 bg-[#18202b] hover:bg-[#202a38] disabled:opacity-50 text-[#cbd5e1] text-xs font-mono uppercase tracking-wider rounded-sm cursor-pointer"
+                  className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 disabled:opacity-50 text-slate-700 text-xs font-bold uppercase tracking-wider rounded-xl cursor-pointer transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-6 py-2 bg-[#c5a059] hover:bg-[#d4af5f] disabled:opacity-60 text-[#0c0f12] text-xs font-semibold uppercase tracking-wider rounded-sm cursor-pointer shadow-md"
+                  className="px-6 py-2.5 bg-[#DC1F26] hover:bg-[#B91C1C] disabled:opacity-60 text-white text-xs font-bold uppercase tracking-wider rounded-xl cursor-pointer shadow-md shadow-[#DC1F26]/20 transition-colors"
                 >
                   {saving ? 'Saving...' : 'Save Collection'}
                 </button>

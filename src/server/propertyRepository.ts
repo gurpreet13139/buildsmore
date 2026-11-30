@@ -26,6 +26,7 @@ import {
   mergeImportedImages,
   sanitizeWordPressText,
 } from '../utils/propertyImages';
+import { parseGoogleMapsEmbedInput } from '../utils/mapEmbed';
 
 const DEFAULT_DATA_DIR = path.resolve(process.cwd(), 'data');
 
@@ -428,6 +429,7 @@ export class PropertyRepository {
       country: data.country || 'India',
       postalCode: data.postalCode || '',
       coordinates: data.coordinates || { lat: 30.64, lng: 76.82 },
+      mapEmbedUrl: parseGoogleMapsEmbedInput(data.mapEmbedUrl),
 
       bedrooms: Number(data.bedrooms) || 0,
       bathrooms: Number(data.bathrooms) || 0,
@@ -593,6 +595,9 @@ export class PropertyRepository {
         hasManualMainImage: mergedImageResult.hasManualMainImage || existing.hasManualMainImage,
         sourceLogoUrl: incoming.sourceLogoUrl || existing.sourceLogoUrl,
         coordinates: existing.coordinates || incoming.coordinates,
+        mapEmbedUrl:
+          parseGoogleMapsEmbedInput(existing.mapEmbedUrl) ||
+          parseGoogleMapsEmbedInput(incoming.mapEmbedUrl),
         specifications: cleanSpecs,
         createdAt: existing.createdAt,
         source: {
@@ -645,12 +650,18 @@ export class PropertyRepository {
             nextAddress !== existing.address &&
             !isGenericFallbackAddress(nextAddress, updates.city || existing.city));
 
+    const nextMapEmbedUrl =
+      updates.mapEmbedUrl !== undefined
+        ? parseGoogleMapsEmbedInput(updates.mapEmbedUrl)
+        : parseGoogleMapsEmbedInput(existing.mapEmbedUrl);
+
     const updated: Property = {
       ...existing,
       ...updates,
       id: existing.id, // Immutable ID
       address: nextAddress,
       hasManualAddress: Boolean(hasManualAddress),
+      mapEmbedUrl: nextMapEmbedUrl,
       images: nextImages,
       hasManualMainImage: Boolean(hasManual),
       currency: 'INR', // Strictly INR

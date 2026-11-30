@@ -31,6 +31,7 @@ import {
 } from './src/server/db';
 import { 
   authenticateAdminLogin,
+  changeAdminPassword,
   getOptionalAdmin,
   requireAdminAuth, 
   AuthenticatedRequest 
@@ -311,6 +312,33 @@ async function startServer() {
 
   app.get('/api/auth/me', requireAdminAuth, (req: AuthenticatedRequest, res) => {
     res.json({ user: req.admin });
+  });
+
+  app.post('/api/auth/change-password', requireAdminAuth, loginRateLimiter, async (req: AuthenticatedRequest, res) => {
+    try {
+      if (!req.admin) {
+        res.status(401).json({ error: 'Unauthorized' });
+        return;
+      }
+      const { currentPassword, newPassword } = req.body as {
+        currentPassword?: unknown;
+        newPassword?: unknown;
+      };
+      const result = await changeAdminPassword({
+        admin: req.admin,
+        currentPassword,
+        newPassword,
+        pool: getDbPool(),
+        config,
+      });
+      if (!result.ok) {
+        res.status(result.status).json({ error: result.error || 'Password update rejected.' });
+        return;
+      }
+      res.json({ ok: true, message: result.message });
+    } catch {
+      res.status(500).json({ error: 'Unable to update administrator password.' });
+    }
   });
 
   // 5. Photo Upload Endpoints (Admin-only, MIME + Magic-byte validated)

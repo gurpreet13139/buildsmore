@@ -36,9 +36,6 @@
     padding: 0;
   }
 
-  .admin-theme h1,
-  .admin-theme h2,
-  .admin-theme h3,
   .font-serif-luxury {
     font-family: var(--font-serif);
   }
@@ -70,20 +67,21 @@
 
 .admin-tabs-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: #2b3442 #0c0f12;
+  scrollbar-color: #cbd5e1 #f1f5f9;
 }
 .admin-tabs-scrollbar::-webkit-scrollbar {
-  height: 4px;
+  height: 5px;
 }
 .admin-tabs-scrollbar::-webkit-scrollbar-track {
-  background: #0c0f12;
+  background: #f1f5f9;
+  border-radius: 9999px;
 }
 .admin-tabs-scrollbar::-webkit-scrollbar-thumb {
-  background: #2b3442;
+  background: #cbd5e1;
   border-radius: 9999px;
 }
 .admin-tabs-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #c5a059;
+  background: #0D2558;
 }
 
 /* Homepage Hero — Cinematic Living-Sky Visual Effect */

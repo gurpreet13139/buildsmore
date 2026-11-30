@@ -262,19 +262,31 @@ const AdminRouteView: React.FC<AdminRouteViewProps> = ({
 
   if (!adminUser) {
     return (
-      <div className="min-h-[60vh] flex flex-col items-center justify-center p-6 text-center space-y-4">
-        <h2 className="font-serif text-3xl font-normal text-white">
-          Restricted Administrative Terminal
-        </h2>
-        <p className="text-xs text-[#8a909a] max-w-sm">
-          Please authenticate with verified administrator credentials to access portfolio operations.
-        </p>
-        <button
-          onClick={onOpenLogin}
-          className="px-6 py-2.5 bg-[#c5a059] text-[#0c0f12] text-xs uppercase tracking-wider font-semibold rounded-sm cursor-pointer"
-        >
-          Sign In to Admin Workspace
-        </button>
+      <div className="min-h-[65vh] flex flex-col items-center justify-center p-6">
+        <div className="w-full max-w-md bg-white border border-slate-200 rounded-2xl shadow-lg p-8 text-center space-y-4">
+          <div className="mx-auto w-14 h-14 rounded-xl bg-[#0c0f12] p-0.5 border border-[#0D2558]/15 shadow-sm overflow-hidden">
+            <img
+              src="/assets/aistudio/logo-builds_more_aa2f07ab.jpeg"
+              alt="BUILDsmore Logo"
+              className="w-full h-full rounded-[9px] object-cover"
+            />
+          </div>
+          <span className="inline-block text-[11px] font-bold uppercase tracking-[0.16em] text-[#DC1F26]">
+            Administrative Access Required
+          </span>
+          <h2 className="text-2xl font-extrabold tracking-tight text-[#0D2558]">
+            Restricted Administrative Terminal
+          </h2>
+          <p className="text-sm text-slate-600 leading-relaxed">
+            Please authenticate with verified administrator credentials to access portfolio operations.
+          </p>
+          <button
+            onClick={onOpenLogin}
+            className="w-full px-6 py-3 bg-[#DC1F26] hover:bg-[#B91C1C] text-white text-xs uppercase tracking-wider font-bold rounded-xl shadow-md shadow-[#DC1F26]/20 transition-colors cursor-pointer"
+          >
+            Sign In to Admin Workspace
+          </button>
+        </div>
       </div>
     );
   }
@@ -596,7 +608,7 @@ const AppShell: React.FC<{ initialData?: InitialAppData }> = ({ initialData }) =
       <div
         className={
           isAdminRoute
-            ? 'admin-theme min-h-screen flex flex-col bg-[#0c0f12] text-[#f7f5f2] selection:bg-[#c5a059]/30 selection:text-[#f7f5f2]'
+            ? 'admin-theme min-h-screen flex flex-col bg-[#F7F9FC] text-[#0D2558] selection:bg-[#DC1F26]/15 selection:text-[#0D2558]'
             : 'min-h-screen flex flex-col bg-white text-[#0D2558] selection:bg-[#DC1F26]/15 selection:text-[#0D2558]'
         }
       >

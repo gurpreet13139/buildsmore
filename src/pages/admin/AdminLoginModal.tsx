@@ -160,7 +160,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
                 autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="info@buildsmoremohali.com"
+                placeholder="Enter administrator email"
                 className="w-full bg-[#F7F9FC] border border-slate-200 focus:border-[#163B8C] focus:bg-white rounded-lg pl-9 pr-3 py-2.5 text-xs text-[#0D2558] placeholder-slate-400 focus:outline-none font-mono transition-colors"
               />
             </div>
